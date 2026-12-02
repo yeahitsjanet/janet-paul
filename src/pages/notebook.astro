@@ -18,7 +18,7 @@ const tabs = areas.map((a) => ({
 
 <Base
   title="Marketing notebook, Janet Paul"
-  description="What I've learnt from books and case studies, and where I put it to work"
+  description="Where I've put what I learnt from books and case studies to work"
   background="#FCFCFC"
 >
   <!-- Spiral binding along the top, same as the notebook strip on the home page -->
@@ -34,7 +34,7 @@ const tabs = areas.map((a) => ({
     <main class="main">
       <header class="head">
         <h1>Marketing <span class="squig">notebook</span></h1>
-        <p class="sub">What I've learnt from books and case studies, and where I put it to work</p>
+        <p class="sub">Where I've put what I learnt from books and case studies to work</p>
       </header>
 
       <div class="tabs" role="tablist" aria-label="Areas">
@@ -129,17 +129,17 @@ const tabs = areas.map((a) => ({
   .page {
     max-width: 1120px;
     margin: 0 auto;
-    padding: 32px 24px 64px;
+    padding: clamp(32px, 4vw, 48px) 24px clamp(72px, 9vw, 112px);
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 40px;
+    gap: clamp(56px, 7vw, 88px);
     min-height: calc(100vh - 36px);
   }
   .main {
     display: flex;
     flex-direction: column;
-    gap: 40px;
+    gap: clamp(48px, 6vw, 72px);
   }
 
   .top {
@@ -206,8 +206,8 @@ const tabs = areas.map((a) => ({
   .head {
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    padding-top: 16px;
+    gap: 20px;
+    padding-top: 24px;
   }
   .head h1 {
     margin: 0;
@@ -229,7 +229,7 @@ const tabs = areas.map((a) => ({
   .tabs {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 12px;
     padding: 6px 0 12px;
   }
   .tab {
@@ -270,7 +270,7 @@ const tabs = areas.map((a) => ({
   .cards {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
-    gap: 28px 24px;
+    gap: 48px 36px;
     align-items: start;
   }
   .cards[hidden] {
@@ -323,7 +323,7 @@ const tabs = areas.map((a) => ({
     justify-content: space-between;
     gap: 12px;
     margin-top: auto;
-    padding-top: 24px;
+    padding-top: 32px;
     border-top: 2px dashed rgba(0, 0, 0, 0.15);
     font-size: 14px;
     color: #555;
