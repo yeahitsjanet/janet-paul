@@ -1,0 +1,203 @@
+{
+  "_howToEdit": "Each idea is one object in 'ideas'. Leave 'whatItMeans' or 'channel' as \"\" to hide them. Wrap book titles in *asterisks* to show them in italics. Ideas show in the order they appear here. 'areas' sets the tab order and colours.",
+  "areas": [
+    {
+      "name": "Positioning",
+      "color": "#8E44EC"
+    },
+    {
+      "name": "Copywriting",
+      "color": "#2E6DE9"
+    },
+    {
+      "name": "Outreach",
+      "color": "#AA621C"
+    },
+    {
+      "name": "Pricing",
+      "color": "#CF377C"
+    },
+    {
+      "name": "Onboarding",
+      "color": "#27825C"
+    }
+  ],
+  "ideas": [
+    {
+      "area": "Positioning",
+      "channel": "",
+      "idea": "Know your real competitor",
+      "whatItMeans": "Your real competitor is often what people do today without you, sometimes it's not the other tools.",
+      "learntFrom": "*Obviously Awesome* (April Dunford)",
+      "howIUsedIt": "Small teams hiring without a recruiter don't compare hiring tools. They use their inbox and a spreadsheet. So Workcraft's copy positions against that: \"Instead of your inbox and a spreadsheet.\""
+    },
+    {
+      "area": "Positioning",
+      "channel": "",
+      "idea": "Pick a category that sets the right expectations",
+      "whatItMeans": "The category you put a product in tells people what to expect from it and what to compare it with.",
+      "learntFrom": "*Obviously Awesome* (April Dunford)",
+      "howIUsedIt": "Workcraft was first described as \"AI screening\", one feature, so people expected a narrow tool. I changed the category to \"pay-per-job hiring software\": \"hiring software\" says what it is, and \"pay-per-job\" sets it apart from tools with a monthly bill."
+    },
+    {
+      "area": "Positioning",
+      "channel": "",
+      "idea": "Win a small pond first",
+      "whatItMeans": "It's easier to become the obvious choice for a small, specific group than for everyone.",
+      "learntFrom": "*Obviously Awesome* (April Dunford)",
+      "howIUsedIt": "Big hiring tools are built for companies with recruiters. I aimed Workcraft at the group they serve badly: \"teams without a recruiter\"."
+    },
+    {
+      "area": "Positioning",
+      "channel": "",
+      "idea": "Say who it's not for",
+      "whatItMeans": "",
+      "learntFrom": "*Alchemy* (Rory Sutherland)",
+      "howIUsedIt": "The website says plainly who Workcraft is for and what it doesn't do, so the wrong buyers rule themselves out and the right ones recognise themselves."
+    },
+    {
+      "area": "Positioning",
+      "channel": "",
+      "idea": "Sell to whoever owns the hire",
+      "whatItMeans": "",
+      "learntFrom": "My customer research",
+      "howIUsedIt": "At small companies, the person hiring is usually the owner, an office manager or a team lead, not an HR specialist. So I wrote Workcraft's copy in their everyday words, not recruiter jargon."
+    },
+    {
+      "area": "Positioning",
+      "channel": "",
+      "idea": "Keep the trend in the background",
+      "whatItMeans": "A trend that splits opinion, like AI, can put off as many buyers as it attracts.",
+      "learntFrom": "*Obviously Awesome* (April Dunford)",
+      "howIUsedIt": "Most hiring tools lead with AI. I kept it in the background (\"AI helps. You decide.\") and led with what the buyer gets."
+    },
+    {
+      "area": "Copywriting",
+      "channel": "Cold email",
+      "idea": "Describe it by what it replaces",
+      "whatItMeans": "Saying what a product replaces lets a busy reader see the change in their week straight away.",
+      "learntFrom": "*Obviously Awesome* (April Dunford)",
+      "howIUsedIt": "Our early cold emails described the product. I rewrote them to say what it replaces. Before: \"We make software to help teams hire without having to look at a resume.\" After: \"You start with a shortlist of the people who actually fit the role, instead of a pile of CVs. Interview invites go out in one click, instead of days of back-and-forth.\""
+    },
+    {
+      "area": "Copywriting",
+      "channel": "Cold email",
+      "idea": "Lead with the pain buyers already feel",
+      "whatItMeans": "",
+      "learntFrom": "*Alchemy* (Rory Sutherland)",
+      "howIUsedIt": "Our early emails opened with AI. I rewrote them to open with the problem the reader already has. Before: \"As a Talent Acquisition Manager, you've probably heard a lot about AI hiring tools…\" After: \"It's not easy to find the right people, especially when hiring is one more thing on your plate.\""
+    },
+    {
+      "area": "Copywriting",
+      "channel": "Cold email",
+      "idea": "Turn a feature into a moment",
+      "whatItMeans": "A scene people recognise from their own week sticks better than a feature.",
+      "learntFrom": "Instagram reel (Chris Hewitt)",
+      "howIUsedIt": "Instead of ending on a feature, our cold emails end on a scene the reader knows: \"your top candidate might have taken another offer by the time it's all arranged.\""
+    },
+    {
+      "area": "Copywriting",
+      "channel": "Website",
+      "idea": "Offer, don't ask",
+      "whatItMeans": "People act more readily when a button offers them something than when it asks them to commit.",
+      "learntFrom": "Too Good To Go case study (Growth.Design)",
+      "howIUsedIt": "The main button says \"Post your first job on us\" instead of \"Sign up\"."
+    },
+    {
+      "area": "Outreach",
+      "channel": "",
+      "idea": "Effort people can't fake builds trust",
+      "whatItMeans": "Effort that's hard to fake, like a personal email, earns the trust a new company doesn't have yet.",
+      "learntFrom": "*Alchemy* (Rory Sutherland)",
+      "howIUsedIt": "Ads from a business nobody knows are easy to ignore. So I personally emailed everyone who signed up from our ads, and ran our webinar with no sales pitch."
+    },
+    {
+      "area": "Outreach",
+      "channel": "",
+      "idea": "Give before you ask",
+      "whatItMeans": "",
+      "learntFrom": "*$100M Offers* (Alex Hormozi)",
+      "howIUsedIt": "Our webinar taught small teams to hire with free tools they already had, without pitching Workcraft, so people got real help before we asked for anything."
+    },
+    {
+      "area": "Pricing",
+      "channel": "",
+      "idea": "Sell the result, not the tool",
+      "whatItMeans": "People buy what a product gets them, not the product itself.",
+      "learntFrom": "*$100M Offers* (Alex Hormozi)",
+      "howIUsedIt": "On Workcraft's pricing page, I put our first customer's results right where people wonder \"is it worth it?\", so they see what the price gets them, not just the price."
+    },
+    {
+      "area": "Pricing",
+      "channel": "",
+      "idea": "Take the risk off the buyer",
+      "whatItMeans": "A big reason people don't buy is the fear that it won't work for them. Taking that risk away makes yes easier.",
+      "learntFrom": "*$100M Offers* (Alex Hormozi)",
+      "howIUsedIt": "I added a promise to the pricing page: if you don't find the right person, keep hiring for the same role for 3 months without paying the job fee again."
+    },
+    {
+      "area": "Onboarding",
+      "channel": "",
+      "idea": "Earn the right to ask",
+      "whatItMeans": "Asking questions before people see any value makes them leave.",
+      "learntFrom": "Blinkist case study (Growth.Design)",
+      "howIUsedIt": "We ask our survey questions after the first \"aha\" moment, not at sign-up (progressive profiling)."
+    },
+    {
+      "area": "Onboarding",
+      "channel": "",
+      "idea": "The IKEA effect",
+      "whatItMeans": "People value what they help make.",
+      "learntFrom": "*Alchemy* (Rory Sutherland)",
+      "howIUsedIt": "During setup, hirers adjust the skills and questions themselves, and click \"Estimate with AI\" rather than having it filled in for them, so the result feels like theirs."
+    },
+    {
+      "area": "Onboarding",
+      "channel": "",
+      "idea": "Explain the why while people wait",
+      "whatItMeans": "Waiting feels shorter when you know why you're waiting.",
+      "learntFrom": "Too Good To Go case study (Growth.Design)",
+      "howIUsedIt": "While Workcraft works, the loading lines say what it's doing and why, like \"We're reading your website so your job posts sound like you\"."
+    },
+    {
+      "area": "Onboarding",
+      "channel": "",
+      "idea": "The labour illusion",
+      "whatItMeans": "When software works too fast, people doubt anything was done. They value a result more when they can see the work behind it.",
+      "learntFrom": "HubSpot case study (Growth.Design)",
+      "howIUsedIt": "For the bigger steps that take time, Workcraft shows what it's doing instead of a plain loader. Users see the work being done and understand the value of what they get."
+    },
+    {
+      "area": "Onboarding",
+      "channel": "",
+      "idea": "Make the win visible",
+      "whatItMeans": "People often don't notice how much a product did for them.",
+      "learntFrom": "*$100M Offers* (Alex Hormozi)",
+      "howIUsedIt": "After each step, the screen says what Workcraft just did, like \"We've worked out what your hire needs to succeed\"."
+    },
+    {
+      "area": "Onboarding",
+      "channel": "",
+      "idea": "Show progress already made",
+      "whatItMeans": "People are more motivated to finish when they can see they're already partway there.",
+      "learntFrom": "Blinkist case study (Growth.Design)",
+      "howIUsedIt": "Setup shows a progress bar, and the last screen ticks off what's done before showing what's left."
+    },
+    {
+      "area": "Onboarding",
+      "channel": "",
+      "idea": "Progressive disclosure",
+      "whatItMeans": "Showing everything at once overwhelms people, so show each feature only when it's needed.",
+      "learntFrom": "Too Good To Go case study (Growth.Design)",
+      "howIUsedIt": "Setup goes step by step, interview scheduling appears when you're ready to interview, and inviting teammates comes after you've created a job."
+    },
+    {
+      "area": "Onboarding",
+      "channel": "",
+      "idea": "The Zeigarnik effect",
+      "whatItMeans": "Unfinished tasks stick in the mind, so people come back to finish them.",
+      "learntFrom": "LinkedIn case study (Growth.Design)",
+      "howIUsedIt": "The last setup screen lists what's still left (like sharing the job post), and the dashboard shows a numbered checklist (connect your calendar, invite a teammate) that stays unfinished until it's done."
+    }
+  ]
+}

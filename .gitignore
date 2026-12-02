@@ -1,9 +1,8 @@
-.next
-.vercel
-.vscode
-build
-node_modules
-
+node_modules/
+dist/
+.astro/
 .DS_Store
-.env*
-*.log
+.vercel/
+# local only: review screenshots and editor launch settings
+screenshots/
+.claude/

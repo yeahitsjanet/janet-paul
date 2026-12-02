@@ -1,0 +1,10 @@
+---
+// "Learnt from: …" line. Text inside *asterisks* (book titles) shows in italics.
+interface Props {
+  source: string;
+}
+const { source } = Astro.props;
+const parts = source.split(/(\*[^*]+\*)/).filter(Boolean);
+---
+
+<p class="nb-src">Learnt from: {parts.map((p) => (p.startsWith("*") && p.endsWith("*") ? <i>{p.slice(1, -1)}</i> : p))}</p>

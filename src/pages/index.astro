@@ -1,0 +1,1175 @@
+---
+import { Picture } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import LearntFrom from "../components/LearntFrom.astro";
+import portrait from "../assets/janet-portrait.jpg";
+import eventPhoto from "../assets/dubai-police-event-square.jpg";
+---
+
+<Base
+  title="Janet Paul, startup marketer"
+  description="Startup marketing, from scratch. Checked like an accountant. 3 years shaping a product and selling it."
+  background="#EFE8FF"
+  edge="#FCFCFC"
+  theme="#EFE8FF"
+>
+  <div class="site">
+    <!-- Top edge: the page looks torn off a lilac notepad along its perforation -->
+    <div class="tear" aria-hidden="true"></div>
+    <main class="wrap">
+      <!-- 1. Hero -->
+      <section id="top" class="hero">
+        <div class="hero-text">
+          <p class="hero-sub"><span class="ticket">3 years shaping a product and selling it</span></p>
+          <h1>Startup marketing, from scratch.<br />Checked like an accountant</h1>
+        </div>
+        <div class="pile">
+          <Picture
+            src={portrait}
+            alt="Janet Paul"
+            formats={["avif", "webp"]}
+            widths={[240, 360, 480, 720]}
+            sizes="(max-width: 520px) 46vw, 240px"
+            loading="eager"
+            fetchpriority="high"
+            class="pile-portrait"
+          />
+          <ul class="pile-stickers" aria-label="About me">
+            <li class="stk stk-accountant">ex-accountant</li>
+            <li class="stk stk-cofounder">co-founder</li>
+            <li class="stk stk-marketer">marketer</li>
+            <li class="stk stk-graduate"><span aria-hidden="true">★ </span>top graduate</li>
+            <li class="stk stk-ai">builds with AI</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 2. Stories -->
+      <section id="stories" class="stories" aria-label="Stories">
+        <article class="story story--positioning">
+          <div class="st-side">
+          <div class="st-head"><span class="st-tag" style="transform: rotate(-3deg)">Positioning</span></div>
+          <h2 class="st-h"><span class="st-line">Rebuilt for the right buyer.</span> <span class="st-line">Now a customer that keeps coming back.</span></h2>
+          <div class="st-swap-wrap">
+            <div class="st-swap" aria-hidden="true"><span class="old">big companies</span><span class="new">small teams ✓</span></div>
+          </div>
+          </div>
+          <div class="st-body">
+          <p class="st-p">
+            I co-founded Workcraft, hiring software. We built it first for big companies. Even Nestlé's head of recruitment
+            took a demo after my cold email, but big companies wanted someone more established and were slow to buy. Small
+            teams without a recruiter were easier to win and decided faster. So we changed who it was for, every word we used
+            to describe it, and the product to match.
+          </p>
+          <p class="st-p">Our first customer said their hiring had felt "scattered" before. Nearly two years later, they still use Workcraft.</p>
+          <p class="st-quote st-note"><b>Never churned.</b> They set themselves up with no onboarding call, and come back every time they hire.</p>
+          </div>
+        </article>
+
+        <article class="story story--ads">
+          <div class="st-side">
+          <div class="st-head"><span class="st-tag" style="transform: rotate(-1.5deg)">Paid ads</span></div>
+          <div class="st-ads-float" aria-hidden="true">
+            <div class="st-ads">
+              <div class="a-top"><span>Ad campaign</span><span class="a-dot"></span></div>
+              <div class="a-row"><span class="a-toggle"><i></i></span><b>Off</b><span class="a-day">day 6</span></div>
+              <div class="a-stats"><span>Clicks <b>✓</b></span><span>Customers <b>✗</b></span></div>
+            </div>
+          </div>
+          <h2 class="st-h"><span class="st-line">The ads got clicks, not customers.</span> <span class="st-line">So I stopped them on day 6.</span></h2>
+          </div>
+          <div class="st-body">
+          <p class="st-p st-p--last">
+            Before launching, I wrote down the numbers that would tell me to stop. The clicks were cheap, but they came from
+            job seekers, not people hiring. On day 6 I switched the ads off and put the time into our blog. A month later, we
+            had 3x more Google impressions and were on page 1.
+          </p>
+          </div>
+        </article>
+
+        <article class="story story--wide">
+          <div class="st-side">
+          <div class="st-head"><span class="st-tag" style="transform: rotate(2deg)">Recognition</span></div>
+          <h2 class="st-h">Picked by Dubai Police.</h2>
+          </div>
+          <div class="st-body">
+          <div class="dp-photo">
+            <Picture
+              src={eventPhoto}
+              alt="Janet and her co-founder at the Workcraft stand at the Dubai Police Future of HR event"
+              formats={["avif", "webp"]}
+              widths={[140, 220, 280, 440, 660]}
+              sizes="(max-width: 640px) 140px, 220px"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="tape" aria-hidden="true"></span>
+          </div>
+          <p class="st-p st-p--last st-p--measure">
+            We were handpicked to show Workcraft at their Future of HR event. We were 1 of 12 companies there, alongside SAP
+            and LinkedIn.
+          </p>
+          </div>
+        </article>
+
+        <article class="story story--coding">
+          <div class="st-side">
+          <div class="st-head"><span class="st-tag" style="transform: rotate(-2.5deg)">Coding with AI</span></div>
+          <h2 class="st-h">
+            <span class="st-line">Top graduate in accounting.</span> <svg class="st-cap" viewBox="0 0 120 84" aria-hidden="true" focusable="false"
+                ><g transform="translate(60 44)"
+                  ><path
+                    d="M0 -30L44 -12 0 6 -44 -12z M-24 -3v14c0 8 11 13 24 13s24-5 24-13v-14"
+                    fill="#fff"
+                    stroke="#fff"
+                    stroke-width="12"
+                    stroke-linejoin="round"></path><path d="M-24 -3v14c0 8 11 13 24 13s24-5 24-13v-14L0 6z" fill="#222"
+                  ></path><path d="M0 -30L44 -12 0 6 -44 -12z" fill="#000"></path><path
+                    d="M0 -12L32 -2v22"
+                    fill="none"
+                    stroke="#fff"
+                    stroke-width="7"
+                    stroke-linecap="round"></path><path
+                    d="M0 -12L32 -2v22"
+                    fill="none"
+                    stroke="#FFD23F"
+                    stroke-width="3"
+                    stroke-linecap="round"></path><circle cx="32" cy="24" r="6" fill="#FFD23F" stroke="#fff" stroke-width="3"
+                  ></circle></g
+                ></svg
+              ><span class="st-line">Now doing marketing and building with AI.</span>
+          </h2>
+          </div>
+          <div class="st-body">
+          <p class="st-p">
+            I learnt the basics of coding, so I can build with AI coding tools myself. Seeing a change for real shows me what
+            else it needs, so I can spot what's missing and try the next version straight away, instead of waiting on rounds
+            of back-and-forth.
+          </p>
+          <p class="st-p st-p--last">
+            At Workcraft, I've shipped changes to the live site. I also built a PCOS support app on my own for Devpost's OpenAI
+            Build Week.
+          </p>
+          </div>
+        </article>
+
+        <article class="story story--finance">
+          <div class="st-side">
+          <div class="st-head"><span class="st-tag" style="transform: rotate(-4deg)">Finance</span></div>
+          <h2 class="st-h st-h--flush">From a monthly guess to a five-minute answer.</h2>
+          <div class="st-receipt-pos" aria-hidden="true">
+            <div class="st-receipt-wrap">
+              <div class="st-receipt">
+                <div class="r-h">Contractor costs</div>
+                <div class="r-row r-x"><span>Monthly guess</span><span>✗</span></div>
+                <div class="r-row r-ok"><span>5-minute answer</span><span>✓</span></div>
+              </div>
+            </div>
+          </div>
+          </div>
+          <div class="st-body">
+          <p class="st-p st-p--last">
+            When I took over our UK books, contractor costs were still a monthly guess. The guesses were always off, and so
+            was our monthly profit.
+          </p>
+          <p class="st-p st-p--last">
+            So I learnt how the work and pay really happened, and built a spreadsheet that predicted the near-exact cost in
+            about five minutes. It was still in use after I left.
+          </p>
+          <blockquote class="st-quote">
+            <p>“She learnt key skills and systems very quickly.”</p>
+            <footer>Michael Taylor, my former manager and CFO</footer>
+          </blockquote>
+          </div>
+        </article>
+      </section>
+
+      <!-- 3. Marketing notebook preview -->
+      <section id="notebook" class="nb-band" aria-labelledby="nb-heading">
+        <div class="nb-intro">
+          <h2 id="nb-heading" class="nb-h">Marketing <span class="squig">notebook</span></h2>
+          <p class="nb-sub">What I've learnt from books and case studies, and where I put it to work</p>
+        </div>
+        <div class="nb-grid">
+          <article class="nb-card" style="transform: rotate(-0.6deg)">
+            <span class="nb-tag" style="background: #8E44EC">Positioning</span>
+            <h3 class="nb-title">Pick a category that sets the right expectations</h3>
+            <p class="nb-line">Changed how Workcraft is described, from "AI screening" to "<span class="nowrap">pay-per-job</span> hiring software".</p>
+            <LearntFrom source="*Obviously Awesome* (April Dunford)" />
+          </article>
+          <article class="nb-card" style="transform: rotate(0.5deg)">
+            <span class="nb-tag" style="background: #2E6DE9">Copywriting</span>
+            <h3 class="nb-title">Lead with the pain buyers already feel</h3>
+            <p class="nb-line">
+              Our cold emails used to open with AI. Now they open with the problem: "It's not easy to find the right people,
+              especially when hiring is one more thing on your plate."
+            </p>
+            <LearntFrom source="*Alchemy* (Rory Sutherland)" />
+          </article>
+          <article class="nb-card" style="transform: rotate(-0.4deg)">
+            <span class="nb-tag" style="background: #27825C">Onboarding</span>
+            <h3 class="nb-title">Progressive disclosure</h3>
+            <p class="nb-line">
+              Workcraft shows each feature only when it's needed. Interview scheduling appears when you're ready to interview,
+              and inviting teammates comes after you've created a job.
+            </p>
+            <LearntFrom source="Too Good To Go case study (Growth.Design)" />
+          </article>
+        </div>
+        <a href="/notebook" class="nb-more">See my full notebook</a>
+      </section>
+
+      <!-- 4. Say hi -->
+      <section id="say-hi" class="hi-oval" aria-labelledby="hi-heading">
+        <div class="hi-inner">
+          <h2 id="hi-heading" class="hi-h">Say hi.</h2>
+          <div class="hi-pills">
+            <a href="mailto:hi@janetpaul.com" class="pill pill--email">hi@janetpaul.com</a>
+            <a href="https://www.linkedin.com/in/janetspaul" class="pill pill--linkedin">LinkedIn</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 5. Footer -->
+    <footer class="wrap site-foot">© 2026 Janet Paul, Dubai</footer>
+  </div>
+</Base>
+
+<style>
+  /* The body is lilac (so anything drawn around the page matches the lilac strip at the top);
+     the page itself is off-white. */
+  .site {
+    min-height: 100vh;
+    overflow-x: clip;
+    background: #fcfcfc;
+  }
+  /* ---------- Top edge: torn off a notepad ---------- */
+  .tear {
+    position: relative;
+    height: 34px;
+    background: #efe8ff; /* the lilac pad the page was torn from (same lilac as the Say hi oval) */
+  }
+  /* Perforation line still on the pad */
+  .tear::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 9px;
+    border-top: 2px dashed rgba(142, 68, 236, 0.55);
+  }
+  /* The page's top edge, with the half-holes left by the perforation and a soft lift shadow */
+  .tear::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 14px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 14'%3E%3Cpath d='M0 1 H4 A6 6 0 0 0 16 1 H20 V14 H0 Z' fill='%23FCFCFC'/%3E%3C/svg%3E")
+      0 0/20px 14px repeat-x;
+    filter: drop-shadow(0 -1px 2px rgba(0, 0, 0, 0.12));
+  }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 40px 24px 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 88px;
+  }
+  .site-foot {
+    display: block;
+    padding-top: 88px;
+    padding-bottom: 40px;
+    font-size: 13px;
+    color: #707070;
+  }
+
+  /* ---------- 1. Hero ---------- */
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px 48px;
+    margin-bottom: -36px;
+  }
+  .hero-text {
+    flex: 1 1 400px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .hero h1 {
+    margin: 0;
+    font-weight: 640;
+    font-size: clamp(44px, 6.6vw, 84px);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    font-variation-settings: "ROND" 100;
+    color: #2a1458; /* deep purple: the dark of the lilac pad and Say hi oval */
+  }
+  /* Sub-line as a pale-pink ticket (the design file's tape-line style) */
+  .hero-sub {
+    margin: 0;
+    align-self: flex-start;
+    max-width: 100%;
+    transform: rotate(-1.5deg);
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.12)) drop-shadow(0 0 1px rgba(0, 0, 0, 0.25));
+  }
+  .ticket {
+    display: inline-block;
+    max-width: 100%;
+    box-sizing: border-box;
+    font-size: clamp(13px, 3.9vw, 18px);
+    line-height: 1.35;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: #7a1240;
+    background: #fde4ef;
+    padding: 12px 30px;
+    border-radius: 6px;
+    outline: 2px dashed #e83e8c;
+    outline-offset: -7px;
+    text-wrap: balance;
+    -webkit-mask:
+      radial-gradient(circle 9px at 0 50%, #0000 97%, #000) left/51% 100% no-repeat,
+      radial-gradient(circle 9px at 100% 50%, #0000 97%, #000) right/51% 100% no-repeat;
+    mask:
+      radial-gradient(circle 9px at 0 50%, #0000 97%, #000) left/51% 100% no-repeat,
+      radial-gradient(circle 9px at 100% 50%, #0000 97%, #000) right/51% 100% no-repeat;
+  }
+
+  /* Sticker pile: everything sized in container units so it scales together. */
+  .pile {
+    flex: 1 1 340px;
+    max-width: 480px;
+    width: 100%;
+    aspect-ratio: 10 / 8.4;
+    position: relative;
+    container-type: inline-size;
+  }
+  .pile :global(.pile-portrait) {
+    position: absolute;
+    left: 25%;
+    top: 13%;
+    width: 50%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: 50% 50%;
+    border-radius: 50%;
+    border: 1.4cqw solid #fff;
+    box-sizing: border-box;
+    box-shadow: 0 1.2cqw 3cqw rgba(0, 0, 0, 0.18);
+    transform: rotate(-3deg);
+  }
+  .pile-stickers {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .stk {
+    position: absolute;
+    border: 0.3cqw solid #fff;
+    box-shadow: 0 0.8cqw 2cqw rgba(0, 0, 0, 0.14);
+    font-weight: 700;
+    line-height: 1.05;
+    white-space: nowrap;
+    box-sizing: border-box;
+  }
+  .stk-accountant {
+    left: 3%;
+    top: 12%;
+    transform: rotate(-12deg);
+    background: #168552;
+    color: #fff;
+    border-radius: 2cqw;
+    padding: 2.2cqw 3.4cqw;
+    font-size: 4.4cqw;
+  }
+  .stk-cofounder {
+    left: 63%;
+    top: 4%;
+    transform: rotate(10deg);
+    background: #d0377d;
+    color: #fff;
+    border-radius: 999px;
+    padding: 2.2cqw 4cqw;
+    font-size: 4.6cqw;
+  }
+  .stk-marketer {
+    left: 64%;
+    top: 52%;
+    transform: rotate(-7deg);
+    background: #c0550a;
+    color: #fff;
+    border-radius: 2cqw;
+    padding: 2cqw 3.2cqw;
+    font-size: 4.8cqw;
+  }
+  .stk-graduate {
+    left: 0%;
+    top: 54%;
+    transform: rotate(6deg);
+    background: #ffd23f;
+    color: #000;
+    border-radius: 2cqw;
+    padding: 1.8cqw 3cqw;
+    font-size: 3.6cqw;
+  }
+  .stk-ai {
+    left: 33%;
+    top: 79%;
+    transform: rotate(-4deg);
+    background: #2f6fed;
+    color: #fff;
+    border-radius: 999px;
+    padding: 2.2cqw 4cqw;
+    font-size: 4.6cqw;
+  }
+
+  /* ---------- 2. Stories ---------- */
+  .stories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 80px 72px;
+  }
+  .story {
+    --pill-gap: 16px;
+    display: flow-root;
+  }
+  .story--wide {
+    grid-column: 1 / -1;
+  }
+  .story--finance {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  /* Each story is split into a side part (pill, heading, sticker) and a body part (text).
+     On phones and tablets the split is invisible: both parts behave as if they weren't there. */
+  .st-side,
+  .st-body {
+    display: contents;
+  }
+  /* Pill row. The gap between a pill and its heading is the same on every story. */
+  .st-head {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: var(--pill-gap);
+  }
+  /* Finance stacks with a 14px flex gap, so take that back off */
+  .story--finance .st-head {
+    margin-bottom: calc(var(--pill-gap) - 14px);
+  }
+  .st-tag {
+    display: inline-block;
+    color: #00323c;
+    background: #3acfe6;
+    border: 2px solid #000;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1;
+    padding: 8px 15px;
+    white-space: nowrap;
+    box-shadow: 2px 2px 0 #000;
+  }
+  .st-h {
+    margin: 0 0 14px;
+    font-weight: 600;
+    font-size: 25px;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    font-variation-settings: "ROND" 70;
+  }
+  .st-h--flush {
+    margin: 0;
+  }
+  /* Each heading line on its own line (same as a line break) */
+  .st-line {
+    display: block;
+  }
+  .st-p {
+    margin: 0 0 14px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: #444;
+  }
+  .st-p--last {
+    margin: 0;
+  }
+  .st-p--measure {
+    max-width: 60ch;
+  }
+
+  /* Quote / note with a yellow left line */
+  .st-quote {
+    margin: 4px 0 0;
+    padding-left: 14px;
+    border-left: 3px solid #ffd23f;
+    font-size: 17px;
+    line-height: 1.5;
+    font-weight: 600;
+    color: #000;
+  }
+  .st-quote p {
+    margin: 0;
+  }
+  .st-quote footer {
+    display: block;
+    font-weight: 400;
+    font-size: 14px;
+    color: #707070;
+    margin-top: 2px;
+  }
+  .st-note {
+    font-weight: 400;
+    color: #444;
+  }
+  .st-note b {
+    color: #000;
+  }
+
+  /* Positioning sticker: two swapped pills */
+  .st-swap-wrap {
+    display: flex;
+    margin: 4px 0 18px 18px;
+  }
+  .st-swap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+  }
+  .st-swap .old {
+    background: #f1f1f1;
+    color: #555;
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+    border: 2px solid #b5b5b5;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-weight: 600;
+    font-size: 14px;
+    transform: rotate(-8deg) translateY(6px);
+  }
+  .st-swap .new {
+    background: #ffd23f;
+    color: #000;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-weight: 800;
+    font-size: 16px;
+    transform: rotate(4deg) translate(-4px, -8px);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Paid ads sticker: floating ad campaign card */
+  .st-ads-float {
+    float: right;
+    margin: -78px -10px 12px 20px;
+    shape-outside: margin-box;
+  }
+  .st-ads {
+    width: 180px;
+    box-sizing: border-box;
+    background: #fff;
+    border: 2px solid #000;
+    border-radius: 14px;
+    padding: 10px 12px 12px;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.14);
+    transform: rotate(5deg);
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .st-ads .a-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #707070;
+    font-weight: 600;
+    font-size: 11px;
+  }
+  .st-ads .a-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #e83e8c;
+  }
+  .st-ads .a-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0;
+    font-size: 16px;
+  }
+  .st-ads .a-toggle {
+    position: relative;
+    width: 34px;
+    height: 20px;
+    border-radius: 999px;
+    background: #d6d6d6;
+    flex: 0 0 auto;
+  }
+  .st-ads .a-toggle i {
+    position: absolute;
+    left: 3px;
+    top: 3px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  }
+  .st-ads .a-day {
+    margin-left: auto;
+    color: #707070;
+    font-size: 13px;
+  }
+  .st-ads .a-stats {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1.5px dashed #ccc;
+    padding-top: 7px;
+    color: #444;
+  }
+  .st-ads .a-stats b {
+    margin-left: 3px;
+  }
+  .st-ads .a-stats span {
+    white-space: nowrap;
+  }
+
+  /* Recognition sticker: taped photo print */
+  .dp-photo {
+    position: relative;
+    float: left;
+    width: 220px;
+    margin: 4px 36px 10px 12px;
+    padding: 7px 7px 26px;
+    background: #fff;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    transform: rotate(-5deg);
+    shape-outside: margin-box;
+  }
+  .dp-photo :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+  .tape {
+    position: absolute;
+    left: 50%;
+    top: -12px;
+    transform: translateX(-50%) rotate(-6deg);
+    width: 74px;
+    height: 22px;
+    background: rgba(255, 210, 63, 0.72);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    clip-path: polygon(0 0, 100% 0, 97% 20%, 100% 40%, 97% 60%, 100% 80%, 97% 100%, 0 100%, 3% 80%, 0 60%, 3% 40%, 0 20%);
+    z-index: 2;
+  }
+
+  /* Coding with AI sticker: graduation cap floated beside the heading's second line; the text wraps round it */
+  .st-cap {
+    float: right;
+    width: 170px;
+    height: 119px;
+    max-width: none;
+    margin: -14px -8px 4px 12px;
+    shape-outside: margin-box;
+    transform: rotate(12deg);
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.18));
+    pointer-events: none;
+  }
+
+  /* Finance sticker: torn receipt */
+  .st-receipt-pos {
+    align-self: flex-end;
+    margin: 6px 24px 0 0;
+  }
+  /* The receipt sits under the heading in the markup (for desktop); on phones it still shows last */
+  .story--finance .st-receipt-pos {
+    order: 1;
+  }
+  .st-receipt-wrap {
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.14));
+    transform: rotate(4deg);
+  }
+  .st-receipt {
+    width: 190px;
+    box-sizing: border-box;
+    background: #fff;
+    padding: 12px 16px 22px;
+    font-size: 14px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50%/14px 100%;
+    mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50%/14px 100%;
+  }
+  .st-receipt .r-h {
+    font-size: 11px;
+    font-weight: 700;
+    color: #707070;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .st-receipt .r-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .st-receipt .r-x {
+    color: #707070;
+    text-decoration: line-through;
+  }
+  .st-receipt .r-ok {
+    font-weight: 800;
+    border-top: 1.5px dashed #bbb;
+    margin-top: 6px;
+    padding-top: 6px;
+  }
+
+  /* ---------- 3. Notebook strip ---------- */
+  .nb-band {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin: 0 calc(50% - 50vw) 16px;
+    padding: 88px max(24px, calc(50vw - 536px)) 80px;
+    background: #fff4d9;
+    border-bottom: 1px solid #e3cf9f;
+    /* Stack of page edges, then a soft shadow */
+    box-shadow:
+      0 5px 0 #faebc8,
+      0 6px 0 #dcc594,
+      0 11px 0 #f4e2b6,
+      0 12px 0 #d3ba85,
+      0 17px 0 #edd8a5,
+      0 18px 0 #c9ae76,
+      0 26px 18px -10px rgba(0, 0, 0, 0.12);
+  }
+  /* Scalloped top edge */
+  .nb-band::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -18px;
+    height: 20px;
+    background: #fff4d9;
+    -webkit-mask: radial-gradient(12px at 50% 20px, #000 98%, #0000) 0 0/24px 20px repeat-x;
+    mask: radial-gradient(12px at 50% 20px, #000 98%, #0000) 0 0/24px 20px repeat-x;
+  }
+  /* Spiral binding wire loops */
+  .nb-band::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -24px;
+    height: 46px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46'%3E%3Ccircle cx='20' cy='33' r='5.5' fill='%23E6D3A8'/%3E%3Cpath d='M20 33 C 12 24, 11 8, 21 3 C 27 1, 30 6, 27 12' fill='none' stroke='%23222' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")
+      10px 0/40px 46px repeat-x;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .nb-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .nb-h {
+    margin: 0;
+    font-weight: 720;
+    font-size: clamp(40px, 5.4vw, 68px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variation-settings: "ROND" 100;
+  }
+  .nb-sub {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.5;
+    color: #444;
+  }
+  .nb-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 20px;
+  }
+  .nb-tag {
+    align-self: flex-start;
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    transform: rotate(-2deg);
+  }
+  /* How I used it: black, a touch heavier */
+  .nb-line {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.55;
+    font-weight: 460;
+    color: #000;
+  }
+  .nowrap {
+    white-space: nowrap;
+  }
+  .nb-more {
+    align-self: flex-start;
+    font-weight: 700;
+    font-size: 18px;
+    text-decoration: none;
+    border-bottom: 2px solid #2f6fed;
+    padding-bottom: 2px;
+  }
+
+  /* ---------- 4. Say hi ---------- */
+  .hi-oval {
+    align-self: center;
+    width: min(100%, 680px);
+    aspect-ratio: 16 / 10;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px;
+    background: #efe8ff;
+    border-radius: 50%;
+    outline: 1.5px dashed rgba(142, 68, 236, 0.55);
+    outline-offset: -16px;
+  }
+  .hi-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 26px;
+  }
+  .hi-h {
+    margin: 0;
+    font-weight: 700;
+    font-size: clamp(56px, 8vw, 96px);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    color: #2a1458;
+  }
+  .hi-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+  .pill {
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 19px;
+    line-height: 1;
+    padding: 15px 26px;
+    border-radius: 999px;
+    border: 6px solid;
+    box-sizing: border-box;
+  }
+  .pill:hover {
+    filter: brightness(1.05);
+  }
+  .pill--email,
+  .pill--email:hover {
+    background: #ffd23f;
+    border-color: #fff0a8;
+    color: #3d2e00;
+  }
+  .pill--linkedin,
+  .pill--linkedin:hover {
+    background: #36b37e;
+    border-color: #a8e6c8;
+    color: #04261a;
+  }
+
+  /* ---------- Desktop and tablet (above phone width) ---------- */
+  @media (min-width: 641px) {
+    /* Notebook preview cards: even out line lengths so no card ends on a short stub line */
+    .nb-line {
+      text-wrap: balance;
+    }
+    .nb-grid .nb-card {
+      padding-right: 16px;
+    }
+    /* Say hi oval a little smaller on desktop, so it hugs "Say hi." and the two buttons */
+    .hi-oval {
+      width: min(100%, 600px);
+    }
+    /* Ticket sits under the headline */
+    .hero-sub {
+      order: 1;
+    }
+    /* Readable line length: each story's column is capped so body text runs about 60-70 characters a line */
+    .story {
+      max-width: 580px;
+    }
+  }
+  /* Desktop: headline on the left, sticker pile beside it on the right, vertically centred against the text */
+  @media (min-width: 760px) {
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      align-items: center;
+    }
+    .pile {
+      justify-self: end;
+    }
+    /* Keep the ticket on one line in the narrower text column */
+    .ticket {
+      white-space: nowrap;
+      font-size: clamp(14px, 1.9vw, 18px);
+    }
+  }
+  /* ---------- Desktop stories: heading and sticker on the left, body text on the right ---------- */
+  @media (min-width: 780px) {
+    .stories {
+      grid-template-columns: 1fr;
+      row-gap: 88px;
+    }
+    .story,
+    .story--finance {
+      display: grid;
+      /* Heading column and text column are the same width (435px), with a 48px gutter between them,
+         so the gutter sits on the centre line of the page and the margins on either side match. */
+      grid-template-columns: minmax(240px, 435px) 435px;
+      column-gap: 48px;
+      justify-content: center;
+      /* top-aligned: each pill starts level with the first line of its text */
+      align-items: start;
+      max-width: none;
+    }
+    /* Left column is right-aligned, so every heading ends at the gutter next to its text
+       and any spare width falls on the outer left instead of between heading and text */
+    .st-side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+    }
+    .st-side .st-head {
+      justify-content: flex-end;
+    }
+    .st-body {
+      display: block;
+    }
+    .story--finance .st-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .st-side .st-h {
+      margin-bottom: 0;
+      text-wrap: balance; /* no single word left alone on a heading line */
+    }
+    .st-line {
+      text-wrap: balance;
+    }
+    .story--finance .st-head {
+      margin-bottom: var(--pill-gap);
+    }
+    .st-p--measure {
+      max-width: none;
+    }
+
+    /* Stickers: each story puts its sticker somewhere different, so the rows don't look formulaic */
+
+    /* Positioning: the two pills sit well below the heading, set in from the gutter */
+    .story--positioning .st-swap-wrap {
+      /* set in up to 72px, less when the column is narrow so the pills never leave it */
+      margin: 48px clamp(0px, calc(100% - 270px), 72px) 0 0;
+    }
+    .st-swap {
+      flex-wrap: nowrap;
+      white-space: nowrap;
+    }
+
+    /* Paid ads (narrower desktops): the ad card sits under the heading, at the right */
+    .st-ads-float {
+      float: none;
+      order: 1;
+      align-self: flex-end;
+      margin: 14px 0 0;
+    }
+    .st-ads {
+      width: 170px;
+    }
+
+    /* Recognition: a smaller photo print floats at the right of the text column; the text wraps beside it */
+    .story--wide .st-body {
+      display: flow-root;
+    }
+    .dp-photo {
+      float: right;
+      width: 150px;
+      padding: 6px 6px 20px;
+      margin: 6px 6px 8px 22px;
+      transform: rotate(4deg);
+    }
+
+    /* Coding with AI: the cap sits just under the heading at the right end of the left column */
+    .story--coding .st-h {
+      position: relative;
+      margin-bottom: 96px;
+    }
+    .st-cap {
+      float: none;
+      position: absolute;
+      right: 4px;
+      top: calc(100% - 2px);
+      width: 140px;
+      height: 98px;
+      margin: 0;
+    }
+
+    /* Finance: the receipt sits under the heading */
+    .story--finance .st-receipt-pos {
+      align-self: flex-end;
+      margin: 24px 56px 0 0;
+    }
+  }
+
+
+  /* Paid ads (wide screens, where the left column has room): the card sits beside the heading */
+  @media (min-width: 1100px) {
+    .story--ads .st-side {
+      position: relative;
+    }
+    /* beside the heading's second line, on the outer side, so the first line stays whole */
+    .story--ads .st-ads-float {
+      position: absolute;
+      left: -72px;
+      top: 96px;
+      margin: 0;
+    }
+  }
+
+  /* ---------- Animations (all screen sizes; switched off entirely by "Reduce motion", see global.css) ----------
+     Only opacity, translate, scale and rotate move, so they're cheap for the browser. They use the separate
+     translate/scale/rotate properties, which stack on top of each sticker's own tilt instead of replacing it.
+     The headline and portrait never animate, so the page's main content shows instantly. */
+  /* 1. Hero: the five stickers land on the pile one after another */
+  .stk {
+    animation: sticker-land 480ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .stk-accountant { animation-delay: 150ms; }
+  .stk-cofounder { animation-delay: 240ms; }
+  .stk-marketer { animation-delay: 330ms; }
+  .stk-graduate { animation-delay: 420ms; }
+  .stk-ai { animation-delay: 510ms; }
+
+  /* 3. Stories: each story's sticker settles into place as it scrolls into view.
+     Browsers without scroll-driven animations (Firefox for now) just show the stickers as they are. */
+  @supports (animation-timeline: view()) {
+    .st-swap,
+    .st-ads,
+    .dp-photo,
+    .st-cap,
+    .st-receipt-wrap {
+      animation: sticker-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 90%;
+    }
+  }
+  @keyframes sticker-land {
+    from {
+      opacity: 0;
+      translate: 0 -24px;
+      scale: 1.3;
+      rotate: -10deg;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+      rotate: 0deg;
+    }
+  }
+  @keyframes sticker-settle {
+    from {
+      opacity: 0;
+      translate: 0 28px;
+      scale: 0.85;
+      rotate: 6deg;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+      rotate: 0deg;
+    }
+  }
+
+  /* ---------- Phone ---------- */
+  @media (max-width: 640px) {
+    /* Hero text centred on phones */
+    .hero-text {
+      align-items: center;
+      text-align: center;
+    }
+    .hero-sub {
+      align-self: center;
+    }
+    .ticket {
+      padding: 11px 20px;
+      font-size: clamp(12.5px, 3.6vw, 18px);
+    }
+    .st-ads-float {
+      margin: -64px 0 10px 14px;
+    }
+    .st-ads {
+      width: 150px;
+    }
+    /* Keeps "Clicks ✓  Customers ✗" on one line in the narrower phone card */
+    .st-ads .a-stats {
+      font-size: 11.5px;
+    }
+    .dp-photo {
+      width: 140px;
+      margin: 4px 18px 8px 4px;
+      padding: 6px 6px 20px;
+    }
+    .st-cap {
+      width: 112px;
+      height: 78px;
+      margin: -6px -22px 2px 4px;
+    }
+    .hi-oval {
+      aspect-ratio: 1 / 1;
+      width: min(100%, 360px);
+      padding: 28px;
+    }
+  }
+  /* Smallest phones: a slightly smaller cap so "Now doing marketing" still fits beside it */
+  @media (max-width: 380px) {
+    .st-cap {
+      width: 88px;
+      height: 62px;
+    }
+  }
+</style>
