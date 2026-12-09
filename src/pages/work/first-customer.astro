@@ -1,0 +1,94 @@
+---
+import CaseLayout from "../../layouts/CaseLayout.astro";
+---
+
+<CaseLayout
+  heading="Our first customer came from something I wrote"
+  point="We didn't find our first customer through ads or cold email. She read something I wrote, liked how I put things, and came to us."
+  tag="Customer story"
+  tagTilt={-2}
+  next={{
+    href: "/work/repositioning",
+    heading: "Our best message came from customers, not from us",
+    tag: "Positioning",
+    tagTilt: 3,
+  }}
+  gap={64}
+  headerGap={26}
+>
+  <section class="fc-proof" aria-label="The proof">
+    <div class="cs-card" style="transform: rotate(-0.6deg)">
+      <span class="pf-k">The words</span>
+      <p class="pf-q hand-font">“I just love how you word it. A fresh perspective and style.”</p>
+      <p class="cs-card-t">Tiffany, co-owner of The Courtyard Playhouse, on my LinkedIn post about their improv course.</p>
+      <a class="pf-link" href="https://lnkd.in/p/dWCJaxDv" target="_blank" rel="noopener"
+        >See the post<span class="visually-hidden"> (opens in a new tab)</span></a
+      >
+    </div>
+    <div class="cs-card" style="transform: rotate(0.5deg)">
+      <span class="pf-k">The writing</span>
+      <p class="pf-big pf-big--title">Play – A Cure to Perfectionism</p>
+      <p class="cs-card-t">She asked me to turn the post into a blog post for their site. I did, and mentioned Workcraft.</p>
+      <a class="pf-link" href="https://courtyardplayhouse.com/play-a-cure-to-perfectionism/" target="_blank" rel="noopener"
+        >Read the blog post<span class="visually-hidden"> (opens in a new tab)</span></a
+      >
+    </div>
+    <div class="cs-card" style="transform: rotate(-0.4deg)">
+      <span class="pf-k">The result</span>
+      <p class="pf-big">~14 roles</p>
+      <p class="cs-card-t">
+        Two weeks later, she asked about Workcraft herself. She became our first customer, and has hired for about 14 roles
+        with us since April 2025, without ever leaving.
+      </p>
+    </div>
+  </section>
+
+  <section class="fc-end">
+    <p class="lesson">Then I wrote their case study.</p>
+    <a class="pf-link fc-link" href="https://workcraft.ai/customers/courtyard-playhouse" target="_blank" rel="noopener"
+      >Read the Courtyard case study<span class="visually-hidden"> (opens in a new tab)</span></a
+    >
+  </section>
+</CaseLayout>
+
+<style>
+  .fc-proof {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 26px;
+    align-items: stretch;
+  }
+  .pf-k {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #707070;
+  }
+  .pf-q {
+    margin: 0;
+    font-size: clamp(30px, 3.4vw, 38px);
+    line-height: 1.15;
+    color: #2f6fed;
+  }
+  .pf-big {
+    margin: 0;
+    font-weight: 750;
+    font-size: clamp(44px, 6vw, 64px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .pf-big--title {
+    font-size: clamp(28px, 3vw, 34px);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .fc-end {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .fc-link {
+    margin-left: 6px;
+  }
+</style>

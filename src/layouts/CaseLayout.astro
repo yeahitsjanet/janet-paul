@@ -1,0 +1,54 @@
+---
+// Shared layout for the three case study pages: top bar, cyan pill, heading, the point, the proof (slot),
+// then a "Next case study" card. The pages loop: repositioning → meta-ads → first-customer → repositioning.
+import Base from "./Base.astro";
+import "../styles/case.css";
+
+interface Props {
+  /** The page heading. Also the page title (with " · Janet Paul" after it). */
+  heading: string;
+  /** The one- or two-sentence point under the heading. Also the page's description. */
+  point: string;
+  tag: string;
+  tagTilt: number;
+  next: { href: string; heading: string; tag: string; tagTilt: number };
+  /** Space between the page's sections, as in each design file. */
+  gap?: number;
+  /** Space between the pill, heading and point. */
+  headerGap?: number;
+}
+
+const { heading, point, tag, tagTilt, next, gap = 72, headerGap = 22 } = Astro.props;
+---
+
+<Base title={`${heading} · Janet Paul`} description={point}>
+  <div class="cs-site">
+    <div class="cs-page" style={`--cs-gap:${gap}px`}>
+      <nav class="cs-top" aria-label="Site">
+        <a href="/" class="cs-home">Janet Paul</a>
+        <a href={next.href} class="cs-next-link">Next case study</a>
+      </nav>
+
+      <main class="cs-main">
+        <header class="cs-header" style={`gap:${headerGap}px`}>
+          <div><span class="topic-pill" style={`transform: rotate(${tagTilt}deg)`}>{tag}</span></div>
+          <h1 class="cs-h1">{heading}</h1>
+          <p class="cs-lede">{point}</p>
+          <slot name="header" />
+        </header>
+
+        <slot />
+      </main>
+
+      <a href={next.href} class="cs-next">
+        <span class="cs-next-text">
+          <span class="cs-next-label">Next case study</span>
+          <span class="cs-next-title">{next.heading}</span>
+        </span>
+        <span class="topic-pill" style={`transform: rotate(${next.tagTilt}deg)`}>{next.tag}</span>
+      </a>
+
+      <footer class="cs-foot">© 2026 Janet Paul, Dubai</footer>
+    </div>
+  </div>
+</Base>

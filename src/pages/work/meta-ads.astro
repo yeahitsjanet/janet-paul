@@ -1,0 +1,368 @@
+---
+import { Picture } from "astro:assets";
+import CaseLayout from "../../layouts/CaseLayout.astro";
+import selfRoast from "../../assets/ads/self-roast.png";
+import sixReasons from "../../assets/ads/6-reasons-why.png";
+import horror from "../../assets/ads/tiny-horror-story.png";
+
+const ads = [
+  {
+    img: selfRoast,
+    alt: "Self roast ad: Useless if nobody applies to your job. Built for when 200 people do.",
+    name: "Self roast",
+    text: `The idea: admit a real trade-off (we don't find candidates for you), so the promise is easier to believe and recruiters scroll past. Borrowed from Buckley's cough syrup: "It tastes awful. And it works."`,
+    share: 14,
+    clicks: "10 clicks",
+    tilt: -0.8,
+  },
+  {
+    img: sixReasons,
+    alt: "6 reasons why ad: a whiteboard table comparing Workcraft with doing the hiring yourself",
+    name: "6 reasons why",
+    text: "A whiteboard table: Workcraft next to doing the hiring yourself, row by row. The idea: show the answer, not the pain.",
+    share: 4,
+    clicks: "2 clicks",
+    tilt: 0.6,
+  },
+  {
+    img: horror,
+    alt: "Tiny horror story ad: a short poem about hiring without HR, ending with true story",
+    name: "Tiny horror story",
+    text: "A short poem about hiring without HR: covering for the person who left, hundreds of applicants, then losing your top pick to another offer. Every line came from our first customer's last hire. The only ad people shared and saved.",
+    share: 82,
+    clicks: "134 clicks",
+    tilt: -0.4,
+  },
+];
+---
+
+<CaseLayout
+  heading="I stopped our ads on day 6, with half the budget left"
+  point="The ads got cheap clicks, but from people who enjoy a hiring story, not people with a role to fill. More money wouldn't change who saw them, so I stopped."
+  tag="Paid ads"
+  tagTilt={2}
+  next={{
+    href: "/work/first-customer",
+    heading: "Our first customer came from something I wrote",
+    tag: "Customer story",
+    tagTilt: -3,
+  }}
+>
+  <p class="cs-p ma-bg">
+    <b>Background:</b> two earlier rounds asked Meta for clicks and got over 1,100, with no sign-ups. For this round I asked for
+    sign-ups, we fixed tracking and onboarding first, and I wrote down what green, amber and red would look like.
+  </p>
+
+  <section class="ma-ads" aria-labelledby="three-ads">
+    <h2 id="three-ads" class="cs-h2 ma-h2">The three ads</h2>
+    <div class="ma-grid">
+      {
+        ads.map((ad) => (
+          <article class="ad" style={`transform: rotate(${ad.tilt}deg)`}>
+            <Picture
+              src={ad.img}
+              alt={ad.alt}
+              formats={["avif", "webp"]}
+              fallbackFormat="jpg"
+              widths={[320, 480, 640, 900]}
+              sizes="(max-width: 640px) calc(100vw - 48px), 320px"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="ad-body">
+              <h3 class="ad-name">{ad.name}</h3>
+              <p class="ad-txt">{ad.text}</p>
+              <div class="ad-bar" aria-hidden="true">
+                <i style={`width: ${ad.share}%`} />
+              </div>
+              <div class="ad-stat">
+                <span>{ad.share}% of the budget</span>
+                <span>{ad.clicks}</span>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="ma-money" aria-label="What the money bought">
+    <div class="fn-row">
+      <div class="fn-bar" style="width: 100%; background: #000"></div>
+      <div><div class="fn-num">~$400</div><div class="fn-lbl">across 3 rounds</div></div>
+    </div>
+    <div class="fn-row">
+      <div class="fn-bar" style="width: 38%; background: #D9600B"></div>
+      <div><div class="fn-num">4</div><div class="fn-lbl">sign-ups</div></div>
+    </div>
+    <div class="fn-row">
+      <div class="fn-bar" style="width: 6%; min-width: 22px; border: 2px dashed #999"></div>
+      <div><div class="fn-num">0</div><div class="fn-lbl">jobs posted</div></div>
+    </div>
+  </section>
+
+  <section class="tl" aria-label="Timeline">
+    <div class="tl-pt">
+      <span class="tl-dot" style="background: #2F6FED" aria-hidden="true">1</span>
+      <div class="tl-t">Launch</div>
+      <div class="tl-s">Three ads, one budget, green, amber and red written down.</div>
+    </div>
+    <div class="tl-pt">
+      <span class="tl-dot" style="background: #D0377D" aria-hidden="true">6</span>
+      <div class="tl-t">Stopped on day 6</div>
+      <div class="tl-s">About half the budget still unspent.</div>
+    </div>
+    <div class="tl-pt">
+      <span class="tl-dot" style="background: #168552" aria-hidden="true"
+        ><svg width="20" height="20" viewBox="0 0 20 20"
+          ><path d="M4 4h12M4 9h12M4 14h7" stroke="#fff" stroke-width="2.5" stroke-linecap="round"></path></svg
+        ></span
+      >
+      <div class="tl-t">Effort moves to our blog</div>
+      <div class="tl-s">The time went into writing instead.</div>
+    </div>
+    <div class="tl-pt">
+      <span class="tl-dot" style="background: #C0550A; font-size: 17px" aria-hidden="true">3x</span>
+      <div class="tl-t">A month later</div>
+      <div class="tl-s">3x Google impressions, page 1, and about 28% inside Google's AI answers.</div>
+    </div>
+  </section>
+
+  <section class="ma-notes" aria-label="What it taught me">
+    <div class="note" style="background: #FDE4EF">
+      <h3>Meta picked a favourite</h3>
+      <p>
+        I gave all three ads one budget, and within days Meta sent most of it to the poem. The other two barely ran, so we
+        never learnt if they could work. Meta's report put the poem above average for engagement but in the bottom 35% for
+        sign-ups: people liked it, but they weren't buyers.
+      </p>
+    </div>
+    <div class="note" style="background: #FFF4D9">
+      <h3>Why I stopped on day 6</h3>
+      <p>
+        4 people signed up, and only 1 was a real buyer (the others: a job seeker, someone with no company yet, and one we
+        couldn't tell). None posted a job. The ads reached people who enjoy a hiring story, not people with a role to fill,
+        and more money wouldn't change that. So I stopped on day 6, with about half the budget unspent.
+      </p>
+    </div>
+    <div class="note" style="background: #DDF6EA">
+      <h3>What I'd do next time</h3>
+      <p>
+        Give each ad its own budget, so Meta can't pick a favourite before you learn anything. Set an early stop rule, not
+        just a verdict at the end. And for a buyer who has to trust a new tool, a trusted channel beats a cheap one: search,
+        communities and personal outreach.
+      </p>
+    </div>
+  </section>
+</CaseLayout>
+
+<style>
+  .ma-bg {
+    font-size: 16px;
+    color: #555;
+  }
+  .ma-bg b {
+    color: #000;
+  }
+  .ma-ads {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .ma-h2 {
+    font-size: clamp(28px, 3.6vw, 40px);
+  }
+  .ma-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+    gap: 26px;
+  }
+  .ad {
+    background: #fff;
+    border: 2px solid #000;
+    border-radius: 20px;
+    box-shadow: 5px 5px 0 #000;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .ad :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-bottom: 2px solid #000;
+  }
+  .ad-body {
+    padding: 20px 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+  }
+  .ad-name {
+    margin: 0;
+    font-weight: 700;
+    font-size: 21px;
+    line-height: 1.2;
+  }
+  .ad-txt {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #444;
+  }
+  .ad-bar {
+    height: 12px;
+    border-radius: 999px;
+    background: #ededed;
+    overflow: hidden;
+    margin-top: auto;
+  }
+  .ad-bar i {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: #e83e8c;
+  }
+  .ad-stat {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 600;
+    color: #222;
+  }
+
+  /* What the money bought */
+  .ma-money {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .fn-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 190px;
+    align-items: center;
+    gap: 16px;
+  }
+  .fn-bar {
+    height: 64px;
+    border-radius: 14px;
+    box-sizing: border-box;
+  }
+  .fn-num {
+    font-weight: 750;
+    font-size: clamp(30px, 4vw, 44px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .fn-lbl {
+    font-size: 15px;
+    color: #444;
+    margin-top: 4px;
+  }
+
+  /* Timeline */
+  .tl {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    position: relative;
+  }
+  .tl::before {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    top: 23px;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 12px);
+  }
+  .tl-pt {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+  }
+  .tl-dot {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 15px;
+    color: #fff;
+  }
+  .tl-t {
+    font-weight: 700;
+    font-size: 17px;
+    line-height: 1.3;
+  }
+  .tl-s {
+    font-size: 15px;
+    line-height: 1.45;
+    color: #444;
+  }
+
+  /* Notes */
+  .ma-notes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 20px;
+  }
+  .note {
+    border-radius: 18px;
+    padding: 24px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .note h3 {
+    margin: 0;
+    font-weight: 700;
+    font-size: 21px;
+    line-height: 1.2;
+  }
+  .note p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+  }
+
+  @media (max-width: 640px) {
+    .fn-row {
+      grid-template-columns: minmax(0, 1fr) 130px;
+    }
+    .fn-bar {
+      height: 48px;
+    }
+    .tl {
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    .tl::before {
+      left: 23px;
+      right: auto;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      height: auto;
+      background: repeating-linear-gradient(#000 0 6px, transparent 6px 12px);
+    }
+    .tl-pt {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 4px 16px;
+    }
+    .tl-pt .tl-dot {
+      grid-row: span 2;
+    }
+  }
+</style>
