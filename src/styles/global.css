@@ -7,6 +7,15 @@
   font-display: swap;
 }
 
+/* Caveat Bold (SIL OFL), self-hosted: the handwriting font for corrections and notes. */
+@font-face {
+  font-family: "Caveat";
+  src: url("/fonts/caveat-700-subset.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -60,7 +69,7 @@ svg {
   border: 0;
 }
 
-/* No animation in v1. This keeps it that way if any is added later. */
+/* Respect "Reduce motion": no animation or transitions at all. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -116,4 +125,41 @@ svg {
   font-size: 13px;
   line-height: 1.4;
   color: #707070;
+}
+
+/* ---------- Shared: handwriting (Caveat; symbols it lacks, like ✓, fall back to Allo) ---------- */
+.hand-font {
+  font-family: "Caveat", "Allo", cursive;
+  font-weight: 700;
+}
+
+/* ---------- Shared: cyan topic pill ---------- */
+.topic-pill {
+  display: inline-block;
+  color: #00323c;
+  background: #3acfe6;
+  border: 2px solid #000;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+  padding: 8px 15px;
+  white-space: nowrap;
+  box-shadow: 2px 2px 0 #000;
+}
+
+/* ---------- Shared: hand-drawn wavy strike-through (wraps an inline word) ---------- */
+.scribble {
+  position: relative;
+  display: inline-block;
+}
+.scribble svg {
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  width: calc(100% + 12px);
+  height: 18px;
+  max-width: none;
+  transform: translateY(-45%);
+  overflow: visible;
 }

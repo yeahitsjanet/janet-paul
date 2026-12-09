@@ -14,3 +14,8 @@ pyftsubset node_modules/allo-font/fonts/webfonts/AlloVariable.woff2 \
 fonttools varLib.instancer "$TMP/subset.woff2" wght=400:800 ROND=50:100 -o public/fonts/allo-subset.woff2
 cp node_modules/allo-font/OFL.txt public/fonts/OFL.txt
 rm -rf "$TMP"
+
+# Caveat Bold (handwriting, SIL OFL) from the design handoff: Latin + punctuation only.
+# Run by hand when needed:
+#   pyftsubset path/to/caveat-700.woff2 --unicodes="U+0020-007E,U+00A0-00FF,U+2010-2027,U+2030-203A,U+20AC" \
+#     --layout-features='*' --flavor=woff2 --output-file=public/fonts/caveat-700-subset.woff2

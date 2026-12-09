@@ -1,0 +1,140 @@
+---
+import CaseLayout from "../../layouts/CaseLayout.astro";
+import Scribble from "../../components/Scribble.astro";
+---
+
+<CaseLayout
+  heading="Our best message came from customers, not from us"
+  point="We didn't invent what Workcraft says. We listened until customers said it for us, then used their words everywhere."
+  tag="Positioning"
+  tagTilt={-2}
+  next={{
+    href: "/work/meta-ads",
+    heading: "I stopped our ads on day 6, with half the budget left",
+    tag: "Paid ads",
+    tagTilt: 3,
+  }}
+>
+  <div class="tl-list" slot="header" aria-label="How our tagline changed">
+    <span class="tl-x scribble"><del>AI hiring assistant</del><Scribble /></span>
+    <span class="tl-x scribble"><del>Hire without ever looking at a resume</del><Scribble /></span>
+    <span class="tl-now hand-font">Pay-per-job hiring for teams without a recruiter</span>
+  </div>
+
+  <section class="rp-proof" aria-label="What came back">
+    <div class="cs-card" style="transform: rotate(-0.6deg)">
+      <p class="rp-word">“scattered”</p>
+      <p class="cs-card-t">How our first customer described their hiring before Workcraft.</p>
+      <div class="rp-bars">
+        <div class="bar" style="width: 100%; background: #E3E3E3; color: #000">Their last hire: about 90 days</div>
+        <div class="bar" style="width: 34%; min-width: 210px; background: #168552; color: #fff">With Workcraft: 18 days</div>
+      </div>
+    </div>
+    <div class="cs-card" style="transform: rotate(0.5deg)">
+      <p class="hand-note hand-font">homepage ✓ pricing page ✓ FAQ ✓ G2 ✓ Capterra ✓ LinkedIn ✓ ads ✓</p>
+      <p class="cs-card-t">Where the new message went.</p>
+      <div class="dots" role="img" aria-label="11 of 33 dots filled">
+        {Array.from({ length: 33 }, (_, i) => <span class:list={["dot", { on: i < 11 }]} />)}
+      </div>
+      <p class="rp-quote">“Most CVs look good now because of AI.”</p>
+      <p class="cs-card-t">
+        First heard on a prospect call in May 2025. Eighteen months later, <b style="color: #000">11 of 33</b> people at our
+        hiring session named it as their top pain. It's now the pain we lead with.
+      </p>
+    </div>
+  </section>
+
+  <section class="rp-steps" aria-labelledby="how-h">
+    <h2 id="how-h" class="cs-h2 rp-h2">How we got there</h2>
+    <ol class="rp-list">
+      <li class="step">
+        <span class="step-line" aria-hidden="true"></span>
+        <span class="step-num" style="background: #2F6FED" aria-hidden="true">1</span>
+        <p class="cs-p">
+          Before we picked a buyer, I talked to everyone who hires: about 50 interviews with HR leaders, in-house recruiters,
+          agency recruiters and founders doing their own hiring, plus a focus group of 20–30 HR officers. We built the product
+          from those conversations.
+        </p>
+      </li>
+      <li class="step">
+        <span class="step-line" aria-hidden="true"></span>
+        <span class="step-num" style="background: #C0550A" aria-hidden="true">2</span>
+        <p class="cs-p">
+          Then we tested one buyer at a time. Our first cold emails went to big companies, and Nestlé's head of recruitment
+          took a demo. But big companies meant long buying cycles, many approvals and long wish lists. For a team of two, that
+          didn't add up.
+        </p>
+      </li>
+      <li class="step">
+        <span class="step-num" style="background: #168552" aria-hidden="true">3</span>
+        <p class="cs-p">
+          So we tested a hunch: maybe small teams without a recruiter felt the pain most. Most hiring tools are monthly
+          subscriptions built for HR teams, so small teams end up hiring from an inbox, a spreadsheet and WhatsApp. I rebuilt
+          our message around them, in their own words, and we're still testing it.
+        </p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="rp-end">
+    <p class="lesson">Now I test a new phrase in outreach before it goes on the website.</p>
+    <p class="cs-source">
+      Source: <a href="https://workcraft.ai/customers/courtyard-playhouse" target="_blank" rel="noopener"
+        >Courtyard Playhouse case study<span class="visually-hidden"> (opens in a new tab)</span></a
+      >
+    </p>
+  </section>
+</CaseLayout>
+
+<style>
+  .tl-x del {
+    text-decoration: none;
+  }
+  .rp-proof {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    gap: 28px;
+  }
+  .rp-word {
+    margin: 0;
+    font-weight: 700;
+    font-size: clamp(44px, 6vw, 64px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .rp-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .rp-quote {
+    margin: 0;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1.35;
+  }
+  .rp-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .rp-h2 {
+    font-size: clamp(26px, 3.2vw, 34px);
+  }
+  .rp-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .rp-list .cs-p {
+    padding-top: 10px;
+  }
+  .rp-end {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+</style>

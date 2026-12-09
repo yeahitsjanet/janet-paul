@@ -1,0 +1,267 @@
+/* Case study pages. Built from case-repositioning / case-meta-ads / case-first-customer.dc.html.
+   As on the rest of the site: hard shadows only (no soft ones), and colours that sit behind text
+   use the slightly darker, accessible shades (#168552 green, #C0550A orange, #D0377D pink, #707070 grey). */
+
+.cs-site {
+  min-height: 100vh;
+  overflow-x: clip;
+  background: #fcfcfc;
+}
+.cs-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-gap, 72px);
+}
+.cs-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-gap, 72px);
+}
+
+/* Top bar */
+.cs-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.cs-home {
+  font-weight: 700;
+  font-size: 18px;
+  text-decoration: none;
+}
+.cs-next-link {
+  font-size: 15px;
+  color: #444;
+}
+
+/* Header */
+.cs-header {
+  display: flex;
+  flex-direction: column;
+}
+.cs-h1 {
+  margin: 0;
+  font-weight: 640;
+  font-size: clamp(38px, 5.6vw, 66px);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  font-variation-settings: "ROND" 100;
+  max-width: 17ch;
+}
+.cs-lede {
+  margin: 0;
+  font-size: clamp(21px, 2.4vw, 26px);
+  line-height: 1.45;
+  color: #222;
+  max-width: 40ch;
+}
+.cs-p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #444;
+  max-width: 62ch;
+}
+.cs-h2 {
+  margin: 0;
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* Proof card (white, black outline, hard shadow) */
+.cs-card {
+  background: #fff;
+  border: 2px solid #000;
+  border-radius: 20px;
+  box-shadow: 5px 5px 0 #000;
+  padding: 28px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.cs-card-t {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #444;
+}
+
+/* Crossed-out old taglines and the handwritten new one */
+.tl-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 6px;
+}
+.tl-x {
+  font-size: 20px;
+  font-weight: 500;
+  color: #707070;
+}
+.tl-now {
+  font-size: clamp(30px, 4vw, 40px);
+  line-height: 1.05;
+  color: #2f6fed;
+  transform: rotate(-2deg);
+  margin-left: 18px;
+}
+.hand-note {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.3;
+  color: #2f6fed;
+}
+
+/* Small charts */
+.dots {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  gap: 6px;
+  max-width: 320px;
+}
+.dot {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: #e3e3e3;
+}
+.dot.on {
+  background: #e83e8c;
+}
+.bar {
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  box-sizing: border-box;
+  font-weight: 700;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+/* Numbered steps joined by a dashed line */
+.step {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 0 22px;
+  position: relative;
+}
+.step-num {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 22px;
+  color: #fff;
+  border: 3px solid #fff;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+}
+.step-line {
+  position: absolute;
+  left: 25px;
+  top: 52px;
+  bottom: -40px;
+  width: 2px;
+  background: repeating-linear-gradient(#000 0 6px, transparent 6px 12px);
+}
+
+/* The takeaway, as a yellow note */
+.lesson {
+  align-self: flex-start;
+  margin: 0;
+  background: #ffd23f;
+  color: #000;
+  font-weight: 700;
+  font-size: clamp(20px, 2.4vw, 26px);
+  line-height: 1.3;
+  padding: 22px 28px;
+  border-radius: 14px;
+  border: 3px solid #fff;
+  transform: rotate(-1deg);
+  max-width: 30ch;
+}
+.cs-source {
+  margin: 12px 0 0;
+  font-size: 15px;
+  color: #555;
+}
+
+/* Underlined link inside proof cards */
+.pf-link {
+  align-self: flex-start;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  border-bottom: 2px solid #3acfe6;
+  padding-bottom: 2px;
+}
+
+/* "Next case study" card */
+.cs-next {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  background: #efe8ff;
+  border-radius: 22px;
+  padding: 28px 32px;
+  box-sizing: border-box;
+}
+.cs-next:hover {
+  background: #e4d9ff;
+  color: #000;
+}
+.cs-next-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cs-next-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #4b3a80;
+}
+.cs-next-title {
+  font-weight: 650;
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.cs-foot {
+  font-size: 13px;
+  color: #666;
+}
+
+@media (max-width: 640px) {
+  .step {
+    grid-template-columns: 40px 1fr;
+    gap: 0 16px;
+  }
+  .step-num {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+  .step-line {
+    left: 19px;
+    top: 40px;
+  }
+  .cs-card {
+    padding: 22px;
+  }
+}
