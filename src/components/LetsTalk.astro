@@ -1,0 +1,50 @@
+---
+// The "Made something worth loving? I'd love to hear about it." section on the lavender band, with the contact buttons.
+// One component for the home page and every story page, so it always looks the same everywhere.
+// On story pages, homeLink adds the yellow "See more of my work" button.
+import ContactPills from "./ContactPills.astro";
+
+interface Props {
+  id?: string;
+  homeLink?: boolean;
+}
+const { id, homeLink = false } = Astro.props;
+---
+
+<section id={id} class="lets-talk lav-band" aria-labelledby="lets-talk-h">
+  <h2 id="lets-talk-h" class="lets-talk-h">
+    Made something worth loving? <span class="lets-talk-sub">I'd love to hear about it.</span>
+  </h2>
+  <ContactPills homeLink={homeLink} />
+</section>
+
+<style>
+  .lets-talk {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px; /* room between the heading and the buttons */
+    text-align: center;
+  }
+  .lets-talk-h {
+    margin: 0;
+    max-width: 18ch;
+    text-wrap: balance;
+    font-weight: 640;
+    font-size: clamp(32px, 4.4vw, 48px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-variation-settings: "ROND" 90;
+  }
+  /* "I'd love to hear about it." on its own line, in body text size */
+  .lets-talk-sub {
+    display: block;
+    margin-top: 12px;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: 0;
+    color: #444;
+    font-variation-settings: normal;
+  }
+</style>

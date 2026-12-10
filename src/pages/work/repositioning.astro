@@ -16,15 +16,15 @@ import workcraftHome from "../../assets/workcraft-home-mobile.png";
     short: "I stopped our ads on day 6",
   }}
 >
-  <article class="rp-story">
+  <article class="cs-story">
     <p class="cs-p">
       We had our own booth at a tech trade show and a brand-new way to describe Workcraft, but our own words kept getting in
       the way.
     </p>
     <p class="cs-p">Until then, we called it:</p>
-    <p class="rp-hand hand-font">AI hiring assistant</p>
+    <p class="cs-hand hand-font">AI hiring assistant</p>
     <p class="cs-p">But now my co-founder and I were leading with:</p>
-    <p class="rp-hand hand-font">Hire without ever looking at a resume</p>
+    <p class="cs-hand hand-font">Hire without ever looking at a resume</p>
     <p class="cs-p">
       We were sure we'd got it right this time. I'd spoken to about 50 people who hire.
     </p>
@@ -32,11 +32,11 @@ import workcraftHome from "../../assets/workcraft-home-mobile.png";
       We were wrong.<br />
       It led to more questions than understanding.
     </p>
-    <p class="rp-emoji" aria-hidden="true">😕</p>
+    <p class="rp-emoji cs-aside" aria-hidden="true">😕</p>
     <p class="cs-p">So we went back to the drawing board.</p>
-    <p class="cs-p">This time, three things shaped what we said:</p>
+    <p class="cs-p">This time, 3 things shaped what we said:</p>
 
-    <ol class="rp-points">
+    <ol class="rp-points cs-aside">
       <li>
         <p class="cs-p">
           Our first customer summed up their hiring before Workcraft in one word:
@@ -58,7 +58,7 @@ import workcraftHome from "../../assets/workcraft-home-mobile.png";
 
     <p class="cs-p">Together, they gave us:</p>
 
-    <figure class="rp-shot">
+    <figure class="rp-shot cs-aside">
       <a href="https://workcraft.ai/" target="_blank" rel="noopener" class="rp-shot-link">
         <Picture
           src={workcraftHome}
@@ -73,7 +73,7 @@ import workcraftHome from "../../assets/workcraft-home-mobile.png";
 
     <p class="cs-p">Then I used it everywhere:</p>
 
-    <ul class="rp-ticks">
+    <ul class="rp-ticks cs-aside">
       <li>homepage</li>
       <li>pricing page</li>
       <li>FAQ</li>
@@ -84,44 +84,13 @@ import workcraftHome from "../../assets/workcraft-home-mobile.png";
       <li>cold emails</li>
     </ul>
 
-    <p class="cs-p rp-lesson"><mark class="rp-mark">Now I test a new phrase in outreach before it goes on the website.</mark></p>
+    <p class="cs-p rp-lesson"><mark class="cs-mark">Now I test a new phrase in outreach before it goes on the website.</mark></p>
 
   </article>
 </CaseLayout>
 
 <style>
-  /* One column at a comfortable reading width */
-  .rp-story {
-    max-width: 640px;
-    margin-top: -32px; /* the story starts closer under the heading than the page's usual section gap */
-    display: flex;
-    flex-direction: column;
-    gap: 24px; /* between paragraphs */
-  }
-  /* One rhythm for the whole story: 24px between lines of text. Each picture or list sits close under the line that
-     introduces it (16px), then has 40px after it before the story carries on */
-  .rp-story > .rp-hand,
-  .rp-story > .rp-points,
-  .rp-story > .rp-shot,
-  .rp-story > .rp-ticks,
-  .rp-story > .rp-emoji {
-    margin-top: -8px;
-    margin-bottom: 16px;
-  }
-  .rp-story .cs-p {
-    max-width: none;
-  }
-  /* Handwritten lines: the new message, one sentence per line, in the purple used for new words on the site */
-  .rp-hand {
-    margin-left: 18px;
-    display: flex;
-    flex-direction: column;
-    font-size: clamp(26px, 3.2vw, 32px);
-    line-height: 1.2;
-    color: #6c2fc9;
-    transform: rotate(-1.5deg);
-    transform-origin: left center;
-  }
+  /* The story column, its spacing, the handwritten lines and the pink highlight are shared with the other stories (case.css) */
   /* A big confused face, set as a picture in the story rather than part of the sentence */
   .rp-emoji {
     align-self: center; /* only as wide as the face, so the tilt stays small */
@@ -181,9 +150,13 @@ import workcraftHome from "../../assets/workcraft-home-mobile.png";
     box-shadow: 5px 5px 0 #000;
     transition: transform 180ms ease;
   }
+  /* Same look as every other link to another site (.cs-link): semi-bold, arrow, no underline until hover */
   .rp-shot-t {
     font-weight: 600;
     font-size: 16px;
+    line-height: 1.4;
+  }
+  .rp-shot-link:hover .rp-shot-t {
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -191,16 +164,6 @@ import workcraftHome from "../../assets/workcraft-home-mobile.png";
     .rp-shot-link:hover :global(.rp-shot-img) {
       transform: translateY(-4px);
     }
-  }
-  /* The lesson: a broad baby-pink highlighter stroke over the whole height of the words, like a wide marker pen */
-  .rp-mark {
-    color: inherit;
-    background: #ffd6e7;
-    padding: 0.12em 0.3em 0.16em;
-    margin: 0 -0.3em;
-    border-radius: 0.35em 0.6em 0.45em 0.7em; /* slightly uneven ends, like a real marker */
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
   }
   /* Where the message went: normal text in two columns (top to bottom, then the next column),
      each with a black tick in a yellow sticker box */
@@ -237,10 +200,9 @@ import workcraftHome from "../../assets/workcraft-home-mobile.png";
       #ffd23f;
   }
 
-  /* Phones: the handwritten lines sit centred on the screen */
   @media (max-width: 640px) {
     /* The confused face sits to the right, tucked up beside the end of "…than understanding.", so it doesn't add a big gap */
-    .rp-story > .rp-emoji {
+    .cs-story > .rp-emoji {
       align-self: flex-end;
       margin-right: 12px;
       margin-top: -60px;
@@ -249,12 +211,6 @@ import workcraftHome from "../../assets/workcraft-home-mobile.png";
     /* Keep the words of that paragraph clear of the face, at any phone width */
     .rp-wrong {
       padding-right: 80px;
-    }
-    .rp-hand {
-      margin-left: 0;
-      align-items: center;
-      text-align: center;
-      transform-origin: center;
     }
   }
 </style>

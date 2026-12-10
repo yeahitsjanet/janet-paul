@@ -55,6 +55,7 @@
   letter-spacing: -0.03em;
   font-variation-settings: "ROND" 100;
   max-width: 17ch;
+  text-wrap: balance; /* even line lengths, no short last line */
 }
 .cs-lede {
   margin: 0;
@@ -75,52 +76,6 @@
   font-weight: 650;
   line-height: 1.1;
   letter-spacing: -0.02em;
-}
-
-/* Proof card (white, black outline, hard shadow) */
-.cs-card {
-  background: #fff;
-  border: 2px solid #000;
-  border-radius: 20px;
-  box-shadow: 5px 5px 0 #000;
-  padding: 28px;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-.cs-card-t {
-  margin: 0;
-  font-size: 16px;
-  line-height: 1.5;
-  color: #444;
-}
-
-/* Old taglines and the handwritten new one */
-.tl-list {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  margin-top: 6px;
-}
-.tl-x {
-  font-size: 20px;
-  font-weight: 500;
-  color: #707070;
-}
-.tl-now {
-  font-size: clamp(30px, 4vw, 40px);
-  line-height: 1.05;
-  color: #6c2fc9; /* purple, so it stands apart from the red strike and the green greeting up top */
-  transform: rotate(-2deg);
-  margin-left: 18px;
-}
-.hand-note {
-  margin: 0;
-  font-size: 24px;
-  line-height: 1.3;
-  color: #2f6fed;
 }
 
 /* Small charts */
@@ -151,66 +106,68 @@
   white-space: nowrap;
 }
 
-/* Numbered steps joined by a dashed line */
-.step {
-  display: grid;
-  grid-template-columns: 52px 1fr;
-  gap: 0 22px;
-  position: relative;
-}
-.step-num {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
+/* ---------- A story told once, top to bottom (shared by the story pages) ---------- */
+/* One column at a comfortable reading width */
+.cs-story {
+  max-width: 640px;
+  margin-top: -32px; /* the story starts closer under the heading than the page's usual section gap */
   display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  font-size: 22px;
-  color: #fff;
-  border: 3px solid #fff;
-  box-sizing: border-box;
-  position: relative;
-  z-index: 1;
+  flex-direction: column;
+  gap: 24px; /* between paragraphs */
 }
-.step-line {
-  position: absolute;
-  left: 25px;
-  top: 52px;
-  bottom: -40px;
-  width: 2px;
-  background: repeating-linear-gradient(#000 0 6px, transparent 6px 12px);
+.cs-story .cs-p {
+  max-width: none;
 }
-
-/* The takeaway, as a yellow note */
-.lesson {
+/* One rhythm for the whole story: 24px between lines of text. Each handwritten line, picture, list or link sits close
+   under the line that introduces it (16px), then has 40px after it before the story carries on */
+.cs-story > .cs-hand,
+.cs-story > .cs-aside {
+  margin-top: -8px;
+  margin-bottom: 16px;
+}
+/* Handwritten lines, in the purple used for new words on the site */
+.cs-hand {
+  margin: 0 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(26px, 3.2vw, 32px);
+  line-height: 1.2;
+  color: #6c2fc9;
+  transform: rotate(-1.5deg);
+  transform-origin: left center;
+}
+/* The lesson: a broad baby-pink highlighter stroke over the whole height of the words, like a wide marker pen */
+.cs-mark {
+  color: inherit;
+  background: #ffd6e7;
+  padding: 0.12em 0.3em 0.16em;
+  margin: 0 -0.3em;
+  border-radius: 0.35em 0.6em 0.45em 0.7em; /* slightly uneven ends, like a real marker */
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+/* Links to other sites, all one style everywhere (including "See it on workcraft.ai" on the repositioning story):
+   16px, semi-bold, black, with just an arrow showing they open another site in a new tab. No underline until hover. */
+.cs-link {
   align-self: flex-start;
-  margin: 0;
-  background: #ffd23f;
-  color: #000;
-  font-weight: 700;
-  font-size: clamp(20px, 2.4vw, 26px);
-  line-height: 1.3;
-  padding: 22px 28px;
-  border-radius: 14px;
-  border: 3px solid #fff;
-  transform: rotate(-1deg);
-  max-width: 30ch;
-}
-.cs-source {
-  margin: 12px 0 0;
-  font-size: 15px;
-  color: #555;
-}
-
-/* Underlined link inside proof cards */
-.pf-link {
-  align-self: flex-start;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 16px;
+  line-height: 1.4;
+  color: #000;
   text-decoration: none;
-  border-bottom: 2px solid #3acfe6;
-  padding-bottom: 2px;
+}
+.cs-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 640px) {
+  /* Phones: the handwritten lines sit centred on the screen */
+  .cs-hand {
+    margin-left: 0;
+    align-items: center;
+    text-align: center;
+    transform-origin: center;
+  }
 }
 
 /* "Next story" card */
@@ -252,23 +209,6 @@
 .cs-next-link:hover .cs-next-title::before {
   filter: brightness(0.75);
 }
-/* "Let's talk" block at the end of every story, matching the bottom of the home page */
-.cs-hi {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
-  text-align: center;
-}
-.cs-hi-h {
-  margin: 0;
-  max-width: 18ch;
-  font-weight: 640;
-  font-size: clamp(32px, 4.4vw, 48px);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  font-variation-settings: "ROND" 90;
-}
 /* The footer carries on the lavender band, so everything from "Let's talk" down is lavender to the bottom of the page */
 .cs-foot {
   margin-top: calc(-1 * var(--cs-gap, 72px)); /* no white gap between the band and the footer */
@@ -280,21 +220,3 @@
   clip-path: inset(0 -100vmax);
 }
 
-@media (max-width: 640px) {
-  .step {
-    grid-template-columns: 40px 1fr;
-    gap: 0 16px;
-  }
-  .step-num {
-    width: 40px;
-    height: 40px;
-    font-size: 18px;
-  }
-  .step-line {
-    left: 19px;
-    top: 40px;
-  }
-  .cs-card {
-    padding: 22px;
-  }
-}
