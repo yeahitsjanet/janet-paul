@@ -1,0 +1,140 @@
+---
+// The three contact buttons (email, WhatsApp, LinkedIn). Used in the home page's "Say hi" section and at the
+// bottom of every story page. The email button copies the address and briefly says "Copied!".
+// On story pages, homeLink adds a fourth button back to the home page.
+interface Props {
+  homeLink?: boolean;
+}
+const { homeLink = false } = Astro.props;
+---
+
+<div class="contact" data-contact>
+  <div class="hi-pills">
+    <a href="mailto:hi@janetpaul.com" class="pill pill--email" data-copy="hi@janetpaul.com"
+      ><span class="pill-label">hi@janetpaul.com</span></a
+    >
+    <a
+      href="https://wa.me/971501818566?text=Hi%20Janet%2C%20I%20saw%20your%20website%2C%20and%20I%27d%20like%20to%20talk."
+      class="pill pill--whatsapp">WhatsApp</a
+    >
+    <a href="https://www.linkedin.com/in/janetspaul" class="pill pill--linkedin">LinkedIn</a>
+    {homeLink && <a href="/" class="pill pill--home">See more of my work <span aria-hidden="true">→</span></a>}
+  </div>
+  <p class="visually-hidden" aria-live="polite" data-copy-status></p>
+</div>
+
+<style>
+  .hi-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+  .pill {
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 19px;
+    line-height: 1;
+    padding: 12px 24px;
+    border-radius: 999px;
+    /* Like the topic pills: black outline and a small solid shadow; the button presses into it */
+    border: 2px solid #000;
+    box-shadow: 4px 4px 0 #000;
+    box-sizing: border-box;
+    transition:
+      transform 80ms ease,
+      box-shadow 80ms ease,
+      background-color 160ms ease;
+  }
+  .pill:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 #000;
+  }
+  .pill:hover {
+    filter: brightness(1.05);
+  }
+  .pill--email,
+  .pill--email:hover {
+    background: #c2185b; /* magenta; white text passes contrast */
+    color: #fff;
+  }
+  /* Email button while it says "Copied!": purple, so the change is obvious */
+  .pill--email.is-copied,
+  .pill--email.is-copied:hover {
+    background: #6c2fc9; /* white text 7.3:1 */
+    color: #fff;
+  }
+  /* The email button always stays as wide as the address (an invisible copy of it sits in the same spot as
+     the label), so it doesn't shrink when it says "Copied!" and the other buttons never move */
+  .pill--email {
+    display: inline-grid;
+    justify-items: center;
+  }
+  .pill--email .pill-label,
+  .pill--email::after {
+    grid-area: 1 / 1;
+    white-space: nowrap;
+  }
+  .pill--email::after {
+    content: attr(data-copy);
+    visibility: hidden;
+    height: 0;
+    overflow: hidden;
+  }
+  .pill--whatsapp,
+  .pill--whatsapp:hover {
+    background: #0f6b42; /* green; white text 6.6:1 */
+    color: #fff;
+  }
+  .pill--linkedin,
+  .pill--linkedin:hover {
+    background: #0a66c2; /* LinkedIn blue; white text passes contrast */
+    color: #fff;
+  }
+  /* "See more of my work" (back to the home page): the site's sticker yellow, with black text */
+  .pill--home,
+  .pill--home:hover {
+    background: #ffd23f;
+    color: #000;
+  }
+  /* Phones: one button per row, each as wide as its words */
+  @media (max-width: 640px) {
+    .hi-pills {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+</style>
+
+<script>
+  // Email button: copies the address and briefly says so. If the browser can't copy,
+  // the click falls through to the mailto link and opens the mail app instead.
+  const MESSAGE = "Copied!"; // short, so the button keeps its size
+  const STATUS = "Email address copied to your clipboard"; // read out by screen readers
+  for (const btn of document.querySelectorAll<HTMLAnchorElement>("[data-copy]")) {
+    const label = btn.querySelector<HTMLElement>(".pill-label");
+    const status = btn.closest("[data-contact]")?.querySelector<HTMLElement>("[data-copy-status]");
+    const original = label?.textContent ?? "";
+    let timer = 0;
+    btn.addEventListener("click", async (event) => {
+      if (!navigator.clipboard?.writeText || !label) return;
+      event.preventDefault();
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy!);
+      } catch {
+        location.href = btn.href;
+        return;
+      }
+      label.textContent = MESSAGE;
+      btn.classList.add("is-copied");
+      if (status) status.textContent = STATUS;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        label.textContent = original;
+        btn.classList.remove("is-copied");
+        if (status) status.textContent = "";
+      }, 2200);
+    });
+  }
+</script>
