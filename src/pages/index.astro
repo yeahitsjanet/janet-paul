@@ -2,7 +2,7 @@
 import { Picture } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import LearntFrom from "../components/LearntFrom.astro";
-import ContactPills from "../components/ContactPills.astro";
+import LetsTalk from "../components/LetsTalk.astro";
 import portrait from "../assets/janet-portrait.jpg";
 import badgePhoto from "../assets/dubai-police-badge.jpg";
 ---
@@ -281,10 +281,7 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
       </section>
 
       <!-- 5. Close -->
-      <section id="say-hi" class="close lav-band" aria-labelledby="close-h">
-        <h2 id="close-h" class="close-h">Made something worth loving? Let's talk.</h2>
-        <ContactPills />
-      </section>
+      <LetsTalk id="say-hi" />
     </main>
 
     <footer class="wrap site-foot">© 2026 Janet Paul, Dubai</footer>
@@ -309,9 +306,9 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
     gap: clamp(120px, 14vw, 176px);
   }
   /* The footer carries on the lavender band, so everything from "Let's talk" down is lavender to the bottom of the page */
-  .site-foot {
+  .wrap.site-foot {
     display: block;
-    padding-top: 0;
+    padding-top: 0; /* beats the phone rule that adds room above every .wrap */
     padding-bottom: 40px;
     font-size: 13px;
     color: #555; /* readable on lavender */
@@ -1065,23 +1062,7 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
     margin-top: auto;
   }
 
-  /* ---------- 5. Close ---------- */
-  .close {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 24px;
-    text-align: center;
-  }
-  .close-h {
-    margin: 0;
-    max-width: 18ch;
-    font-weight: 640;
-    font-size: clamp(32px, 4.4vw, 48px);
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    font-variation-settings: "ROND" 90;
-  }
+  /* ---------- 5. Close: the shared LetsTalk component ---------- */
 
 
   /* ---------- Desktop and tablet ---------- */

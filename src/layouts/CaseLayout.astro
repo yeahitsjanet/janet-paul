@@ -3,7 +3,7 @@
 // then a one-line "Next story" link and the same "Let's talk" block and contact buttons as the home page.
 // The pages loop: repositioning → meta-ads → first-customer → repositioning.
 import Base from "./Base.astro";
-import ContactPills from "../components/ContactPills.astro";
+import LetsTalk from "../components/LetsTalk.astro";
 import "../styles/case.css";
 
 interface Props {
@@ -50,10 +50,7 @@ const { heading, point, showPoint = true, next, gap = 72, headerGap = 22 } = Ast
       </a>
 
       <!-- Say hi, as at the bottom of the home page, on a lavender band so it reads as separate from the story -->
-      <section class="cs-hi lav-band" aria-labelledby="cs-hi-h">
-        <h2 id="cs-hi-h" class="cs-hi-h">Made something worth loving? Let's talk.</h2>
-        <ContactPills homeLink />
-      </section>
+      <LetsTalk homeLink />
 
       <footer class="cs-foot">© 2026 Janet Paul, Dubai</footer>
     </div>

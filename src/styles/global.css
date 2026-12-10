@@ -170,7 +170,8 @@ svg {
 .lav-band {
   position: relative;
   margin-inline: calc(50% - 50vw);
-  padding: 56px 24px 64px;
+  padding: 80px 24px 81px; /* even room above the heading and below the buttons */
+  margin-bottom: -1px; /* tuck under the lilac footer so no hairline shows between them */
   background: #efe8ff;
 }
 .lav-band::before {
