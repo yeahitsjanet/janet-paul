@@ -1,7 +1,9 @@
 ---
-// Shared layout for the three case study pages: top bar, cyan pill, heading, the point, the proof (slot),
-// then a "Next case study" card. The pages loop: repositioning → meta-ads → first-customer → repositioning.
+// Shared layout for the three case study pages: "Hi, I'm Janet" link home, heading, the point, the proof (slot),
+// then a one-line "Next story" link and the same "Let's talk" block and contact buttons as the home page.
+// The pages loop: repositioning → meta-ads → first-customer → repositioning.
 import Base from "./Base.astro";
+import ContactPills from "../components/ContactPills.astro";
 import "../styles/case.css";
 
 interface Props {
@@ -9,44 +11,49 @@ interface Props {
   heading: string;
   /** The one- or two-sentence point under the heading. Also the page's description. */
   point: string;
-  tag: string;
-  tagTilt: number;
-  next: { href: string; heading: string; tag: string; tagTilt: number };
+  /** Show the point under the heading. Off for pages where the story itself starts right under the heading. */
+  showPoint?: boolean;
+  /** The next story. `short` is the short title shown in the one-line "Next story" link. */
+  next: { href: string; heading: string; short?: string };
   /** Space between the page's sections, as in each design file. */
   gap?: number;
-  /** Space between the pill, heading and point. */
+  /** Space between the heading and point. */
   headerGap?: number;
 }
 
-const { heading, point, tag, tagTilt, next, gap = 72, headerGap = 22 } = Astro.props;
+const { heading, point, showPoint = true, next, gap = 72, headerGap = 22 } = Astro.props;
 ---
 
 <Base title={`${heading} · Janet Paul`} description={point}>
   <div class="cs-site">
     <div class="cs-page" style={`--cs-gap:${gap}px`}>
+      <!-- Back to the home page -->
       <nav class="cs-top" aria-label="Site">
-        <a href="/" class="cs-home">Janet Paul</a>
-        <a href={next.href} class="cs-next-link">Next case study</a>
+        <a href="/" class="cs-home hand-font">Hi, I'm Janet</a>
       </nav>
 
       <main class="cs-main">
         <header class="cs-header" style={`gap:${headerGap}px`}>
-          <div><span class="topic-pill" style={`transform: rotate(${tagTilt}deg)`}>{tag}</span></div>
           <h1 class="cs-h1">{heading}</h1>
-          <p class="cs-lede">{point}</p>
+          {showPoint && <p class="cs-lede">{point}</p>}
           <slot name="header" />
         </header>
 
         <slot />
       </main>
 
-      <a href={next.href} class="cs-next">
-        <span class="cs-next-text">
-          <span class="cs-next-label">Next case study</span>
-          <span class="cs-next-title">{next.heading}</span>
-        </span>
-        <span class="topic-pill" style={`transform: rotate(${next.tagTilt}deg)`}>{next.tag}</span>
+
+      <!-- One quiet line to the next story, before the one call to action -->
+      <a href={next.href} class="cs-next-link">
+        <span class="cs-next-label">Next story</span>
+        <span class="cs-next-title">{next.short ?? next.heading}</span>
       </a>
+
+      <!-- Say hi, as at the bottom of the home page, on a lavender band so it reads as separate from the story -->
+      <section class="cs-hi lav-band" aria-labelledby="cs-hi-h">
+        <h2 id="cs-hi-h" class="cs-hi-h">Made something worth loving? Let's talk.</h2>
+        <ContactPills homeLink />
+      </section>
 
       <footer class="cs-foot">© 2026 Janet Paul, Dubai</footer>
     </div>

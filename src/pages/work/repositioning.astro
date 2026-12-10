@@ -1,140 +1,260 @@
 ---
+// One story, told once, top to bottom. Plain text with handwritten lines, three sources, and a screenshot of the
+// Workcraft homepage (taken at phone width, so its words stay readable at this size) that links to the live site.
+import { Picture } from "astro:assets";
 import CaseLayout from "../../layouts/CaseLayout.astro";
-import Scribble from "../../components/Scribble.astro";
+import workcraftHome from "../../assets/workcraft-home-mobile.png";
 ---
 
 <CaseLayout
-  heading="Our best message came from customers, not from us"
+  heading="Our own words confused people, so I listened to our customers"
   point="We didn't invent what Workcraft says. We listened until customers said it for us, then used their words everywhere."
-  tag="Positioning"
-  tagTilt={-2}
+  showPoint={false}
   next={{
     href: "/work/meta-ads",
     heading: "I stopped our ads on day 6, with half the budget left",
-    tag: "Paid ads",
-    tagTilt: 3,
+    short: "I stopped our ads on day 6",
   }}
 >
-  <div class="tl-list" slot="header" aria-label="How our tagline changed">
-    <span class="tl-x scribble"><del>AI hiring assistant</del><Scribble /></span>
-    <span class="tl-x scribble"><del>Hire without ever looking at a resume</del><Scribble /></span>
-    <span class="tl-now hand-font">Pay-per-job hiring for teams without a recruiter</span>
-  </div>
+  <article class="rp-story">
+    <p class="cs-p">
+      We had our own booth at a tech trade show and a brand-new way to describe Workcraft, but our own words kept getting in
+      the way.
+    </p>
+    <p class="cs-p">Until then, we called it:</p>
+    <p class="rp-hand hand-font">AI hiring assistant</p>
+    <p class="cs-p">But now my co-founder and I were leading with:</p>
+    <p class="rp-hand hand-font">Hire without ever looking at a resume</p>
+    <p class="cs-p">
+      We were sure we'd got it right this time. I'd spoken to about 50 people who hire.
+    </p>
+    <p class="cs-p rp-wrong">
+      We were wrong.<br />
+      It led to more questions than understanding.
+    </p>
+    <p class="rp-emoji" aria-hidden="true">😕</p>
+    <p class="cs-p">So we went back to the drawing board.</p>
+    <p class="cs-p">This time, three things shaped what we said:</p>
 
-  <section class="rp-proof" aria-label="What came back">
-    <div class="cs-card" style="transform: rotate(-0.6deg)">
-      <p class="rp-word">“scattered”</p>
-      <p class="cs-card-t">How our first customer described their hiring before Workcraft.</p>
-      <div class="rp-bars">
-        <div class="bar" style="width: 100%; background: #E3E3E3; color: #000">Their last hire: about 90 days</div>
-        <div class="bar" style="width: 34%; min-width: 210px; background: #168552; color: #fff">With Workcraft: 18 days</div>
-      </div>
-    </div>
-    <div class="cs-card" style="transform: rotate(0.5deg)">
-      <p class="hand-note hand-font">homepage ✓ pricing page ✓ FAQ ✓ G2 ✓ Capterra ✓ LinkedIn ✓ ads ✓</p>
-      <p class="cs-card-t">Where the new message went.</p>
-      <div class="dots" role="img" aria-label="11 of 33 dots filled">
-        {Array.from({ length: 33 }, (_, i) => <span class:list={["dot", { on: i < 11 }]} />)}
-      </div>
-      <p class="rp-quote">“Most CVs look good now because of AI.”</p>
-      <p class="cs-card-t">
-        First heard on a prospect call in May 2025. Eighteen months later, <b style="color: #000">11 of 33</b> people at our
-        hiring session named it as their top pain. It's now the pain we lead with.
-      </p>
-    </div>
-  </section>
-
-  <section class="rp-steps" aria-labelledby="how-h">
-    <h2 id="how-h" class="cs-h2 rp-h2">How we got there</h2>
-    <ol class="rp-list">
-      <li class="step">
-        <span class="step-line" aria-hidden="true"></span>
-        <span class="step-num" style="background: #2F6FED" aria-hidden="true">1</span>
+    <ol class="rp-points">
+      <li>
         <p class="cs-p">
-          Before we picked a buyer, I talked to everyone who hires: about 50 interviews with HR leaders, in-house recruiters,
-          agency recruiters and founders doing their own hiring, plus a focus group of 20–30 HR officers. We built the product
-          from those conversations.
+          Our first customer summed up their hiring before Workcraft in one word:
+        </p>
+        <p class="rp-word">“scattered”</p>
+      </li>
+      <li>
+        <p class="cs-p">
+          Our research showed that most small teams without a recruiter hired from their inbox and a spreadsheet, our customers
+          included.
         </p>
       </li>
-      <li class="step">
-        <span class="step-line" aria-hidden="true"></span>
-        <span class="step-num" style="background: #C0550A" aria-hidden="true">2</span>
+      <li>
         <p class="cs-p">
-          Then we tested one buyer at a time. Our first cold emails went to big companies, and Nestlé's head of recruitment
-          took a demo. But big companies meant long buying cycles, many approvals and long wish lists. For a team of two, that
-          didn't add up.
-        </p>
-      </li>
-      <li class="step">
-        <span class="step-num" style="background: #168552" aria-hidden="true">3</span>
-        <p class="cs-p">
-          So we tested a hunch: maybe small teams without a recruiter felt the pain most. Most hiring tools are monthly
-          subscriptions built for HR teams, so small teams end up hiring from an inbox, a spreadsheet and WhatsApp. I rebuilt
-          our message around them, in their own words, and we're still testing it.
+          I learnt how to position a product from April Dunford's book, <i>Obviously Awesome</i>.
         </p>
       </li>
     </ol>
-  </section>
 
-  <section class="rp-end">
-    <p class="lesson">Now I test a new phrase in outreach before it goes on the website.</p>
-    <p class="cs-source">
-      Source: <a href="https://workcraft.ai/customers/courtyard-playhouse" target="_blank" rel="noopener"
-        >Courtyard Playhouse case study<span class="visually-hidden"> (opens in a new tab)</span></a
-      >
-    </p>
-  </section>
+    <p class="cs-p">Together, they gave us:</p>
+
+    <figure class="rp-shot">
+      <a href="https://workcraft.ai/" target="_blank" rel="noopener" class="rp-shot-link">
+        <Picture
+          src={workcraftHome}
+          alt="Workcraft's homepage: Pay per job hiring software. Yes, really. For teams without a recruiter. Instead of your inbox and a spreadsheet."
+          widths={[320, 640, 960]}
+          sizes="320px"
+          class="rp-shot-img"
+        />
+        <span class="rp-shot-t">See it on workcraft.ai ↗<span class="visually-hidden"> (opens in a new tab)</span></span>
+      </a>
+    </figure>
+
+    <p class="cs-p">Then I used it everywhere:</p>
+
+    <ul class="rp-ticks">
+      <li>homepage</li>
+      <li>pricing page</li>
+      <li>FAQ</li>
+      <li>G2</li>
+      <li>Capterra</li>
+      <li>LinkedIn</li>
+      <li>ads</li>
+      <li>cold emails</li>
+    </ul>
+
+    <p class="cs-p rp-lesson"><mark class="rp-mark">Now I test a new phrase in outreach before it goes on the website.</mark></p>
+
+  </article>
 </CaseLayout>
 
 <style>
-  .tl-x del {
-    text-decoration: none;
+  /* One column at a comfortable reading width */
+  .rp-story {
+    max-width: 640px;
+    margin-top: -32px; /* the story starts closer under the heading than the page's usual section gap */
+    display: flex;
+    flex-direction: column;
+    gap: 24px; /* between paragraphs */
   }
-  .rp-proof {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
-    gap: 28px;
+  /* One rhythm for the whole story: 24px between lines of text. Each picture or list sits close under the line that
+     introduces it (16px), then has 40px after it before the story carries on */
+  .rp-story > .rp-hand,
+  .rp-story > .rp-points,
+  .rp-story > .rp-shot,
+  .rp-story > .rp-ticks,
+  .rp-story > .rp-emoji {
+    margin-top: -8px;
+    margin-bottom: 16px;
   }
+  .rp-story .cs-p {
+    max-width: none;
+  }
+  /* Handwritten lines: the new message, one sentence per line, in the purple used for new words on the site */
+  .rp-hand {
+    margin-left: 18px;
+    display: flex;
+    flex-direction: column;
+    font-size: clamp(26px, 3.2vw, 32px);
+    line-height: 1.2;
+    color: #6c2fc9;
+    transform: rotate(-1.5deg);
+    transform-origin: left center;
+  }
+  /* A big confused face, set as a picture in the story rather than part of the sentence */
+  .rp-emoji {
+    align-self: center; /* only as wide as the face, so the tilt stays small */
+    font-size: 56px;
+    line-height: 1;
+    transform: rotate(-6deg);
+  }
+  /* The three sources, numbered */
+  .rp-points {
+    padding: 0 0 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    font-size: 18px;
+    color: #444;
+  }
+  /* Plain numbers, the same colour as the text */
+  .rp-points li {
+    padding-left: 6px;
+  }
+  .rp-points li > * + * {
+    margin-top: 12px; /* "scattered" sits close under the line that introduces it */
+  }
+  /* "scattered": big, red and centred, tilted a little so it doesn't sit too neatly */
   .rp-word {
     margin: 0;
+    text-align: center;
     font-weight: 700;
-    font-size: clamp(44px, 6vw, 64px);
-    line-height: 1;
-    letter-spacing: -0.03em;
+    font-size: clamp(34px, 4.4vw, 40px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #d62828; /* red */
+    transform: rotate(-3deg);
   }
-  .rp-bars {
+  /* Screenshot of the Workcraft homepage, linking to the live site */
+  .rp-shot {
+    margin-left: 0;
+    margin-right: 0;
+    display: flex;
+    justify-content: center;
+  }
+  .rp-shot-link {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: #000;
   }
-  .rp-quote {
-    margin: 0;
-    font-weight: 700;
-    font-size: 20px;
-    line-height: 1.35;
+  .rp-shot-link :global(.rp-shot-img) {
+    display: block;
+    width: 300px;
+    max-width: 100%;
+    height: auto;
+    border: 2px solid #000;
+    border-radius: 18px;
+    box-shadow: 5px 5px 0 #000;
+    transition: transform 180ms ease;
   }
-  .rp-steps {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
+  .rp-shot-t {
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
-  .rp-h2 {
-    font-size: clamp(26px, 3.2vw, 34px);
+  @media (hover: hover) {
+    .rp-shot-link:hover :global(.rp-shot-img) {
+      transform: translateY(-4px);
+    }
   }
-  .rp-list {
+  /* The lesson: a broad baby-pink highlighter stroke over the whole height of the words, like a wide marker pen */
+  .rp-mark {
+    color: inherit;
+    background: #ffd6e7;
+    padding: 0.12em 0.3em 0.16em;
+    margin: 0 -0.3em;
+    border-radius: 0.35em 0.6em 0.45em 0.7em; /* slightly uneven ends, like a real marker */
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  /* Where the message went: normal text in two columns (top to bottom, then the next column),
+     each with a black tick in a yellow sticker box */
+  .rp-ticks {
     list-style: none;
-    margin: 0;
     padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    grid-template-rows: repeat(4, auto); /* four on each side */
+    grid-auto-flow: column;
+    gap: 10px 48px;
+    font-size: 18px;
+    line-height: 1.4;
+    color: #444;
   }
-  .rp-list .cs-p {
-    padding-top: 10px;
-  }
-  .rp-end {
+  .rp-ticks li {
     display: flex;
-    flex-direction: column;
-    gap: 18px;
+    align-items: center;
+    gap: 12px;
+  }
+  /* Each tick sits in a small yellow sticker box, with the same black outline and hard shadow as the buttons */
+  .rp-ticks li::before {
+    content: "";
+    flex: none;
+    width: 20px;
+    height: 20px;
+    box-sizing: border-box;
+    border: 2px solid #000;
+    border-radius: 6px;
+    box-shadow: 2px 2px 0 #000;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 12'%3E%3Cpath d='M2 6.5 L5.5 10 L12 2' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+        center / 12px 10px no-repeat,
+      #ffd23f;
+  }
+
+  /* Phones: the handwritten lines sit centred on the screen */
+  @media (max-width: 640px) {
+    /* The confused face sits to the right, tucked up beside the end of "…than understanding.", so it doesn't add a big gap */
+    .rp-story > .rp-emoji {
+      align-self: flex-end;
+      margin-right: 12px;
+      margin-top: -60px;
+      margin-bottom: -10px;
+    }
+    /* Keep the words of that paragraph clear of the face, at any phone width */
+    .rp-wrong {
+      padding-right: 80px;
+    }
+    .rp-hand {
+      margin-left: 0;
+      align-items: center;
+      text-align: center;
+      transform-origin: center;
+    }
   }
 </style>

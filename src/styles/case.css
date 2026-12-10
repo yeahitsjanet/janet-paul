@@ -10,7 +10,7 @@
 .cs-page {
   max-width: 1000px;
   margin: 0 auto;
-  padding: 32px 24px 48px;
+  padding: 32px 24px 0; /* the lavender footer runs to the bottom of the page */
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -29,16 +29,19 @@
   align-items: center;
   gap: 16px;
 }
+/* "Hi, I'm Janet": links back to the home page, in the same handwriting and green as the home page greeting */
 .cs-home {
-  font-weight: 700;
-  font-size: 18px;
+  display: inline-block;
+  font-size: 30px;
+  line-height: 1.1;
+  color: #168552;
   text-decoration: none;
+  transform: rotate(-2deg);
+  transform-origin: left center;
 }
-.cs-next-link {
-  font-size: 15px;
-  color: #444;
+.cs-home:hover {
+  color: #168552;
 }
-
 /* Header */
 .cs-header {
   display: flex;
@@ -93,7 +96,7 @@
   color: #444;
 }
 
-/* Crossed-out old taglines and the handwritten new one */
+/* Old taglines and the handwritten new one */
 .tl-list {
   display: flex;
   flex-direction: column;
@@ -109,7 +112,7 @@
 .tl-now {
   font-size: clamp(30px, 4vw, 40px);
   line-height: 1.05;
-  color: #2f6fed;
+  color: #6c2fc9; /* purple, so it stands apart from the red strike and the green greeting up top */
   transform: rotate(-2deg);
   margin-left: 18px;
 }
@@ -210,41 +213,71 @@
   padding-bottom: 2px;
 }
 
-/* "Next case study" card */
-.cs-next {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  text-decoration: none;
-  background: #efe8ff;
-  border-radius: 22px;
-  padding: 28px 32px;
-  box-sizing: border-box;
-}
-.cs-next:hover {
-  background: #e4d9ff;
-  color: #000;
-}
-.cs-next-text {
+/* "Next story" card */
+/* "Next story": a small grey label, then the story's short title in bold with the hand-drawn cyan line under it */
+.cs-next-link {
+  align-self: flex-start;
   display: flex;
   flex-direction: column;
   gap: 6px;
+  color: #000;
+  text-decoration: none;
 }
 .cs-next-label {
   font-size: 14px;
   font-weight: 600;
-  color: #4b3a80;
+  color: #555;
 }
 .cs-next-title {
+  position: relative;
+  padding-bottom: 10px;
   font-weight: 650;
-  font-size: clamp(22px, 3vw, 30px);
-  line-height: 1.15;
+  font-size: clamp(22px, 2.6vw, 26px);
+  line-height: 1.2;
   letter-spacing: -0.01em;
 }
+.cs-next-title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 11px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 12' preserveAspectRatio='none'%3E%3Cpath d='M1 7 C 7 5.6, 13 8.2, 20 6.8 S 32 5.4, 39 5.6' fill='none' stroke='%233acfe6' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+.cs-next-link:hover {
+  color: #000;
+}
+.cs-next-link:hover .cs-next-title::before {
+  filter: brightness(0.75);
+}
+/* "Let's talk" block at the end of every story, matching the bottom of the home page */
+.cs-hi {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+.cs-hi-h {
+  margin: 0;
+  max-width: 18ch;
+  font-weight: 640;
+  font-size: clamp(32px, 4.4vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variation-settings: "ROND" 90;
+}
+/* The footer carries on the lavender band, so everything from "Let's talk" down is lavender to the bottom of the page */
 .cs-foot {
+  margin-top: calc(-1 * var(--cs-gap, 72px)); /* no white gap between the band and the footer */
+  padding-bottom: 40px;
   font-size: 13px;
-  color: #666;
+  color: #555; /* readable on lavender */
+  background: #efe8ff;
+  box-shadow: 0 0 0 100vmax #efe8ff;
+  clip-path: inset(0 -100vmax);
 }
 
 @media (max-width: 640px) {
