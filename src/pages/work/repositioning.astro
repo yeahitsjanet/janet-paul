@@ -4,11 +4,14 @@
 import { Picture } from "astro:assets";
 import CaseLayout from "../../layouts/CaseLayout.astro";
 import workcraftHome from "../../assets/workcraft-home-mobile.png";
+import workcraftHomeWide from "../../assets/workcraft-home-desktop.png";
 ---
 
 <CaseLayout
+  paper="pink"
+  image="/og/repositioning.jpg"
   heading="Our own words confused people, so I listened to our customers"
-  point="We didn't invent what Workcraft says. We listened until customers said it for us, then used their words everywhere."
+  point="At a trade show, our own words confused people. Here's how customers, research and a positioning book gave us better ones."
   showPoint={false}
   next={{
     href: "/work/meta-ads",
@@ -59,13 +62,22 @@ import workcraftHome from "../../assets/workcraft-home-mobile.png";
     <p class="cs-p">Together, they gave us:</p>
 
     <figure class="rp-shot cs-aside">
-      <a href="https://workcraft.ai/" target="_blank" rel="noopener" class="rp-shot-link">
+      <a href="https://workcraft.ai/?utm_source=janetpaul&utm_medium=website&utm_campaign=portfolio&utm_content=repositioning-story" target="_blank" rel="noopener" class="rp-shot-link">
         <Picture
           src={workcraftHome}
           alt="Workcraft's homepage: Pay per job hiring software. Yes, really. For teams without a recruiter. Instead of your inbox and a spreadsheet."
           widths={[320, 640, 960]}
           sizes="320px"
-          class="rp-shot-img"
+          class="rp-shot-img rp-shot-img--phone"
+        />
+        <!-- On a computer, the wider desktop view of the same section -->
+        <Picture
+          src={workcraftHomeWide}
+          alt="Workcraft's homepage: Pay per job hiring software. Yes, really. For teams without a recruiter. Instead of your inbox and a spreadsheet."
+          widths={[640, 960, 1280]}
+          sizes="640px"
+          class="rp-shot-img rp-shot-img--wide"
+          pictureAttributes={{ class: "rp-shot-pic--wide" }}
         />
         <span class="rp-shot-t">See it on workcraft.ai ↗<span class="visually-hidden"> (opens in a new tab)</span></span>
       </a>
@@ -73,7 +85,7 @@ import workcraftHome from "../../assets/workcraft-home-mobile.png";
 
     <p class="cs-p">Then I used it everywhere:</p>
 
-    <ul class="rp-ticks cs-aside">
+    <ul class="cs-ticks rp-ticks cs-aside">
       <li>homepage</li>
       <li>pricing page</li>
       <li>FAQ</li>
@@ -145,9 +157,10 @@ import workcraftHome from "../../assets/workcraft-home-mobile.png";
     width: 300px;
     max-width: 100%;
     height: auto;
-    border: 2px solid #000;
-    border-radius: 18px;
-    box-shadow: 5px 5px 0 #000;
+    border-radius: 14px;
+    box-shadow:
+      0 1px 3px rgba(0, 0, 0, 0.08),
+      0 10px 28px rgba(0, 0, 0, 0.12);
     transition: transform 180ms ease;
   }
   /* Same look as every other link to another site (.cs-link): semi-bold, arrow, no underline until hover */
@@ -155,6 +168,29 @@ import workcraftHome from "../../assets/workcraft-home-mobile.png";
     font-weight: 600;
     font-size: 16px;
     line-height: 1.4;
+  }
+  /* Phones show the phone screenshot; a computer shows the wider desktop one, as wide as the story */
+  /* (the whole <picture> is hidden, so it takes no room in the column of image and link on a phone) */
+  .rp-shot-link :global(.rp-shot-pic--wide) {
+    display: none;
+  }
+  @media (min-width: 641px) {
+    .rp-shot {
+      justify-content: stretch;
+    }
+    .rp-shot-link {
+      width: 100%;
+    }
+    .rp-shot-link :global(.rp-shot-img--phone) {
+      display: none;
+    }
+    .rp-shot-link :global(.rp-shot-pic--wide) {
+      display: block;
+      width: 100%;
+    }
+    .rp-shot-link :global(.rp-shot-img--wide) {
+      width: 100%;
+    }
   }
   .rp-shot-link:hover .rp-shot-t {
     text-decoration: underline;
@@ -168,36 +204,11 @@ import workcraftHome from "../../assets/workcraft-home-mobile.png";
   /* Where the message went: normal text in two columns (top to bottom, then the next column),
      each with a black tick in a yellow sticker box */
   .rp-ticks {
-    list-style: none;
-    padding: 0;
     display: grid;
     grid-template-columns: repeat(2, max-content);
     grid-template-rows: repeat(4, auto); /* four on each side */
     grid-auto-flow: column;
     gap: 10px 48px;
-    font-size: 18px;
-    line-height: 1.4;
-    color: #444;
-  }
-  .rp-ticks li {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  /* Each tick sits in a small yellow sticker box, with the same black outline and hard shadow as the buttons */
-  .rp-ticks li::before {
-    content: "";
-    flex: none;
-    width: 20px;
-    height: 20px;
-    box-sizing: border-box;
-    border: 2px solid #000;
-    border-radius: 6px;
-    box-shadow: 2px 2px 0 #000;
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 12'%3E%3Cpath d='M2 6.5 L5.5 10 L12 2' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
-        center / 12px 10px no-repeat,
-      #ffd23f;
   }
 
   @media (max-width: 640px) {

@@ -1,19 +1,13 @@
 ---
 // One story, told once, top to bottom, in the same style as the repositioning story: plain text, collapsed previews
-// of the LinkedIn post (rebuilt in LinkedIn's look, showing only its first two lines) and the blog post
-// (a screenshot), each linking to the real thing, a handwritten quote, the number of roles, a link to the case study,
-// and the lesson in pink highlight.
-import { getImage } from "astro:assets";
+// of the LinkedIn post, the blog post and the case study (each rebuilt as real text in its own look, showing only its
+// opening lines, and each linking to the real thing), a handwritten quote, and the lesson in pink highlight.
 import CaseLayout from "../../layouts/CaseLayout.astro";
-import blogDesktopSrc from "../../assets/courtyard-blog-post-desktop.png";
-import blogMobileSrc from "../../assets/courtyard-blog-post-mobile.png";
-
-// The blog post screenshot has a wide version for desktop and a tall one for phones (2x for sharp screens)
-const blogDesktop = await getImage({ src: blogDesktopSrc, width: 1600, format: "webp" });
-const blogMobile = await getImage({ src: blogMobileSrc, width: 640, format: "webp" });
 ---
 
 <CaseLayout
+  paper="yellow"
+  image="/og/first-customer.jpg"
   heading="Our first customer came from something I wrote"
   point="We didn't find our first customer through ads or cold email. She read something I wrote, liked how I put things, and came to us."
   showPoint={false}
@@ -27,20 +21,20 @@ const blogMobile = await getImage({ src: blogMobileSrc, width: 640, format: "web
     <p class="cs-p">She never saw an ad or a cold email from us.</p>
     <p class="cs-p">She read a LinkedIn post I'd written about an improv course I took.</p>
 
-    <figure class="fc-shot cs-aside">
-      <a href="https://lnkd.in/p/dWCJaxDv" target="_blank" rel="noopener" class="fc-shot-link">
+    <figure class="cs-card cs-aside">
+      <a href="https://lnkd.in/p/dWCJaxDv" target="_blank" rel="noopener" class="cs-card-link">
         <span
-          class="fc-li"
+          class="cs-card-text fc-li"
           role="img"
           aria-label="Janet's LinkedIn post about overcoming her fear of looking stupid through an improv course at The Courtyard Playhouse"
         >
           <span class="fc-li-text fc-li-lead">My fear of looking stupid was holding me back</span>
           <span class="fc-li-text">I froze on an important call.</span>
-          <span class="fc-li-text fc-li-under"
+          <span class="fc-li-text cs-card-under"
             >I was talking to a potential advisor for Workcraft when I found myself at a loss for words.</span
           >
         </span>
-        <span class="fc-more" aria-hidden="true">See more ↗</span>
+        <span class="cs-card-more" aria-hidden="true">See the LinkedIn post ↗</span>
         <span class="visually-hidden"> (opens in a new tab)</span>
       </a>
     </figure>
@@ -50,28 +44,25 @@ const blogMobile = await getImage({ src: blogMobileSrc, width: 640, format: "web
 
     <p class="cs-p">She asked me to turn it into a blog post for their site. I sent it over, and mentioned Workcraft.</p>
 
-    <figure class="fc-shot cs-aside">
+    <figure class="cs-card cs-aside">
       <a
         href="https://courtyardplayhouse.com/play-a-cure-to-perfectionism/"
         target="_blank"
         rel="noopener"
-        class="fc-shot-link fc-shot-link--dark"
+        class="cs-card-link cs-card-link--dark"
       >
-        <span class="fc-crop fc-crop--blog">
-          <picture>
-            <source media="(max-width: 640px)" srcset={blogMobile.src} />
-            <img
-              src={blogDesktop.src}
-              alt="Janet's blog post 'Play – A Cure to Perfectionism' on The Courtyard Playhouse website"
-              width="709"
-              height="443"
-              loading="lazy"
-              decoding="async"
-              class="fc-blog-img"
-            />
-          </picture>
+        <span
+          class="cs-card-text fc-blog"
+          role="img"
+          aria-label="Janet's blog post 'Play – A Cure to Perfectionism' on The Courtyard Playhouse website"
+        >
+          <span class="fc-blog-text"
+            >I had second thoughts as I pulled up to my first improv class. I had no idea what to expect—there was no
+            hourly breakdown of what we were going to do. The perfectionist in me needed to be prepared, and she was not
+            pleased at all.</span
+          >
         </span>
-        <span class="fc-more" aria-hidden="true">See more ↗</span>
+        <span class="cs-card-more" aria-hidden="true">Read the blog post ↗</span>
         <span class="visually-hidden"> (opens in a new tab)</span>
       </a>
     </figure>
@@ -80,23 +71,31 @@ const blogMobile = await getImage({ src: blogMobileSrc, width: 640, format: "web
     <p class="cs-p">
       They were hiring for a few roles, and she wanted to check out what we had to offer.
     </p>
-    <p class="cs-p">I never pitched her. She came to us.</p>
+    <p class="cs-p">I never pitched her.<br />She came to us.</p>
 
     <p class="cs-p">
-      She became our first customer, set up her own jobs, and has hired for about 14 roles with us without ever leaving.
+      She became our first customer, set up her own jobs, and has hired for about 14 roles with us, without ever leaving.
     </p>
 
-    <p class="fc-big cs-aside">~14 roles</p>
+    <p class="cs-p">Then I turned their story into our case study, so it could do the same for the next customer.</p>
 
-    <p class="cs-p">And then I wrote a case study about them.</p>
-
-    <a
-      class="cs-link cs-aside"
-      href="https://workcraft.ai/customers/courtyard-playhouse"
-      target="_blank"
-      rel="noopener"
-      >Read the case study ↗<span class="visually-hidden"> (opens in a new tab)</span></a
-    >
+    <figure class="cs-card cs-aside">
+      <a href="https://workcraft.ai/customers/courtyard-playhouse?utm_source=janetpaul&utm_medium=website&utm_campaign=portfolio&utm_content=first-customer-story" target="_blank" rel="noopener" class="cs-card-link">
+        <span
+          class="cs-card-text cs-card-wc"
+          role="img"
+          aria-label="The Courtyard Playhouse case study on Workcraft's website: '3 months in, their top candidate took another offer. The next time, they filled the role in 18 days.'"
+        >
+          <span class="cs-card-wc-head">3 months in, their top candidate took another offer.</span>
+          <span class="cs-card-wc-head">The next time, they filled the role in 18 days.</span>
+          <span class="cs-card-wc-sub cs-card-under"
+            >How a Dubai theatre with no HR person hires on its own (with no recruiter fees and no monthly bill).</span
+          >
+        </span>
+        <span class="cs-card-more" aria-hidden="true">Read the case study ↗</span>
+        <span class="visually-hidden"> (opens in a new tab)</span>
+      </a>
+    </figure>
 
     <p class="cs-p"><mark class="cs-mark">Good writing can sell before you ever pitch.</mark></p>
   </article>
@@ -107,147 +106,33 @@ const blogMobile = await getImage({ src: blogMobileSrc, width: 640, format: "web
   .fc-quote {
     text-wrap: balance;
   }
-  /* The two previews (LinkedIn post and blog post), collapsed the same way: the opening lines, then a clear frosted
-     glass strip over the next lines (they show through, blurred) with a cyan hand-drawn line along its top and
-     "See more" in deep pink. The whole card links to the original in a new tab. Same width, centred, soft shadow */
-  .fc-shot {
-    margin-left: 0;
-    margin-right: 0;
-    display: flex;
-    justify-content: center;
-  }
-  .fc-shot-link {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    width: 320px;
-    max-width: 100%;
-    overflow: hidden;
-    border-radius: 14px;
-    background: #fff;
-    box-shadow:
-      0 1px 3px rgba(0, 0, 0, 0.08),
-      0 10px 28px rgba(0, 0, 0, 0.12);
-    text-decoration: none;
-    transition: transform 180ms ease;
-  }
+  /* The three previews (LinkedIn post, blog post, case study) use the shared link cards in case.css (.cs-card). Below
+     is only what's particular to each one */
 
-  /* LinkedIn post, rebuilt in LinkedIn's look: just the first two lines of the post, each on one line. Same height
-     as the blog card */
+  /* LinkedIn: the first two lines of the post, each on one line, in LinkedIn's font */
   .fc-li {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    height: 111px;
-    box-sizing: border-box;
-    padding: 21px 16px 0;
-    overflow: hidden;
     font-family: -apple-system, system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
     color: rgba(0, 0, 0, 0.9);
-    text-align: left;
   }
   .fc-li-text {
-    font-size: clamp(10.5px, 3.35vw, 13px); /* a touch smaller on the narrowest phones, so the first line still fits */
-    line-height: 18px;
+    /* 15px like the blog card, a little smaller on phones narrower than about 410px so the first line still fits on
+       one line (the card's text area is the screen width less 80px; the line is about 21.6 times the font size) */
+    font-size: min(15px, calc((100vw - 80px) / 22.2));
+    line-height: 1.5;
     white-space: nowrap;
   }
-  /* The next line sits under the frosted strip */
-  .fc-li-under {
+  .fc-li .cs-card-under {
     white-space: normal;
   }
 
-  /* Blog: just the first lines of the post (title and name cropped off). Desktop uses the wide screenshot, zoomed on
-     its text column; phones use the tall phone screenshot */
-  .fc-shot-link--dark {
-    background: #1d1d1d;
-  }
-  .fc-crop {
-    position: relative;
-    display: block;
+  /* Blog: the post's opening, cream on the blog's black, in a humanist font like the blog's. Two lines show, the rest
+     sits under the strip */
+  .fc-blog-text {
+    height: calc(3em + 52px); /* two lines (2 × 1.5em), then a little room and the strip */
     overflow: hidden;
-  }
-  .fc-crop--blog {
-    height: 111px; /* a little room above, the first two lines, then the next ones under the strip */
-  }
-  /* Hide the edge of the byline above the first line on the wide screenshot */
-  .fc-crop--blog::before {
-    content: "";
-    position: absolute;
-    z-index: 1;
-    left: 0;
-    right: 0;
-    top: 0;
-    height: 20px;
-    background: #1d1d1d;
-  }
-  .fc-blog-img {
-    display: block;
-    width: 709px;
-    max-width: none;
-    height: auto;
-    margin: -153px 0 0 -39px;
-  }
-
-  /* "See more": clear frosted glass with a cyan hand-drawn line on top, deep pink text */
-  .fc-more {
-    position: absolute;
-    z-index: 2;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 48px;
-    box-sizing: border-box;
-    display: flex;
-    align-items: flex-end;
-    justify-content: flex-end;
-    padding: 0 16px 12px;
+    font-family: Optima, Candara, "Gill Sans", "Segoe UI", sans-serif;
     font-size: 15px;
-    font-weight: 600;
-    line-height: 1.3;
-    color: #a3114e;
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 8' preserveAspectRatio='none'%3E%3Cpath d='M2 4 C 60 1.5, 120 6.5, 180 3 S 270 5.5, 298 3' stroke='%233acfe6' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
-        top / 100% 6px no-repeat,
-      rgba(255, 255, 255, 0.6);
-    -webkit-backdrop-filter: blur(5px);
-    backdrop-filter: blur(5px);
-  }
-  /* On the dark blog card the glass is nearly clear, so the black of the page shows through; the pink is a lighter
-     shade of the same pink so it stays easy to read on the dark */
-  .fc-shot-link--dark .fc-more {
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 8' preserveAspectRatio='none'%3E%3Cpath d='M2 4 C 60 1.5, 120 6.5, 180 3 S 270 5.5, 298 3' stroke='%233acfe6' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
-        top / 100% 6px no-repeat,
-      rgba(255, 255, 255, 0.12);
-    color: #ffb3d1;
-  }
-  @media (hover: hover) {
-    .fc-shot-link:hover {
-      transform: translateY(-4px);
-    }
-    .fc-shot-link:hover .fc-more {
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-  }
-  @media (max-width: 640px) {
-    .fc-blog-img {
-      width: 100%;
-      margin: -258px 0 0;
-    }
-    .fc-crop--blog::before {
-      height: 12px;
-    }
-  }
-  /* "~14 roles": big, bold and centred, tilted a little so it doesn't sit too neatly, in the site's green */
-  .fc-big {
-    align-self: center;
-    margin: 0;
-    font-weight: 750;
-    font-size: clamp(44px, 6vw, 56px);
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-    color: #168552;
-    transform: rotate(-2deg);
+    line-height: 1.5;
+    color: #efe6d2;
   }
 </style>

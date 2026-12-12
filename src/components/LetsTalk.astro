@@ -47,4 +47,13 @@ const { id, homeLink = false } = Astro.props;
     color: #444;
     font-variation-settings: normal;
   }
+  /* On a computer, where the band is taller, the heading, its line and the buttons spread out to fill it */
+  @media (min-width: 900px) {
+    .lets-talk {
+      gap: 72px;
+    }
+    .lets-talk-sub {
+      margin-top: 28px;
+    }
+  }
 </style>
