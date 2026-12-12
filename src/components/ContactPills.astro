@@ -11,16 +11,18 @@ const { homeLink = false } = Astro.props;
 
 <div class="contact" data-contact>
   <div class="hi-pills">
-    <a href="mailto:hi@janetpaul.com" class="pill pill--email" data-copy="hi@janetpaul.com"
+    <a href="mailto:hi@janetpaul.com" class="pill pill--email" data-copy="hi@janetpaul.com" data-track-contact="email"
       ><span class="pill-label">hi@janetpaul.com</span></a
     >
     <a
       href="https://wa.me/971501818566?text=Hi%20Janet%2C%20I%20saw%20your%20website%2C%20and%20I%27d%20like%20to%20talk."
       target="_blank"
       rel="noopener"
-      class="pill pill--whatsapp">WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a
+      class="pill pill--whatsapp"
+      data-track-contact="whatsapp">WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a
     >
     <a href="https://www.linkedin.com/in/janetspaul" target="_blank" rel="noopener" class="pill pill--linkedin"
+      data-track-contact="linkedin"
       >LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a
     >
     {homeLink && <a href="/" class="pill pill--home">See more of my work <span aria-hidden="true">→</span></a>}

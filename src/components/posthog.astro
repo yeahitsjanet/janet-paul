@@ -1,0 +1,94 @@
+---
+// PostHog analytics, in the <head> of every page (through Base.astro). Follows PostHog's Astro guide: their web
+// snippet in an is:inline script.
+//
+// - Runs only on the live site (janetpaul.com). Nothing is added to the page in `npm run dev`, and the built site
+//   doesn't start PostHog on localhost, Vercel preview links or any other address.
+// - Named click events, from data attributes on the links (no code per link):
+//     data-track-contact="email|whatsapp|linkedin"  → contact_click { method }
+//     data-track-outbound="Label"                   → outbound_click { url, label }
+//   Any other link to another site is still sent as outbound_click, labelled with its own words.
+// - Leave your own visits out: open any page with ?me=1 (stop counting this browser) or ?me=0 (count it again).
+//   Once PostHog has loaded and sent the page view, "me" is taken out of the address bar (utm_ tags stay).
+//
+// Testing locally: build with PUBLIC_POSTHOG_DEBUG=true npm run build, then open the preview. That lets PostHog run on
+// localhost, logs every event in the browser console and marks the events local_test: true. Never set it on Vercel.
+const debug = import.meta.env.PUBLIC_POSTHOG_DEBUG === "true";
+const enabled = import.meta.env.PROD || debug;
+---
+
+{
+  enabled && (
+    <script is:inline define:vars={{ debug }}>
+      if (debug || location.hostname === "janetpaul.com") {
+        // PostHog web snippet
+        !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagResult reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys getNextSurveyStep onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+
+        // ?me=1 / ?me=0. PostHog runs `loaded` first and sends the page view just after it, so opting out or in
+        // there decides whether this visit's page view counts (?me=1: not counted; ?me=0: counted). Only once the
+        // page view has gone (or straight away for ?me=1, which sends none) is "me" taken out of the address bar.
+        // Every other part of the address, utm_ tags included, stays as it is.
+        const me = new URLSearchParams(location.search).get("me");
+        const removeMe = () => {
+          const url = new URL(location.href);
+          url.searchParams.delete("me");
+          history.replaceState(history.state, "", url.pathname + url.search + url.hash);
+        };
+
+        posthog.init("phc_piEFBDeid7ucNSCB76jjpkapZ3rPgWCRP9p269UFFqdK", {
+          api_host: "https://us.i.posthog.com",
+          person_profiles: "identified_only",
+          autocapture: true,
+          capture_pageview: true,
+          capture_pageleave: true, // also gives how far down each page people scrolled
+          disable_session_recording: true,
+          loaded: (ph) => {
+            if (debug) {
+              ph.debug();
+              ph.register({ local_test: true });
+            }
+            if (me === "1") {
+              ph.opt_out_capturing();
+              removeMe();
+            } else if (me === "0") {
+              ph.opt_in_capturing();
+              // Normally the page view goes out a moment later. If it never does (an ad blocker, say), tidy up anyway
+              const fallback = setTimeout(() => {
+                stop();
+                removeMe();
+              }, 2000);
+              const stop = ph.on("eventCaptured", (event) => {
+                if (event.event !== "$pageview") return;
+                clearTimeout(fallback);
+                stop();
+                removeMe();
+              });
+            } else if (me !== null) {
+              removeMe(); // any other value: not a switch, just tidy it away
+            }
+          },
+        });
+
+        // Named click events. Capture phase, so it still runs when a link's own script stops the click (the email
+        // button copies the address instead of opening the mail app)
+        const track = (event) => {
+          if (event.type === "auxclick" && event.button !== 1) return; // auxclick: middle-click opening a new tab
+          const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+          if (!link) return;
+          const method = link.dataset.trackContact;
+          if (method) {
+            posthog.capture("contact_click", { method });
+            return;
+          }
+          const href = new URL(link.href, location.href);
+          if (!/^https?:$/.test(href.protocol) || href.hostname.replace(/^www\./, "") === "janetpaul.com") return;
+          if (href.hostname === location.hostname) return; // same site while testing locally
+          const label = link.dataset.trackOutbound || link.textContent.replace(/\s+/g, " ").trim();
+          posthog.capture("outbound_click", { url: href.href, label });
+        };
+        document.addEventListener("click", track, true);
+        document.addEventListener("auxclick", track, true);
+      }
+    </script>
+  )
+}
