@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import LearntFrom from "../components/LearntFrom.astro";
+import LetsTalk from "../components/LetsTalk.astro";
 import notebook from "../data/notebook.json";
 
 const { areas, ideas } = notebook;
@@ -17,24 +18,27 @@ const tabs = areas.map((a) => ({
 ---
 
 <Base
-  title="Marketing notebook, Janet Paul"
-  description="Where I've put what I learnt from books and case studies to work"
+  title="Marketing notebook · Janet Paul"
+  description="The ideas I use to think through new problems."
   background="#FCFCFC"
+  image="/og/notebook.jpg"
+  imageAlt="Hi, I'm Janet. This is my marketing notebook"
 >
   <!-- Spiral binding along the top, same as the notebook strip on the home page -->
+  <div class="page-dots">
   <div class="binding" aria-hidden="true"></div>
   <!-- The cream notebook. The body stays off-white so the area around the page matches the strip above the spirals. -->
   <div class="sheet">
   <div class="page">
     <nav class="top" aria-label="Site">
-      <a href="/" class="home-link">← Janet Paul</a>
-      <a href="/#say-hi" class="say-hi">Say hi</a>
+      <!-- The same way back as the story pages -->
+      <a href="/" class="cs-home hand-font"><svg class="cs-home-arrow" viewBox="0 0 12 20" aria-hidden="true"><path d="M9.5 3 L3 10 L9.5 17" /></svg>Hi, I'm Janet<span class="visually-hidden"> (home)</span></a>
     </nav>
 
     <main class="main">
       <header class="head">
-        <h1>Marketing <span class="squig">notebook</span></h1>
-        <p class="sub">Where I've put what I learnt from books and case studies to work</p>
+        <h1>This is my marketing <span class="squig">notebook</span></h1>
+        <p class="sub">The ideas I use to think through new problems.</p>
       </header>
 
       <div class="tabs" role="tablist" aria-label="Areas">
@@ -75,12 +79,12 @@ const tabs = areas.map((a) => ({
         ))
       }
     </main>
-
-    <footer class="foot">
-      <a href="/" class="home-link">See more of my work →</a>
-      <span>© 2026 Janet Paul, Dubai</span>
-    </footer>
   </div>
+  </div>
+  <!-- The same ending as the story pages: "Made something worth loving?", the contact buttons with "See more of my
+       work", and the lilac footer -->
+  <LetsTalk homeLink />
+  <footer class="foot">© 2026 Janet Paul, Dubai</footer>
   </div>
 </Base>
 
@@ -90,7 +94,7 @@ const tabs = areas.map((a) => ({
   if (list) {
     const tabs = Array.from(list.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
 
-    const select = (tab: HTMLButtonElement, focus = true) => {
+    const select = (tab: HTMLButtonElement, focus = true, remember = true) => {
       for (const t of tabs) {
         const on = t === tab;
         t.setAttribute("aria-selected", String(on));
@@ -99,7 +103,18 @@ const tabs = areas.map((a) => ({
         if (panel) panel.hidden = !on;
       }
       if (focus) tab.focus();
+      // Keep the area in the address (e.g. /notebook#copywriting), so a link or a refresh opens the same area
+      if (remember) history.replaceState(null, "", `#${tab.id.replace(/^tab-/, "")}`);
     };
+
+    // Open on the area named in the address, e.g. the home page's Copywriting card links to /notebook#copywriting
+    const fromHash = () => {
+      const area = decodeURIComponent(location.hash.slice(1));
+      const tab = area && tabs.find((t) => t.id === `tab-${area}`);
+      if (tab) select(tab, false, false);
+    };
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
 
     list.addEventListener("click", (e) => {
       const tab = (e.target as HTMLElement).closest<HTMLButtonElement>('[role="tab"]');
@@ -123,11 +138,11 @@ const tabs = areas.map((a) => ({
 
 <style>
   .sheet {
-    background: #fff4d9;
+    background: #fff9ea; /* the notebook cream, a touch paler so it doesn't stand out too much */
     min-height: calc(100vh - 36px);
   }
   .page {
-    max-width: 1120px;
+    max-width: 960px; /* narrow enough that the cards sit two to a row, never three */
     margin: 0 auto;
     padding: clamp(32px, 4vw, 48px) 24px clamp(72px, 9vw, 112px);
     box-sizing: border-box;
@@ -148,29 +163,6 @@ const tabs = areas.map((a) => ({
     align-items: center;
     gap: 16px;
   }
-  .home-link {
-    font-weight: 700;
-    font-size: 17px;
-    text-decoration: none;
-  }
-  /* Say hi: the same yellow pill as the email button in the home page's Say hi section, a size smaller */
-  .say-hi,
-  .say-hi:hover {
-    display: inline-block;
-    font-weight: 800;
-    font-size: 15px;
-    line-height: 1;
-    text-decoration: none;
-    padding: 9px 18px;
-    border-radius: 999px;
-    border: 4px solid #fff0a8;
-    background: #ffd23f;
-    color: #3d2e00;
-  }
-  .say-hi:hover {
-    filter: brightness(1.05);
-  }
-
   /* ---------- Spiral binding (copied from the home page notebook strip) ---------- */
   .binding {
     position: relative;
@@ -185,7 +177,7 @@ const tabs = areas.map((a) => ({
     right: 0;
     bottom: -2px;
     height: 20px;
-    background: #fff4d9;
+    background: #fff9ea; /* the notebook cream, a touch paler so it doesn't stand out too much */
     -webkit-mask: radial-gradient(12px at 50% 20px, #000 98%, #0000) 0 0/24px 20px repeat-x;
     mask: radial-gradient(12px at 50% 20px, #000 98%, #0000) 0 0/24px 20px repeat-x;
   }
@@ -206,8 +198,9 @@ const tabs = areas.map((a) => ({
   .head {
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    padding-top: 24px;
+    gap: 32px; /* room between the headline's pink squiggle and the line under it */
+    /* "Hi, I'm Janet" sits 40px above the headline, the same as on the story pages (the page's gap is bigger) */
+    margin-top: calc(40px - clamp(56px, 7vw, 88px));
   }
   .head h1 {
     margin: 0;
@@ -269,7 +262,7 @@ const tabs = areas.map((a) => ({
   /* Idea cards */
   .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); /* one column on a phone, two on a computer */
     gap: 48px 36px;
     align-items: start;
   }
@@ -282,7 +275,8 @@ const tabs = areas.map((a) => ({
     font-weight: 700;
     padding: 4px 10px;
     border-radius: 999px;
-    background: #fff;
+    background: var(--area); /* the colour of its area's tab, e.g. Copywriting's blue */
+    color: #fff;
     border: 1.5px solid #000;
     transform: rotate(-2deg);
   }
@@ -317,18 +311,49 @@ const tabs = areas.map((a) => ({
     padding-top: 6px;
   }
 
+  /* The lilac footer, as on the story pages */
   .foot {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 12px;
-    margin-top: auto;
-    padding-top: 32px;
-    border-top: 2px dashed rgba(0, 0, 0, 0.15);
-    font-size: 14px;
-    color: #555;
+    padding: 0 max(24px, calc(50% - 456px)) 40px; /* lines up with the page's left edge */
+    font-size: 13px;
+    color: #555; /* readable on lavender */
+    background: #efe8ff;
   }
-  .foot .home-link {
-    font-size: 14px;
+  /* Desktop: the line under it goes full width, and the headline's two lines even out ("This is my / marketing notebook"), instead of "notebook" alone */
+  @media (min-width: 641px) {
+    .head h1 {
+      text-wrap: balance;
+    }
+    /* The line under the headline runs the full width, so it sits on one line */
+    .sub {
+      max-width: none;
+    }
+  }
+  /* Desktop: the notebook is a page in the middle of the screen, with white space either side, and the same stack of
+     page edges along its bottom as the notebook strip on the home page */
+  @media (min-width: 900px) {
+    /* The notebook fills the page's 1008px column, the same width as the lilac band below it */
+    .binding,
+    .sheet {
+      max-width: 1008px;
+      margin-inline: auto;
+    }
+    .foot {
+      max-width: 1008px;
+      margin-inline: auto;
+      padding-inline: 24px;
+      box-sizing: border-box;
+    }
+    .sheet {
+      min-height: 0;
+      margin-bottom: 136px;
+      border-bottom: 1px solid #e3cf9f;
+      box-shadow:
+        0 5px 0 #faebc8,
+        0 6px 0 #dcc594,
+        0 11px 0 #f4e2b6,
+        0 12px 0 #d3ba85,
+        0 17px 0 #edd8a5,
+        0 18px 0 #c9ae76;
+    }
   }
 </style>

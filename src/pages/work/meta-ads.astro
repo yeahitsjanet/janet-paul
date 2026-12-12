@@ -1,368 +1,599 @@
 ---
+// One story, told once, top to bottom, in the same style as the other two story pages: plain text, the three ads in
+// a row with their results underneath (stacked on phones), a handwritten tally, and the lesson in pink highlight.
 import { Picture } from "astro:assets";
 import CaseLayout from "../../layouts/CaseLayout.astro";
-import selfRoast from "../../assets/ads/self-roast.png";
-import sixReasons from "../../assets/ads/6-reasons-why.png";
-import horror from "../../assets/ads/tiny-horror-story.png";
+import tradeOff from "../../assets/ads/trade-off.png";
+import sideBySide from "../../assets/ads/side-by-side.png";
+import painPoem from "../../assets/ads/pain-poem.png";
 
 const ads = [
   {
-    img: selfRoast,
-    alt: "Self roast ad: Useless if nobody applies to your job. Built for when 200 people do.",
-    name: "Self roast",
-    text: `The idea: admit a real trade-off (we don't find candidates for you), so the promise is easier to believe and recruiters scroll past. Borrowed from Buckley's cough syrup: "It tastes awful. And it works."`,
-    share: 14,
-    clicks: "10 clicks",
-    tilt: -0.8,
+    img: sideBySide,
+    alt: "Comparison ad, a table on a whiteboard headed 6 reasons why: Workcraft is better than DIY hiring. Two columns, Workcraft and DIY hiring. Shortlist time: minutes with Workcraft, hours DIY. Just review and approve, expert guidance, 1-click interview scheduling and less ghosting: ticked for Workcraft, crossed for DIY. Cost when not hiring: $0 for both.",
+    name: "Comparison",
+    stats: ["Meta gave it 4%\u00a0of\u00a0the\u00a0budget", "2 clicks"],
   },
   {
-    img: sixReasons,
-    alt: "6 reasons why ad: a whiteboard table comparing Workcraft with doing the hiring yourself",
-    name: "6 reasons why",
-    text: "A whiteboard table: Workcraft next to doing the hiring yourself, row by row. The idea: show the answer, not the pain.",
-    share: 4,
-    clicks: "2 clicks",
-    tilt: 0.6,
+    img: tradeOff,
+    alt: "Self-roast ad, a note taped to a desk that reads: Useless if nobody applies to your job. Built for when 200 people do.",
+    name: "Self-roast",
+    stats: ["Meta gave it 14%\u00a0of\u00a0the\u00a0budget", "10 clicks"],
   },
   {
-    img: horror,
-    alt: "Tiny horror story ad: a short poem about hiring without HR, ending with true story",
-    name: "Tiny horror story",
-    text: "A short poem about hiring without HR: covering for the person who left, hundreds of applicants, then losing your top pick to another offer. Every line came from our first customer's last hire. The only ad people shared and saved.",
-    share: 82,
-    clicks: "134 clicks",
-    tilt: -0.4,
+    img: painPoem,
+    alt: "Pain story ad, a short poem on a dark background: tiny horror story (hiring without HR edition). You're hiring while covering for the person who left. Hundreds apply. Hamster wheel. Resume, interview, repeat. Finally, you find your top pick. She said yes, to someone else. True story.",
+    name: "Pain story",
+    stats: ["Meta gave it 82%\u00a0of\u00a0the\u00a0budget", "134 clicks", "6 shares", "6 saves"],
+    // Zoomed in on the poem, so its small typewriter text is readable in the card
+    zoom: 1.22,
+    focus: "29% 75%",
+    // A black ad, so its glass strip is the nearly clear dark kind, like the blog card on the first customer story
+    dark: true,
   },
 ];
 ---
 
 <CaseLayout
+  paper="blue"
+  image="/og/meta-ads.jpg"
   heading="I stopped our ads on day 6, with half the budget left"
-  point="The ads got cheap clicks, but from people who enjoy a hiring story, not people with a role to fill. More money wouldn't change who saw them, so I stopped."
+  point="Lots of people clicked our ads, but almost nobody signed up. Most who did were job seekers or didn't have a company yet, not people with a role to fill, so I stopped on day 6."
+  showPoint={false}
   next={{
     href: "/work/first-customer",
     heading: "Our first customer came from something I wrote",
-    short: "Our first customer",
+    short: "Our first customer \ncame from something I wrote",
   }}
 >
-  <p class="cs-p ma-bg">
-    <b>Background:</b> two earlier rounds asked Meta for clicks and got over 1,100, with no sign-ups. For this round I asked for
-    sign-ups, we fixed tracking and onboarding first, and I wrote down what green, amber and red would look like.
-  </p>
+  <article class="cs-story">
+    <p class="cs-p">Lots of people clicked our ads. Almost nobody signed up.</p>
+    <p class="cs-p">Our earlier ads got:</p>
+    <p class="cs-hand hand-font"><span>1,112 clicks</span><span>0 sign-ups</span></p>
 
-  <section class="ma-ads" aria-labelledby="three-ads">
-    <h2 id="three-ads" class="cs-h2 ma-h2">The three ads</h2>
-    <div class="ma-grid">
+    <p class="cs-p">
+      Back then, our website asked people to book a call, and in our research, small teams didn't want one.<br />So we:
+    </p>
+    <ul class="cs-ticks cs-aside">
+      <li>made Workcraft self-serve</li>
+      <li>built a setup wizard</li>
+      <li>added tracking</li>
+    </ul>
+
+    <p class="cs-p">
+      This time, I asked Meta to find sign-ups, not clicks, and wrote down what success and failure would look like before
+      we spent anything.
+    </p>
+    <p class="cs-p">I wrote 3 ads, each with a different angle:</p>
+
+    <ul class="ma-ads cs-aside">
       {
         ads.map((ad) => (
-          <article class="ad" style={`transform: rotate(${ad.tilt}deg)`}>
+          <li class={ad.dark ? "ma-ad ma-ad--dark" : "ma-ad"}>
             <Picture
               src={ad.img}
-              alt={ad.alt}
+              alt=""
+              aria-hidden="true"
               formats={["avif", "webp"]}
               fallbackFormat="jpg"
-              widths={[320, 480, 640, 900]}
-              sizes="(max-width: 640px) calc(100vw - 48px), 320px"
+              widths={[280, 420, 560, 840, 1120]}
+              sizes="(max-width: 640px) min(100vw, 420px), 196px"
               loading="lazy"
               decoding="async"
+              class="ma-ad-behind"
             />
-            <div class="ad-body">
-              <h3 class="ad-name">{ad.name}</h3>
-              <p class="ad-txt">{ad.text}</p>
-              <div class="ad-bar" aria-hidden="true">
-                <i style={`width: ${ad.share}%`} />
-              </div>
-              <div class="ad-stat">
-                <span>{ad.share}% of the budget</span>
-                <span>{ad.clicks}</span>
-              </div>
+            <div
+              class="ma-ad-frame"
+              style={`--zoom: ${ad.zoom ?? 1}; --focus: ${ad.focus ?? "50% 50%"}`}
+            >
+              <Picture
+                src={ad.img}
+                alt={ad.alt}
+                formats={["avif", "webp"]}
+                fallbackFormat="jpg"
+                widths={[280, 420, 560, 840, 1120]}
+                sizes="(max-width: 640px) min(100vw, 420px), 196px"
+                loading="lazy"
+                decoding="async"
+                class="ma-ad-img"
+              />
             </div>
-          </article>
+            <p class="ma-ad-cap">
+              <b>{ad.name}</b>
+              <span>
+                {ad.stats.map((s, i) => (
+                  <>
+                    {i > 0 && <span class="ma-sep">{"\u00a0· "}</span>}
+                    <span class="ma-stat">{s}</span>
+                  </>
+                ))}
+              </span>
+            </p>
+          </li>
         ))
       }
-    </div>
-  </section>
+    </ul>
 
-  <section class="ma-money" aria-label="What the money bought">
-    <div class="fn-row">
-      <div class="fn-bar" style="width: 100%; background: #000"></div>
-      <div><div class="fn-num">~$400</div><div class="fn-lbl">across 3 rounds</div></div>
-    </div>
-    <div class="fn-row">
-      <div class="fn-bar" style="width: 38%; background: #D9600B"></div>
-      <div><div class="fn-num">4</div><div class="fn-lbl">sign-ups</div></div>
-    </div>
-    <div class="fn-row">
-      <div class="fn-bar" style="width: 6%; min-width: 22px; border: 2px dashed #999"></div>
-      <div><div class="fn-num">0</div><div class="fn-lbl">jobs posted</div></div>
-    </div>
-  </section>
+    <p class="cs-p">But only 4 people signed up. 1 was a real buyer, and she got as far as the publish button.</p>
 
-  <section class="tl" aria-label="Timeline">
-    <div class="tl-pt">
-      <span class="tl-dot" style="background: #2F6FED" aria-hidden="true">1</span>
-      <div class="tl-t">Launch</div>
-      <div class="tl-s">Three ads, one budget, green, amber and red written down.</div>
+    <div class="ma-drop cs-aside">
+      <ul class="ma-drop-list">
+        <li><span class="ma-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="hand-font">4 sign-ups</span></li>
+        <li><span class="ma-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span><span class="hand-font">1 job ready to publish</span></li>
+        <li><span class="ma-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="hand-font">0 published</span></li>
+      </ul>
+      <p class="ma-drop-for">for ~$275</p>
     </div>
-    <div class="tl-pt">
-      <span class="tl-dot" style="background: #D0377D" aria-hidden="true">6</span>
-      <div class="tl-t">Stopped on day 6</div>
-      <div class="tl-s">About half the budget still unspent.</div>
-    </div>
-    <div class="tl-pt">
-      <span class="tl-dot" style="background: #168552" aria-hidden="true"
-        ><svg width="20" height="20" viewBox="0 0 20 20"
-          ><path d="M4 4h12M4 9h12M4 14h7" stroke="#fff" stroke-width="2.5" stroke-linecap="round"></path></svg
-        ></span
-      >
-      <div class="tl-t">Effort moves to our blog</div>
-      <div class="tl-s">The time went into writing instead.</div>
-    </div>
-    <div class="tl-pt">
-      <span class="tl-dot" style="background: #C0550A; font-size: 17px" aria-hidden="true">3x</span>
-      <div class="tl-t">A month later</div>
-      <div class="tl-s">
-        Google showed us 3x as often, our post on the best AI hiring tools reached page 1, and about 28% of our showings
-        were inside Google's AI answers. Clicks still came mostly from people searching our name.
-      </div>
-    </div>
-  </section>
 
-  <section class="ma-notes" aria-label="What it taught me">
-    <div class="note" style="background: #FDE4EF">
-      <h3>Meta picked a favourite</h3>
-      <p>
-        I gave all three ads one budget, and within days Meta sent most of it to the poem. The other two barely ran, so we
-        never learnt if they could work. Meta's report put the poem above average for engagement but in the bottom 35% for
-        sign-ups: people liked it, but they weren't buyers.
+    <p class="cs-p">
+      Most of the people who signed up were job seekers or didn't have a company yet, not people with a role to fill.<br />More
+      money wouldn't change who the ads reached, so I stopped on day 6.
+    </p>
+    <p class="cs-p">That left a bigger question: if ads didn't bring us the right people, what did?</p>
+
+    <div
+      class="ma-paths cs-aside"
+      role="img"
+      aria-label="Two paths. Saw an ad, then scrolled past. Read our writing, then trusted us, then signed up."
+    >
+      <p class="ma-path">
+        <span class="ma-chip ma-chip--ad">saw an ad</span>
+        <span class="ma-arrow">→</span>
+        <span class="ma-end ma-end--lost hand-font">scrolled past</span>
+      </p>
+      <p class="ma-path">
+        <span class="ma-chip ma-chip--trust">read our writing</span>
+        <span class="ma-arrow">→</span>
+        <span class="ma-chip ma-chip--trust">trusted us</span>
+        <span class="ma-arrow">→</span>
+        <span class="ma-end ma-end--won hand-font">signed up ✓</span>
       </p>
     </div>
-    <div class="note" style="background: #FFF4D9">
-      <h3>Why I stopped on day 6</h3>
-      <p>
-        4 people signed up, and only 1 was a real buyer (the others: a job seeker, someone with no company yet, and one we
-        couldn't tell). None posted a job. The ads reached people who enjoy a hiring story, not people with a role to fill,
-        and more money wouldn't change that. So I stopped on day 6, with about half the budget unspent.
-      </p>
+
+    <p class="cs-p">
+      The people who trust us had read our writing or spoken to us first. So we put the time into building trust instead:
+      our blog, videos and a webinar.
+    </p>
+    <div class="ma-trust cs-aside">
+      <figure class="cs-card">
+        <a
+          href="https://workcraft.ai/blog/how-to-hire-for-free-with-ai-tools?utm_source=janetpaul&utm_medium=website&utm_campaign=portfolio&utm_content=ads-story"
+          target="_blank"
+          rel="noopener"
+          class="cs-card-link ma-card--wc"
+        >
+          <span
+            class="cs-card-text cs-card-wc"
+            role="img"
+            aria-label="Workcraft's blog post 'How to hire for free with AI tools'"
+          >
+            <span class="ma-wc-label">Workcraft blog</span>
+            <span class="cs-card-wc-head">How to hire for free with AI tools</span>
+            <span class="cs-card-wc-sub cs-card-under"
+              >Work out what the job needs, shortlist the people worth meeting and book their interviews, all with free
+              tools and prompts you can copy and paste.</span
+            >
+          </span>
+          <span class="cs-card-more" aria-hidden="true">Read the blog post ↗</span>
+          <span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      </figure>
+      <figure class="cs-card">
+        <a href="https://youtu.be/vvEswx37nBg" target="_blank" rel="noopener" class="cs-card-link cs-card-link--dark ma-card--yt">
+          <span
+            class="cs-card-text cs-card-wc"
+            role="img"
+            aria-label="Workcraft's 80-second demo on YouTube: 'How to screen applicants without a recruiter or HR team'"
+          >
+            <span class="cs-card-wc-head">How to screen applicants without a recruiter or HR team</span>
+            <span class="ma-yt-by"><span class="ma-yt-mark"></span>Demo · 80 seconds</span>
+            <span class="cs-card-wc-sub cs-card-under"
+              >Shows what you see in Workcraft once applications come in.</span
+            >
+          </span>
+          <span class="cs-card-more" aria-hidden="true">Watch the video ↗</span>
+          <span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      </figure>
+      <figure class="cs-card">
+        <a href="https://youtu.be/k2r7lryRe0M?t=141" target="_blank" rel="noopener" class="cs-card-link cs-card-link--dark ma-card--deck">
+          <span
+            class="cs-card-text cs-card-wc"
+            role="img"
+            aria-label="Workcraft's 13-minute webinar on YouTube: 'How to hire with free tools'"
+          >
+            <span class="cs-card-wc-head">How to hire with free tools</span>
+            <span class="ma-yt-by"><span class="ma-yt-mark"></span>Webinar · 13 minutes</span>
+            <span class="cs-card-wc-sub cs-card-under"
+              >A walkthrough of hiring with three free tools: Claude, Tally and Cal.com.</span
+            >
+          </span>
+          <span class="cs-card-more" aria-hidden="true">Watch the webinar ↗</span>
+          <span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      </figure>
     </div>
-    <div class="note" style="background: #DDF6EA">
-      <h3>What I'd do next time</h3>
-      <p>
-        Give each ad its own budget, so Meta can't pick a favourite before you learn anything. Set an early stop rule, not
-        just a verdict at the end. And for a buyer who has to trust a new tool, a trusted channel beats a cheap one: search,
-        communities and personal outreach.
-      </p>
-    </div>
-  </section>
+    <p class="cs-p">
+      The other 2 ads barely ran, so I never learnt if they could work. Next time, each ad gets its own budget.
+    </p>
+
+    <p class="cs-p">
+      <mark class="cs-mark">Deciding what failure looks like before you spend is what lets you stop early.</mark>
+    </p>
+  </article>
 </CaseLayout>
 
 <style>
-  .ma-bg {
-    font-size: 16px;
-    color: #555;
-  }
-  .ma-bg b {
-    color: #000;
-  }
+  /* The three ads side by side, each in one white card like the link cards on the first customer story: the ad on
+     top, then a hand-drawn cyan line, then its name, its share of the budget and its results. The cards in a row
+     stretch to the same height, so their bottoms line up. On phones they stack, one under the other */
   .ma-ads {
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-  }
-  .ma-h2 {
-    font-size: clamp(28px, 3.6vw, 40px);
-  }
-  .ma-grid {
+    list-style: none;
+    margin-left: 0;
+    margin-right: 0;
+    padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
-    gap: 26px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
   }
-  .ad {
-    background: #fff;
-    border: 2px solid #000;
-    border-radius: 20px;
-    box-shadow: 5px 5px 0 #000;
-    overflow: hidden;
+  .ma-ad {
+    position: relative;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow:
+      0 1px 3px rgba(0, 0, 0, 0.08),
+      0 10px 28px rgba(0, 0, 0, 0.12);
   }
-  .ad :global(img) {
+  /* The picture's window. An ad can be zoomed in (--zoom) around a chosen point (--focus) when its text is small */
+  .ma-ad-frame {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+  }
+  /* A mirrored copy of the ad runs on below it, behind the caption, so the caption reads as frosted glass laid over
+     the bottom of the ad (its colours show through, blurred), the same as the link cards on the first customer story.
+     The copy is stretched 40 times taller from the join, so only the ad's last few rows (the table, the floor) show
+     under the glass as a soft wash of their colour, never the note or the board. It starts a little above the join, hidden behind the
+     ad, so there's no gap */
+  .ma-ad :global(.ma-ad-behind) {
+    position: absolute;
+    top: 0;
+    left: 0;
     display: block;
     width: 100%;
     height: auto;
     aspect-ratio: 4 / 5;
-    object-fit: cover;
-    border-bottom: 2px solid #000;
+    transform-origin: center bottom;
+    transform: translateY(-8px) scaleY(-40);
   }
-  .ad-body {
-    padding: 20px 20px 22px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    flex: 1;
-  }
-  .ad-name {
-    margin: 0;
-    font-weight: 700;
-    font-size: 21px;
-    line-height: 1.2;
-  }
-  .ad-txt {
-    margin: 0;
-    font-size: 15px;
-    line-height: 1.55;
-    color: #444;
-  }
-  .ad-bar {
-    height: 12px;
-    border-radius: 999px;
-    background: #ededed;
-    overflow: hidden;
-    margin-top: auto;
-  }
-  .ad-bar i {
+  .ma-ad :global(.ma-ad-img) {
     display: block;
-    height: 100%;
-    border-radius: 999px;
-    background: #e83e8c;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    transform: scale(var(--zoom));
+    transform-origin: var(--focus);
   }
-  .ad-stat {
+  .ma-ad-cap {
+    flex: 1;
+    margin: 0;
+    padding: 14px 14px 16px;
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
+    gap: 2px;
     font-size: 14px;
-    font-weight: 600;
-    color: #222;
-  }
-
-  /* What the money bought */
-  .ma-money {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .fn-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 190px;
-    align-items: center;
-    gap: 16px;
-  }
-  .fn-bar {
-    height: 64px;
-    border-radius: 14px;
-    box-sizing: border-box;
-  }
-  .fn-num {
-    font-weight: 750;
-    font-size: clamp(30px, 4vw, 44px);
-    line-height: 1;
-    letter-spacing: -0.02em;
-  }
-  .fn-lbl {
-    font-size: 15px;
-    color: #444;
-    margin-top: 4px;
-  }
-
-  /* Timeline */
-  .tl {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
+    line-height: 1.4;
+    color: #333;
     position: relative;
+    z-index: 1;
+    /* Clear frosted glass with the cyan hand-drawn line on top, as on the first customer story */
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 8' preserveAspectRatio='none'%3E%3Cpath d='M2 4 C 60 1.5, 120 6.5, 180 3 S 270 5.5, 298 3' stroke='%233acfe6' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
+        top / 100% 6px no-repeat,
+      rgba(255, 255, 255, 0.6);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
   }
-  .tl::before {
-    content: "";
-    position: absolute;
-    left: 12px;
-    right: 12px;
-    top: 23px;
-    height: 2px;
-    background: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 12px);
+  /* On the black ad the glass is nearly clear, with light text, and sits over plain black (no copy of the ad, so none
+     of the poem's white words show through), so it reads as an even dark grey */
+  .ma-ad--dark {
+    background: #000;
   }
-  .tl-pt {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    position: relative;
+  .ma-ad--dark :global(.ma-ad-behind) {
+    display: none;
   }
-  .tl-dot {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    border: 3px solid #fff;
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 800;
-    font-size: 15px;
+  .ma-ad--dark .ma-ad-cap {
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 8' preserveAspectRatio='none'%3E%3Cpath d='M2 4 C 60 1.5, 120 6.5, 180 3 S 270 5.5, 298 3' stroke='%233acfe6' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
+        top / 100% 6px no-repeat,
+      rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .ma-ad--dark .ma-ad-cap b {
     color: #fff;
   }
-  .tl-t {
-    font-weight: 700;
-    font-size: 17px;
-    line-height: 1.3;
-  }
-  .tl-s {
+  .ma-ad-cap b {
+    margin-bottom: 2px;
     font-size: 15px;
-    line-height: 1.45;
-    color: #444;
+    font-weight: 650;
+    line-height: 1.3;
+    color: #000;
+  }
+  /* Each result stays whole, so lines break only between them (the dot stays at the end of a line, never the
+     start). The budget line is longer, so it may wrap on its own. In the narrow desktop cards it sits on its own
+     line; on phones, where the card is wider, it shares a line with the results (see below) */
+  .ma-stat {
+    white-space: nowrap;
+  }
+  .ma-stat:first-child {
+    display: block;
+    white-space: normal;
+  }
+  .ma-sep:nth-child(2) {
+    display: none;
   }
 
-  /* Notes */
-  .ma-notes {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-    gap: 20px;
+  /* What we did instead: the blog post, the video and the webinar, one under the other, in the shared link cards
+     (.cs-card in case.css) like the previews on the first customer story */
+  .ma-trust {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
   }
-  .note {
-    border-radius: 18px;
-    padding: 24px;
-    box-sizing: border-box;
+  .ma-trust .cs-card {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+  /* Each card in the look of where it leads. The blog in Workcraft's lavender, with its purple name over the bold black
+     heading, as on Workcraft's site. The demo in YouTube's dark look: near-black, light title, grey details. The
+     webinar like its slides: white text on blue (a deeper blue than the slides, so the white is easy to read). The two
+     dark cards use the nearly clear glass */
+  .ma-card--wc {
+    background: #e8e8fc;
+  }
+  .ma-wc-label {
+    margin-bottom: 4px;
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.3;
+    color: #5353ce;
+  }
+  .ma-card--wc .cs-card-wc-sub {
+    color: #555;
+  }
+  .ma-card--yt {
+    background: #0f0f0f;
+  }
+  .ma-card--yt .cs-card-wc-head {
+    font-family: Roboto, Arial, -apple-system, system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: #f1f1f1;
+  }
+  .ma-card--yt .ma-yt-by,
+  .ma-card--yt .cs-card-wc-sub {
+    color: #aaa;
+  }
+  .ma-card--deck {
+    background: #2366a0;
+  }
+  .ma-card--deck .cs-card-wc-head {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 19px;
+    letter-spacing: 0;
+    color: #fff;
+  }
+  .ma-card--deck .ma-yt-by,
+  .ma-card--deck .cs-card-wc-sub {
+    color: #fff;
+  }
+  /* The light pink doesn't read on blue, so the link words are white here */
+  .ma-card--deck .cs-card-more {
+    color: #fff;
+  }
+  /* The two videos: under the title, a small red play mark (it's on YouTube), what it is and how long */
+  .ma-yt-by {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #555;
+  }
+  .ma-yt-mark {
+    position: relative;
+    flex: none;
+    width: 18px;
+    height: 13px;
+    border-radius: 4px;
+    background: #ff0000;
+  }
+  .ma-yt-mark::after {
+    content: "";
+    position: absolute;
+    top: 3.5px;
+    left: 7px;
+    border-style: solid;
+    border-width: 3px 0 3px 5px;
+    border-color: transparent transparent transparent #fff;
+  }
+
+  /* What the money bought: a row of 4 dots for the sign-ups that empties out line by line (filled = a person still
+     there, dashed outline = gone), each with its number in handwriting, then the cost underneath in the same blue */
+  .ma-drop {
+    margin-left: 18px;
+    margin-right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transform: rotate(-1.5deg);
+    transform-origin: left center;
+  }
+  .ma-drop-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: flex;
     flex-direction: column;
     gap: 10px;
   }
-  .note h3 {
-    margin: 0;
-    font-weight: 700;
-    font-size: 21px;
-    line-height: 1.2;
+  .ma-drop-list li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: clamp(24px, 2.8vw, 28px);
+    line-height: 1.1;
+    color: #1e4ea6; /* the handwriting blue */
   }
-  .note p {
+  .ma-dots {
+    flex: none;
+    display: flex;
+    gap: 6px;
+  }
+  .ma-dots i {
+    display: block;
+    width: 18px;
+    height: 18px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    border: 2px dashed #bbb;
+  }
+  .ma-dots i.on {
+    border: none;
+    background: #1e4ea6;
+  }
+  .ma-drop-for {
     margin: 0;
-    font-size: 16px;
-    line-height: 1.6;
-    color: #333;
+    font-size: 18px;
+    color: #1e4ea6; /* the same blue as the handwriting above it */
   }
 
+  /* Two paths, sketched: how a stranger met an ad (and scrolled past) versus how the people who trust us found us.
+     The ad path is dull grey and fades out; the trust path is lilac, like the "Let's talk" band, and ends in the handwriting blue. Each step is a small white card like the ad cards; the outcome is in the handwriting */
+  .ma-paths {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transform: rotate(-1deg);
+    transform-origin: left center;
+  }
+  .ma-path {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+  }
+  .ma-chip {
+    padding: 5px 12px;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow:
+      0 1px 3px rgba(0, 0, 0, 0.08),
+      0 6px 14px rgba(0, 0, 0, 0.08);
+    font-size: 16px;
+    line-height: 1.3;
+    color: #222;
+    white-space: nowrap;
+  }
+  .ma-arrow {
+    font-size: 18px;
+    color: #707070; /* the site's accessible grey */
+  }
+  .ma-chip--ad {
+    background: #f0f0f0;
+    color: #555;
+  }
+  .ma-chip--trust {
+    background: #efe8ff; /* lilac, as in the "Let's talk" band */
+  }
+  .ma-end {
+    font-size: 24px;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  .ma-end--lost {
+    color: #707070; /* the site's accessible grey */
+  }
+  .ma-end--won {
+    color: #1e4ea6; /* the handwriting blue (green is only for "Hi, I'm Janet") */
+  }
+
+  /* On bigger screens too the three ads stack one under the other, as on phones, so their words are big enough to read */
+  @media (min-width: 641px) {
+    .ma-ads {
+      grid-template-columns: minmax(0, 420px);
+      justify-content: center;
+      gap: 36px;
+    }
+    .ma-ad-cap {
+      padding: 16px 18px 18px;
+      font-size: 16px;
+      text-wrap: wrap;
+    }
+    .ma-ad-cap b {
+      font-size: 18px;
+    }
+    .ma-stat:first-child {
+      display: inline;
+    }
+    .ma-sep:nth-child(2) {
+      display: inline;
+    }
+  }
   @media (max-width: 640px) {
-    .fn-row {
-      grid-template-columns: minmax(0, 1fr) 130px;
+    /* Centred on phones, like the handwritten lines */
+    .ma-drop {
+      margin-left: 0;
+      align-self: center;
+      transform-origin: center;
     }
-    .fn-bar {
-      height: 48px;
-    }
-    .tl {
-      grid-template-columns: 1fr;
-      gap: 22px;
-    }
-    .tl::before {
-      left: 23px;
-      right: auto;
-      top: 12px;
-      bottom: 12px;
-      width: 2px;
-      height: auto;
-      background: repeating-linear-gradient(#000 0 6px, transparent 6px 12px);
-    }
-    .tl-pt {
+    /* On phones the two paths sit side by side, each running downwards, so no step gets split across lines */
+    .ma-paths {
       display: grid;
-      grid-template-columns: 48px 1fr;
-      gap: 4px 16px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      align-items: start;
+      transform-origin: center;
     }
-    .tl-pt .tl-dot {
-      grid-row: span 2;
+    .ma-path {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      gap: 6px;
+    }
+    .ma-arrow {
+      transform: rotate(90deg);
+    }
+    .ma-chip {
+      font-size: 15px;
+    }
+    /* On phones each ad card runs the full width of the text, up to 420px on wider screens */
+    .ma-ads {
+      grid-template-columns: minmax(0, 420px);
+      justify-content: center;
+      gap: 36px;
+    }
+    /* Bigger text to fill the wider card */
+    .ma-ad-cap {
+      padding: 16px 18px 18px;
+      /* 16px, shrinking a touch on the narrowest phones so "Meta gave it 82% of the budget ·" always fits on one line
+         (it's about 15em wide; the text area is the screen minus 84px of page and card padding) */
+      font-size: min(16px, calc((100vw - 84px) / 15.4));
+      /* Fill each line before wrapping (the site-wide "pretty" wrapping would push words down early here) */
+      text-wrap: wrap;
+    }
+    .ma-ad-cap b {
+      font-size: 18px;
+    }
+    .ma-stat:first-child {
+      display: inline;
+    }
+    .ma-sep:nth-child(2) {
+      display: inline;
     }
   }
 </style>

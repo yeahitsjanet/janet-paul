@@ -11,25 +11,13 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
   title="Janet Paul"
   description="Your product, understood, used and loved. Startup marketing, checked like an accountant."
 >
-  <div class="site">
+  <div class="site page-dots">
     <main class="wrap">
       <!-- 1. Hero -->
       <section id="top" class="hero">
         <div class="hero-text">
           <p class="hero-hi hand-font">
-            <span class="hi-1"><span aria-hidden="true">👋🏽</span> Hi, I'm Janet{" "}</span>
-            <span class="hi-2"
-              ><span class="hi-tail">Here's how I've done it<svg class="hi-arrow" viewBox="0 0 48 56" aria-hidden="true" focusable="false"
-                ><path
-                  d="M3 8 C 12 2, 24 3, 28 11 C 32 19, 24 25, 20 19 C 16 13, 26 8, 34 14 C 44 22, 42 36, 13 50 M18.4 40.4 C 16.5 44, 15 47, 13 50 C 16.5 50.5, 20 51, 23.8 51.8"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"></path></svg
-                ></span
-              ></span
-            >
+            <span class="hero-wave" aria-hidden="true">👋🏽</span> Hi, I'm Janet
           </p>
           <h1>Your product, understood, used <span class="h1-end">and loved</span></h1>
           <p class="hero-sub">Startup marketing, checked like an accountant</p>
@@ -49,7 +37,6 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
             <li class="stk stk-accountant">ex-accountant</li>
             <li class="stk stk-cofounder">co-founder</li>
             <li class="stk stk-marketer">marketer</li>
-            <li class="stk stk-graduate"><span aria-hidden="true">★ </span>top graduate</li>
             <li class="stk stk-ai">builds with AI</li>
           </ul>
         </div>
@@ -76,7 +63,8 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
             But big companies were slow to buy, and two of us couldn't wait months for one yes. So we moved to small teams
             without a recruiter, and changed our words and the product to match.
           </p>
-          <a class="st-case" href="/work/repositioning">See the full story<span class="visually-hidden">: Our own words confused people, so I listened to our customers</span></a>
+          <p>Finding the right words was a whole other story.</p>
+          <a class="st-case" href="/work/repositioning">How I found the words <span aria-hidden="true">→</span><span class="visually-hidden">: Our own words confused people, so I listened to our customers</span></a>
         </article>
 
         <article class="story st-onb">
@@ -136,7 +124,8 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
             <b>Never churned.</b> They set themselves up with no onboarding call, and come back every time they hire: about 14
             roles since April 2025.
           </p>
-          <a class="st-case" href="/work/first-customer">See the full story<span class="visually-hidden">: Our first customer came from something I wrote</span></a>
+          <p>And they found us without a single ad or cold email.</p>
+          <a class="st-case" href="/work/first-customer">How they found us <span aria-hidden="true">→</span><span class="visually-hidden">: Our first customer came from something I wrote</span></a>
         </article>
 
         <article class="story st-adsart">
@@ -144,7 +133,7 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
           <div class="st-ads-float st-ads-d" aria-hidden="true">
             <div class="st-ads">
               <div class="a-top"><span>Ad campaign</span><span class="a-dot"></span></div>
-              <div class="a-row"><span class="a-toggle"><i></i></span><b>Off</b><span class="a-day">day 6</span></div>
+              <div class="a-row"><span class="a-toggle"><i></i></span><b class="a-state"><span class="a-on">On</span><span class="a-off">Off</span></b><span class="a-day">day 6</span></div>
               <div class="a-stats"><span>Clicks <b>✓</b></span><span>Customers <b>✗</b></span></div>
             </div>
           </div>
@@ -152,19 +141,19 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
           <div class="st-ads-float st-ads-m" aria-hidden="true">
             <div class="st-ads">
               <div class="a-top"><span>Ad campaign</span><span class="a-dot"></span></div>
-              <div class="a-row"><span class="a-toggle"><i></i></span><b>Off</b><span class="a-day">day 6</span></div>
+              <div class="a-row"><span class="a-toggle"><i></i></span><b class="a-state"><span class="a-on">On</span><span class="a-off">Off</span></b><span class="a-day">day 6</span></div>
               <div class="a-stats"><span>Clicks <b>✓</b></span><span>Customers <b>✗</b></span></div>
             </div>
           </div>
           <p>
-            Our earlier ads got clicks but no real sign-ups, and new users were getting lost in onboarding. So I fixed
-            onboarding before spending more.
+            Our earlier ads got clicks but no sign-ups, so I made sign-up self-serve and fixed onboarding before spending
+            more.
           </p>
           <p>
             Before the next launch, I wrote down what success and failure would look like. The clicks were cheap, but not from
-            people hiring. On day 6 I switched the ads off and put the time into our blog.
+            people hiring. On day 6 I switched the ads off, and asked a better question.
           </p>
-          <a class="st-case" href="/work/meta-ads">See the full story<span class="visually-hidden">: I stopped our ads on day 6, with half the budget left</span></a>
+          <a class="st-case" href="/work/meta-ads">What I asked next <span aria-hidden="true">→</span><span class="visually-hidden">: I stopped our ads on day 6, with half the budget left</span></a>
         </article>
 
         <article class="story">
@@ -173,7 +162,7 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
           <div class="dp-photo">
             <Picture
               src={badgePhoto}
-              alt="Janet's exhibitor badge from the Dubai Police Future of HR Technologies event, with the logos of the exhibitors, including Workcraft"
+              alt="Janet's exhibitor badge from the Dubai Police Future of HR Technologies event, with the logos of the exhibitors, including Workcraft, LinkedIn, SAP, SHRM and Mercer"
               formats={["avif", "webp"]}
               widths={[130, 210, 260, 420]}
               sizes="(max-width: 640px) 130px, 210px"
@@ -212,7 +201,7 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
             <div class="st-receipt-wrap">
               <div class="st-receipt">
                 <div class="r-h">Contractor costs</div>
-                <div class="r-row r-x"><span>Monthly guess</span><span>✗</span></div>
+                <div class="r-row r-x"><span class="marker-strike">Monthly guess</span><span>✗</span></div>
                 <div class="r-row r-ok"><span>5-minute answer</span><span>✓</span></div>
               </div>
             </div>
@@ -220,42 +209,8 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
         </article>
       </section>
 
-      <!-- 3. Marketing notebook preview -->
-      <section id="notebook" class="nb-band" aria-labelledby="nb-heading">
-        <div class="nb-intro">
-          <h2 id="nb-heading" class="nb-h">Marketing <span class="squig">notebook</span></h2>
-          <p class="nb-sub">Where I've put what I learnt from books and case studies to work</p>
-        </div>
-        <div class="nb-grid">
-          <article class="nb-card" style="transform: rotate(-0.6deg)">
-            <span class="nb-tag" style="background: #8E44EC">Positioning</span>
-            <h3 class="nb-title">Pick a category that sets the right expectations</h3>
-            <p class="nb-line">Changed how Workcraft is described, from "AI screening" to "<span class="nowrap">pay-per-job</span> hiring software".</p>
-            <LearntFrom source="*Obviously Awesome* (April Dunford)" />
-          </article>
-          <article class="nb-card" style="transform: rotate(0.5deg)">
-            <span class="nb-tag" style="background: #2E6DE9">Copywriting</span>
-            <h3 class="nb-title">Lead with the pain buyers already feel</h3>
-            <p class="nb-line">
-              Our cold emails used to open with AI. Now they open with the problem: "It's not easy to find the right people,
-              especially when hiring is one more thing on your plate."
-            </p>
-            <LearntFrom source="*Alchemy* (Rory Sutherland)" />
-          </article>
-          <article class="nb-card" style="transform: rotate(-0.4deg)">
-            <span class="nb-tag" style="background: #27825C">Onboarding</span>
-            <h3 class="nb-title">Progressive disclosure</h3>
-            <p class="nb-line">
-              Workcraft shows each feature only when it's needed. Interview scheduling appears when you're ready to interview,
-              and inviting teammates comes after you've created a job.
-            </p>
-            <LearntFrom source="Too Good To Go case study (Growth.Design)" />
-          </article>
-        </div>
-        <a href="/notebook" class="nb-more">See my full notebook</a>
-      </section>
-
-      <!-- 4. Case studies -->
+      <!-- 3. Case studies -->
+      <div class="dot-gap" aria-hidden="true"></div>
       <section id="case-studies" class="cases" aria-labelledby="cs-h">
         <h2 id="cs-h" class="section-h">The full stories</h2>
         <div class="case-grid">
@@ -265,22 +220,60 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
             <span class="case-tear case-tear--top" style="left: 58%" aria-hidden="true"></span>
             <span class="case-tear case-tear--left" style="top: 64%" aria-hidden="true"></span>
           </a>
-          <a href="/work/meta-ads" class="case-card" style="--tilt: 0.5deg">
-            <span class="case-t">I stopped our ads on day&nbsp;6, with half the budget left</span>
-            <span class="case-go">See the full story</span>
-            <span class="case-tear case-tear--right" style="top: 30%" aria-hidden="true"></span>
-            <span class="case-tear case-tear--bottom" style="left: 34%" aria-hidden="true"></span>
-          </a>
-          <a href="/work/first-customer" class="case-card" style="--tilt: -0.4deg">
+          <a href="/work/first-customer" class="case-card case-card--fc" style="--tilt: 0.5deg">
             <span class="case-t">Our first customer came from something I wrote</span>
             <span class="case-go">See the full story</span>
             <span class="case-tear case-tear--left" style="top: 38%" aria-hidden="true"></span>
             <span class="case-tear case-tear--bottom" style="left: 70%" aria-hidden="true"></span>
           </a>
+          <a href="/work/meta-ads" class="case-card case-card--ads" style="--tilt: -0.4deg">
+            <span class="case-t">I stopped our ads on day&nbsp;6, with half the budget left</span>
+            <span class="case-go">See the full story</span>
+            <span class="case-tear case-tear--right" style="top: 30%" aria-hidden="true"></span>
+            <span class="case-tear case-tear--bottom" style="left: 34%" aria-hidden="true"></span>
+          </a>
         </div>
       </section>
 
+      <!-- 4. Marketing notebook preview -->
+      <div class="dot-gap" aria-hidden="true"></div>
+      <section id="notebook" class="nb-band" aria-labelledby="nb-heading">
+        <div class="nb-intro">
+          <h2 id="nb-heading" class="nb-h">Marketing <span class="squig">notebook</span></h2>
+          <p class="nb-sub">The ideas I use to think through new problems.</p>
+        </div>
+        <!-- Each card opens the notebook on its area (Positioning, Copywriting, Onboarding) -->
+        <div class="nb-grid">
+          <a href="/notebook#positioning" class="nb-card nb-card-link" style="--tilt: -0.6deg">
+            <span class="nb-tag" style="background: #8E44EC">Positioning</span>
+            <h3 class="nb-title">Pick a category that sets the right expectations</h3>
+            <p class="nb-line">Changed how Workcraft is described, from "AI hiring assistant" to "<span class="nowrap">pay-per-job</span> hiring software".</p>
+            <LearntFrom source="*Obviously Awesome* (April Dunford)" />
+          </a>
+          <a href="/notebook#copywriting" class="nb-card nb-card-link" style="--tilt: 0.5deg">
+            <span class="nb-tag" style="background: #2E6DE9">Copywriting</span>
+            <h3 class="nb-title">Lead with the pain buyers already feel</h3>
+            <p class="nb-line">
+              Our cold emails used to open with AI. Now they open with the problem: "It's not easy to find the right people,
+              especially when hiring is one more thing on your plate."
+            </p>
+            <LearntFrom source="*Alchemy* (Rory Sutherland)" />
+          </a>
+          <a href="/notebook#onboarding" class="nb-card nb-card-link" style="--tilt: -0.4deg">
+            <span class="nb-tag" style="background: #27825C">Onboarding</span>
+            <h3 class="nb-title">Progressive disclosure</h3>
+            <p class="nb-line">
+              Workcraft shows each feature only when it's needed. Interview scheduling appears when you're ready to interview,
+              and inviting teammates comes after you've created a job.
+            </p>
+            <LearntFrom source="Too Good To Go case study (Growth.Design)" />
+          </a>
+        </div>
+        <a href="/notebook" class="nb-more">See my full notebook</a>
+      </section>
+
       <!-- 5. Close -->
+      <div class="dot-gap" aria-hidden="true"></div>
       <LetsTalk id="say-hi" />
     </main>
 
@@ -293,7 +286,7 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
   .site {
     min-height: 100vh;
     overflow-x: clip;
-    background: #fcfcfc;
+    background-color: #fcfcfc; /* only the colour, so the dotted grid on a computer (.page-dots) shows */
   }
   .wrap {
     max-width: 1120px;
@@ -342,7 +335,7 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
   .hero h1 {
     margin: 0;
     font-weight: 640;
-    font-size: clamp(40px, 5.6vw, 72px);
+    font-size: clamp(44px, 6vw, 76px); /* clearly the biggest thing in the hero, the greeting is smaller */
     line-height: 1.04;
     letter-spacing: -0.03em;
     font-variation-settings: "ROND" 100;
@@ -355,46 +348,22 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
   /* Handwritten greeting, in the deep green used on the case study pages (no sticker-pile colours; pairs with the purple headline) */
   .hero-hi {
     margin: 0 0 -8px;
-    font-size: 34px;
+    font-size: 28px;
     line-height: 1.1;
     color: #168552;
-    transform: rotate(-2deg);
+    transform: rotate(-7deg); /* the same tilt as "Hi, I'm Janet" on every other page */
     transform-origin: left center;
-  }
-  .hi-1,
-  .hi-2 {
-    display: block;
-  }
-  .hi-2 {
-    font-size: 0.85em;
-    margin-top: 4px;
-    white-space: nowrap; /* keeps the arrow on the same line as the words */
-  }
-  /* A small, loopy hand-drawn arrow that curls off the end of the line and points down-left to the stories */
-  .hi-tail {
-    position: relative;
-    display: inline-block;
-  }
-  .hi-arrow {
-    position: absolute; /* hangs off the end of the words without moving them */
-    left: 100%;
-    top: 0.4em;
-    width: 1.2em;
-    height: 1.4em;
-    margin-left: 0.06em;
-  }
-  .hi-arrow path {
-    stroke-width: 4; /* keeps the line as bold as the words at this small size */
   }
   .hero-sub {
     margin: -14px 0 0; /* headline and sub-line sit together as one block */
     text-wrap: balance;
     font-size: 20px;
     line-height: 1.5;
-    color: #555;
+    color: #5e4b8b; /* soft purple: a lighter version of the headline's purple, so the two read as one block */
   }
 
-  /* Sticker pile: everything sized in container units so it scales together. */
+  /* Sticker pile: everything sized in container units so it scales together. Four stickers, one near each corner of
+     the photo, each in its own colour from the site's palette */
   .pile {
     flex: 1 1 340px;
     max-width: 480px;
@@ -413,7 +382,11 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
     object-fit: cover;
     object-position: 50% 50%;
     border-radius: 50%;
-    border: 1.4cqw solid #fff;
+    /* A round sticker: a thick white die-cut edge and a soft shadow, as if it's stuck on the page like the others */
+    border: 2.3cqw solid #fff;
+    box-shadow:
+      0 0.5cqw 1.2cqw rgba(0, 0, 0, 0.14),
+      0 0 0 0.2cqw rgba(0, 0, 0, 0.05);
     box-sizing: border-box;
     transform: rotate(-3deg);
   }
@@ -425,6 +398,7 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
   .stk {
     position: absolute;
     border: 0.3cqw solid #fff;
+    box-shadow: 0 0.4cqw 1cqw rgba(0, 0, 0, 0.14); /* the same soft shadow as the photo sticker */
     font-size: 4.4cqw; /* every sticker has the same text size */
     font-weight: 700;
     line-height: 1.05;
@@ -432,7 +406,7 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
     box-sizing: border-box;
   }
   .stk-accountant {
-    left: 3%;
+    left: 2%;
     top: 12%;
     transform: rotate(-12deg);
     background: #c0550a; /* orange, a shade darker than #D9600B so the white text passes contrast */
@@ -441,37 +415,28 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
     padding: 2.2cqw 3.4cqw;
   }
   .stk-cofounder {
-    left: 63%;
-    top: 4%;
+    left: 64%;
+    top: 6%;
     transform: rotate(10deg);
-    background: #3acfe6;
-    color: #00323c;
+    background: #d0377d; /* magenta, as in the first version */
+    color: #fff;
     border-radius: 999px;
     padding: 2.2cqw 4cqw;
   }
   .stk-marketer {
-    left: 64%;
-    top: 52%;
+    left: 68%;
+    top: 64%;
     transform: rotate(-7deg);
     background: #8e44ec;
     color: #fff;
     border-radius: 2cqw;
     padding: 2cqw 3.2cqw;
   }
-  .stk-graduate {
-    left: 0%;
-    top: 54%;
-    transform: rotate(6deg);
-    background: #ffd23f;
-    color: #000;
-    border-radius: 2cqw;
-    padding: 1.8cqw 3cqw;
-  }
   .stk-ai {
-    left: 33%;
-    top: 79%;
-    transform: rotate(-4deg);
-    background: #1a1a1a;
+    left: 0%;
+    top: 70%;
+    transform: rotate(5deg);
+    background: #2563d9; /* a deep blue, as strong as the other three, so no one sticker jumps out */
     color: #fff;
     border-radius: 999px;
     padding: 2.2cqw 4cqw;
@@ -537,6 +502,10 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
     font-weight: 400;
     color: #444;
   }
+  /* A line after a quote box gets the same gap as between paragraphs */
+  .story .st-quote + p {
+    margin-top: 20px;
+  }
   .st-note b {
     color: #000;
   }
@@ -551,7 +520,7 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
   .st-edit .new {
     font-size: 36px;
     line-height: 1;
-    color: #6c2fc9; /* purple, so it stands apart from the red strike and the green greeting up top */
+    color: #1e4ea6; /* dark blue like every handwritten line (green is only for the greeting) */
     transform: rotate(-4deg);
     margin: 0 0 -2px 56px;
   }
@@ -709,6 +678,61 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
     border-radius: 50%;
     background: #fff;
   }
+  /* "On" and "Off" sit in the same spot; only "Off" shows, unless the switch is animating (below) */
+  .st-ads .a-state {
+    display: inline-grid;
+  }
+  .st-ads .a-on,
+  .st-ads .a-off {
+    grid-area: 1 / 1;
+  }
+  .st-ads .a-on {
+    opacity: 0;
+  }
+  /* As the card scrolls into view the switch starts On and flicks Off (browsers without scroll-driven animations, and
+     "Reduce motion", just show it Off) */
+  @supports (animation-timeline: view()) {
+    .st-ads {
+      view-timeline: --ad block;
+    }
+    .st-ads .a-toggle,
+    .st-ads .a-toggle i,
+    .st-ads .a-on,
+    .st-ads .a-off {
+      animation-timeline: --ad;
+      animation-range: cover 38% cover 46%; /* a quick flick, just before the card reaches the middle of the screen */
+      animation-fill-mode: both;
+      animation-timing-function: ease-in-out;
+    }
+    .st-ads .a-toggle {
+      animation-name: switch-track;
+    }
+    .st-ads .a-toggle i {
+      animation-name: switch-knob;
+    }
+    .st-ads .a-on {
+      animation-name: switch-on-text;
+    }
+    .st-ads .a-off {
+      animation-name: switch-off-text;
+    }
+  }
+  @keyframes switch-track {
+    from { background: #3acfe6; }
+    to { background: #d6d6d6; }
+  }
+  @keyframes switch-knob {
+    from { translate: 14px 0; }
+    to { translate: 0 0; }
+  }
+  @keyframes switch-on-text {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+  @keyframes switch-off-text {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
   .st-ads .a-day {
     margin-left: auto;
     color: #707070;
@@ -799,16 +823,38 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
     gap: 8px;
   }
   .st-receipt .r-x {
-    color: #707070;
-    text-decoration: line-through;
-    text-decoration-color: rgba(220, 38, 38, 0.85); /* red, like the other strike-throughs */
-    text-decoration-thickness: 1.5px;
+    color: #707070; /* crossed out with the shared red marker line (.marker-strike) */
   }
   .st-receipt .r-ok {
     font-weight: 800;
     border-top: 1.5px dashed #bbb;
     margin-top: 6px;
     padding-top: 6px;
+  }
+
+  /* ---------- Between sections on phones and tablets: the dotted grid from the desktop page fills the gap, fading in
+     and out, so the space reads as a pause between sections. It fills the whole gap without adding to it (its
+     negative margins cancel its own height and the extra gap it creates). On a computer the dots are around the
+     column instead (.page-dots), so these are hidden ---------- */
+  .dot-gap {
+    --gap: clamp(120px, 14vw, 176px); /* the space between the big sections */
+    height: var(--space, var(--gap)); /* the whole space between the two sections */
+    margin: calc(-1 * var(--gap)) calc(50% - 50vw);
+    background: radial-gradient(circle, rgba(0, 0, 0, 0.21) 1.2px, transparent 1.7px) center / 24px 24px;
+    -webkit-mask: linear-gradient(transparent, #000 30%, #000 70%, transparent);
+    mask: linear-gradient(transparent, #000 30%, #000 70%, transparent);
+    pointer-events: none;
+  }
+  /* On phones the dotted pauses are 2.5 times taller (300px instead of 120px), so each section has room to breathe */
+  @media (max-width: 640px) {
+    .dot-gap {
+      --space: 300px;
+    }
+  }
+  @media (min-width: 900px) {
+    .dot-gap {
+      display: none;
+    }
   }
 
   /* ---------- 3. Notebook strip ---------- */
@@ -819,7 +865,7 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
     gap: 48px;
     margin: 0 calc(50% - 50vw) 16px;
     padding: clamp(96px, 11vw, 136px) max(24px, calc(50vw - 536px)) clamp(88px, 10vw, 128px);
-    background: #fff4d9;
+    background: #fff9ea; /* the notebook cream, a touch paler so it doesn't stand out too much */
     border-bottom: 1px solid #e3cf9f;
     /* Stack of page edges */
     box-shadow:
@@ -838,7 +884,7 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
     right: 0;
     top: -18px;
     height: 20px;
-    background: #fff4d9;
+    background: #fff9ea; /* the notebook cream, a touch paler so it doesn't stand out too much */
     -webkit-mask: radial-gradient(12px at 50% 20px, #000 98%, #0000) 0 0/24px 20px repeat-x;
     mask: radial-gradient(12px at 50% 20px, #000 98%, #0000) 0 0/24px 20px repeat-x;
   }
@@ -858,7 +904,7 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
   .nb-intro {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 32px; /* room between the pink squiggle and the line under it, as on the notebook page */
   }
   .nb-h {
     margin: 0;
@@ -902,6 +948,7 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
     white-space: nowrap;
   }
   .nb-more {
+    position: relative;
     align-self: flex-start;
     font-weight: 700;
     font-size: 18px;
@@ -1024,17 +1071,17 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
     transform: rotate(50deg);
   }
   /* Each card's paper has a different coloured back, from the site's colours */
-  .case-card:nth-child(2) {
+  .case-card--ads {
     --back: #2f6fed; /* blue */
   }
-  .case-card:nth-child(3) {
+  .case-card--fc {
     --back: #ffd23f;
   }
-  /* The middle card is folded at the bottom-right instead */
-  .case-card:nth-child(2)::after {
+  /* The ads story's card is folded at the bottom-right instead */
+  .case-card--ads::after {
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--fold)), calc(100% - var(--fold)) 100%, 0 100%);
   }
-  .case-card:nth-child(2)::before {
+  .case-card--ads::before {
     top: auto;
     bottom: 0;
     border-bottom: 0;
@@ -1075,14 +1122,28 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
     }
   }
   /* Headline on the left, sticker pile beside it on the right, vertically centred against the text */
-  @media (min-width: 760px) {
+  /* Above phone size the hero is laid out like the phone one: everything centred, the greeting, then the headline and
+     sub-line, then the photo and stickers underneath */
+  @media (min-width: 641px) {
     .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      flex-direction: column;
       align-items: center;
+      text-align: center;
+      gap: 24px;
+    }
+    .hero-text {
+      display: contents;
+    }
+    .hero-hi {
+      transform-origin: center;
+    }
+    .hero h1 {
+      text-wrap: balance; /* two even lines: "Your product, understood, / used and loved" */
     }
     .pile {
-      justify-self: end;
+      flex: none;
+      max-width: 440px;
+      margin-top: 16px;
     }
   }
 
@@ -1136,8 +1197,21 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
   .stk-accountant { animation-delay: 150ms; }
   .stk-cofounder { animation-delay: 240ms; }
   .stk-marketer { animation-delay: 330ms; }
-  .stk-graduate { animation-delay: 420ms; }
-  .stk-ai { animation-delay: 510ms; }
+  .stk-ai { animation-delay: 420ms; }
+  /* The hand waves twice 1.5 seconds after the page opens, pivoting at the wrist, then stays still */
+  .hero-wave {
+    display: inline-block;
+    transform-origin: 70% 85%;
+    animation: hand-wave 1.1s ease-in-out 1.5s both;
+  }
+  @keyframes hand-wave {
+    0%, 100% { rotate: 0deg; }
+    15% { rotate: 16deg; }
+    30% { rotate: -8deg; }
+    45% { rotate: 14deg; }
+    60% { rotate: -4deg; }
+    75% { rotate: 8deg; }
+  }
   /* Story pictures settle into place as they scroll into view (Firefox just shows them) */
   @supports (animation-timeline: view()) {
     .st-edit,
@@ -1147,6 +1221,15 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
     .dp-photo,
     .st-receipt-wrap {
       animation: sticker-settle linear both;
+    }
+    /* The timeline in its own, slightly stronger rule (the CSS minifier would fold it into the shorthand above, where
+       browsers ignore it) */
+    :global(:root) .st-edit,
+    :global(:root) .st-mood,
+    :global(:root) .st-heart,
+    :global(:root) .st-ads,
+    :global(:root) .dp-photo,
+    :global(:root) .st-receipt-wrap {
       animation-timeline: view();
       animation-range: entry 10% entry 90%;
     }
@@ -1190,7 +1273,7 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
       gap: 20px;
       margin-bottom: calc(68px - clamp(120px, 14vw, 176px));
     }
-    /* Phones: the promise first (headline and sub-line), then me (photo and stickers, then the greeting) */
+    /* Phones: the greeting, then the promise (headline and sub-line), then me (photo and stickers) */
     .hero {
       flex-direction: column;
       align-items: center;
@@ -1199,28 +1282,25 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
     .hero-text {
       display: contents;
     }
+    .hero-hi {
+      order: -1;
+    }
     .hero h1 {
       order: 0;
     }
     .hero-sub {
       order: 1;
-      margin-top: -10px; /* headline and sub-line sit together as one block */
+      margin-top: 2px; /* a little room after the headline, so it doesn't feel cramped */
     }
-    /* Both greeting lines sit together under the photo and stickers, pointing down to the stories */
     .pile {
       order: 2;
       flex: none; /* in the stacked phone layout the desktop flex size would set the height, not the width */
       max-width: 312px;
-      margin: 0 auto;
+      margin: 16px auto 0; /* more room before the photo and stickers */
     }
     .hero-hi {
-      order: 3;
-      margin: 4px 0 10px; /* room for the arrow hanging below */
+      margin: 0 0 -6px; /* sits close above the headline, as on desktop */
       transform-origin: center;
-    }
-    /* The words shift left a little so the arrow fits on screen */
-    .hi-tail {
-      margin-right: 0.9em;
     }
     .st-ads {
       width: 150px;
@@ -1233,6 +1313,192 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
       width: 130px;
       margin: 4px 20px 14px 4px;
       padding: 6px 6px 20px;
+    }
+  }
+  /* The notebook cards link to the notebook, opened on their area. They lift a little on hover, like a page picked up */
+  .nb-card-link {
+    transform: rotate(var(--tilt, 0deg));
+    color: inherit;
+    text-decoration: none;
+    transition:
+      translate 160ms ease,
+      box-shadow 160ms ease;
+  }
+  @media (hover: hover) {
+    .nb-card-link:hover {
+      translate: -2px -3px;
+      box-shadow: 7px 8px 0 #000;
+    }
+  }
+  /* The notebook is a quick aside, not the main event. On every screen its three cards are three lines on one notebook
+     page (its coloured tag and the idea's title, each opening the notebook on its area) */
+  .nb-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 6px 0;
+    background-color: #fffdf8;
+    background-image: linear-gradient(90deg, transparent 30px, rgba(232, 62, 140, 0.35) 30px, rgba(232, 62, 140, 0.35) 31.5px, transparent 31.5px);
+    border: 2px solid #000;
+    border-radius: 18px;
+    box-shadow: 5px 5px 0 #000;
+    transform: rotate(-0.4deg);
+    overflow: hidden; /* keeps a line's hover tint inside the rounded corners */
+  }
+  .nb-grid .nb-card {
+    gap: 8px;
+    padding: 14px 44px 14px 46px; /* room on the right for the › */
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+  }
+  .nb-grid .nb-card + .nb-card {
+    border-top: 1px solid rgba(0, 0, 0, 0.12);
+  }
+  .nb-grid .nb-tag {
+    font-size: 12px;
+    padding: 3px 10px;
+  }
+  .nb-grid .nb-title {
+    font-size: 18px;
+    line-height: 1.3;
+  }
+  /* A soft grey › at the right of each line, like a tappable row in a phone's settings */
+  .nb-grid .nb-card::after {
+    content: "›" / "";
+    position: absolute;
+    top: 50%;
+    right: 18px;
+    transform: translateY(-55%);
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1;
+    color: #9a9a9a;
+  }
+  .nb-grid .nb-line,
+  .nb-grid :global(.nb-src) {
+    display: none;
+  }
+  /* On a computer a line tints a little and its › moves on hover, instead of lifting like a card */
+  @media (hover: hover) {
+    .nb-grid .nb-card-link:hover {
+      translate: none;
+      box-shadow: none;
+      background: rgba(0, 0, 0, 0.035);
+    }
+    .nb-grid .nb-card::after {
+      transition: translate 160ms ease;
+    }
+    .nb-grid .nb-card-link:hover::after {
+      translate: 3px 0;
+    }
+  }
+  /* Phones: the band is shorter too */
+  @media (max-width: 640px) {
+    .nb-band {
+      gap: 28px;
+      padding-top: 64px;
+      padding-bottom: 56px;
+    }
+  }
+  /* Desktop: the heading, line and "See my full notebook" on the left, the notebook page on the right, so the band is
+     about as tall as the page of three lines */
+  @media (min-width: 900px) {
+    .nb-band {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      grid-template-rows: auto 1fr;
+      gap: 28px clamp(48px, 6vw, 96px);
+      align-items: start;
+      padding-top: clamp(88px, 8vw, 112px);
+      padding-bottom: clamp(80px, 7vw, 104px);
+    }
+    .nb-intro {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .nb-more {
+      grid-column: 1;
+      grid-row: 2;
+      justify-self: start; /* the underline stays as long as the words */
+    }
+    .nb-grid {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+  }
+  /* Text links ("How I found the words →", "See my full notebook" and the like) are only as tall as their words, so each
+     gets an invisible tap area at least 48px tall that runs a little past the words on both sides. Nothing moves */
+  .st-case::after,
+  .nb-more::after {
+    content: "";
+    position: absolute;
+    left: -10px;
+    right: -10px;
+    top: 50%;
+    height: max(48px, 100%);
+    transform: translateY(-50%);
+  }
+  /* ---------- Desktop: a roomy first screen, and the stories one after another ---------- */
+  @media (min-width: 900px) {
+    /* The hero fills most of the first screen, centred up and down, with more room around everything */
+    .hero {
+      min-height: min(800px, calc(100svh - 64px));
+      justify-content: center;
+      gap: 32px;
+    }
+    .hero-hi {
+      margin-bottom: 8px; /* more room between "Hi, I'm Janet" and the headline */
+      font-size: 32px; /* one size up on a computer */
+    }
+    .hero-sub {
+      margin-top: 8px; /* more space after the headline */
+      font-size: 22px; /* one size up on a computer */
+    }
+    .hero h1 {
+      font-size: min(6vw, 86px); /* a little bigger on a computer */
+    }
+    /* A bigger pile, with the stickers close around the photo as on phones; the photo itself 15% smaller, still in
+       the middle of the four stickers */
+    .pile {
+      max-width: 540px;
+      margin-top: 24px;
+    }
+    .pile :global(.pile-portrait) {
+      width: 42.5%;
+      left: 28.75%;
+      top: 17.5%;
+    }
+  }
+  /* One story at a time, in a centred reading column, so there's one thing to look at as you scroll */
+  @media (min-width: 701px) {
+    .stories {
+      grid-template-columns: minmax(0, 620px);
+      justify-content: center;
+    }
+  }
+  /* ---------- Desktop: the whole page is one centred column, with white space either side ---------- */
+  @media (min-width: 900px) {
+    .wrap {
+      max-width: 1008px; /* a 960px column plus the side padding */
+    }
+    /* The three full-story cards stay side by side in the narrower column */
+    .case-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 48px 36px;
+    }
+    /* The page sits on the shared dotted grid (.page-dots in global.css); the lilac band keeps to the column too */
+    .wrap.site-foot {
+      background: #efe8ff; /* the footer stays lilac */
+      box-shadow: none;
+      clip-path: none;
+    }
+    /* The notebook band becomes a notebook page inside the column, instead of running edge to edge */
+    .nb-band {
+      margin: 0 -24px 16px; /* the column's full width, the same as the lilac section below */
+      padding: 96px 80px 88px;
     }
   }
 </style>

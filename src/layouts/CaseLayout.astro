@@ -13,32 +13,67 @@ interface Props {
   point: string;
   /** Show the point under the heading. Off for pages where the story itself starts right under the heading. */
   showPoint?: boolean;
-  /** The next story. `short` is the short title shown in the one-line "Next story" link. */
+  /** The next story. `short` is the short title shown in the one-line "Next story" link. A "\n" in it marks where
+   * the title breaks on phones (on desktop it stays on one line), so the cyan line under it ends with the text. */
   next: { href: string; heading: string; short?: string };
   /** Space between the page's sections, as in each design file. */
   gap?: number;
+  /** The colour of the paper header, matching the story's folded corner on the home page's "The full stories" cards. */
+  paper: "pink" | "blue" | "yellow";
   /** Space between the heading and point. */
   headerGap?: number;
+  /** The story's preview card for shared links (1200x630, in public/og/). Until a story has its own, the home card shows */
+  image?: string;
 }
 
-const { heading, point, showPoint = true, next, gap = 72, headerGap = 22 } = Astro.props;
+const { heading, point, showPoint = true, next, paper, gap = 72, headerGap = 22, image } = Astro.props;
+
+// On a computer the story page is drawn like its card in "The full stories" on the home page: the same coloured back
+// on the folded corner, and two small tears in the edge in the same places
+const TEARS: Record<string, { side: string; at: string }[]> = {
+  pink: [
+    { side: "top", at: "left: 58%" },
+    { side: "left", at: "top: 64%" },
+  ],
+  blue: [
+    { side: "right", at: "top: 30%" },
+    { side: "bottom", at: "left: 34%" },
+  ],
+  yellow: [
+    { side: "left", at: "top: 38%" },
+    { side: "bottom", at: "left: 70%" },
+  ],
+};
+const tears = TEARS[paper];
 ---
 
-<Base title={`${heading} · Janet Paul`} description={point}>
-  <div class="cs-site">
+<Base
+  title={`${heading} · Janet Paul`}
+  description={point}
+  image={image}
+  imageAlt={image ? `${heading}. A story by Janet Paul` : undefined}
+>
+  <div class="cs-site page-dots">
     <div class="cs-page" style={`--cs-gap:${gap}px`}>
-      <!-- Back to the home page -->
-      <nav class="cs-top" aria-label="Site">
-        <a href="/" class="cs-home hand-font">Hi, I'm Janet</a>
-      </nav>
-
-      <main class="cs-main">
+      <!-- On a computer the story is a page of its own, drawn like its card on the home page (outline, folded corner,
+           two small tears): the coloured header is its top, then the story and "Next story". On a phone these
+           wrappers do nothing -->
+      <div class={`cs-sheet-wrap cs-sheet-wrap--${paper}`}>
+      <div class="cs-sheet">
+      <!-- The top of the page on a sheet of coloured paper with a softly torn bottom edge: "‹ Hi, I'm Janet" (back to the
+           home page), then the heading -->
+      <div class={`cs-paper cs-paper--${paper}`}>
+        <nav class="cs-top" aria-label="Site">
+          <a href="/" class="cs-home hand-font"><svg class="cs-home-arrow" viewBox="0 0 12 20" aria-hidden="true"><path d="M9.5 3 L3 10 L9.5 17" /></svg>Hi, I'm Janet<span class="visually-hidden"> (home)</span></a>
+        </nav>
         <header class="cs-header" style={`gap:${headerGap}px`}>
           <h1 class="cs-h1">{heading}</h1>
           {showPoint && <p class="cs-lede">{point}</p>}
           <slot name="header" />
         </header>
+      </div>
 
+      <main class="cs-main">
         <slot />
       </main>
 
@@ -46,8 +81,20 @@ const { heading, point, showPoint = true, next, gap = 72, headerGap = 22 } = Ast
       <!-- One quiet line to the next story, before the one call to action -->
       <a href={next.href} class="cs-next-link">
         <span class="cs-next-label">Next story</span>
-        <span class="cs-next-title">{next.short ?? next.heading}</span>
+        <span class="cs-next-title">
+          {(next.short ?? next.heading).split("\n").map((line, i) => (
+            <>
+              {i > 0 && <br class="cs-next-br" />}
+              {line}
+            </>
+          ))}
+        </span>
       </a>
+      </div>
+      <span class="cs-fold" aria-hidden="true"></span>
+      {paper === "blue" && <span class="cs-fold cs-fold--bottom" aria-hidden="true" />}
+      {tears.map((t) => <span class={`cs-tear cs-tear--${t.side}`} style={t.at} aria-hidden="true" />)}
+      </div>
 
       <!-- Say hi, as at the bottom of the home page, on a lavender band so it reads as separate from the story -->
       <LetsTalk homeLink />
