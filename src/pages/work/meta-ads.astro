@@ -13,12 +13,17 @@ const ads = [
     alt: "Comparison ad, a table on a whiteboard headed 6 reasons why: Workcraft is better than DIY hiring. Two columns, Workcraft and DIY hiring. Shortlist time: minutes with Workcraft, hours DIY. Just review and approve, expert guidance, 1-click interview scheduling and less ghosting: ticked for Workcraft, crossed for DIY. Cost when not hiring: $0 for both.",
     name: "Comparison",
     stats: ["Meta gave it 4%\u00a0of\u00a0the\u00a0budget", "2 clicks"],
+    // The caption carries on from the bottom of the ad: a lighter shade of the office floor under the whiteboard
+    cap: "#dcd8d3",
   },
   {
     img: tradeOff,
     alt: "Self-roast ad, a note taped to a desk that reads: Useless if nobody applies to your job. Built for when 200 people do.",
     name: "Self-roast",
     stats: ["Meta gave it 14%\u00a0of\u00a0the\u00a0budget", "10 clicks"],
+    // The desk under the note, with light text
+    cap: "#4f2b14",
+    dark: true,
   },
   {
     img: painPoem,
@@ -28,7 +33,8 @@ const ads = [
     // Zoomed in on the poem, so its small typewriter text is readable in the card
     zoom: 1.22,
     focus: "29% 75%",
-    // A black ad, so its glass strip is the nearly clear dark kind, like the blog card on the first customer story
+    // A black ad, so its caption is plain black with light text
+    cap: "#000",
     dark: true,
   },
 ];
@@ -49,7 +55,7 @@ const ads = [
   <article class="cs-story">
     <p class="cs-p">Lots of people clicked our ads. Almost nobody signed up.</p>
     <p class="cs-p">Our earlier ads got:</p>
-    <p class="cs-hand hand-font"><span>1,112 clicks</span><span>0 sign-ups</span></p>
+    <p class="cs-hand hand-font ma-counts"><span>1,112 clicks</span><span><span data-rough="circle" data-rough-color="#d62828">0 sign-ups</span></span></p>
 
     <p class="cs-p">
       Back then, our website asked people to book a call, and in our research, small teams didn't want one.<br />So we:
@@ -69,19 +75,7 @@ const ads = [
     <ul class="ma-ads cs-aside">
       {
         ads.map((ad) => (
-          <li class={ad.dark ? "ma-ad ma-ad--dark" : "ma-ad"}>
-            <Picture
-              src={ad.img}
-              alt=""
-              aria-hidden="true"
-              formats={["avif", "webp"]}
-              fallbackFormat="jpg"
-              widths={[280, 420, 560, 840, 1120]}
-              sizes="(max-width: 640px) min(100vw, 420px), 196px"
-              loading="lazy"
-              decoding="async"
-              class="ma-ad-behind"
-            />
+          <li class={ad.dark ? "ma-ad ma-ad--dark" : "ma-ad"} style={`--cap: ${ad.cap}`}>
             <div
               class="ma-ad-frame"
               style={`--zoom: ${ad.zoom ?? 1}; --focus: ${ad.focus ?? "50% 50%"}`}
@@ -174,7 +168,7 @@ const ads = [
               tools and prompts you can copy and paste.</span
             >
           </span>
-          <span class="cs-card-more" aria-hidden="true">Read the blog post ↗</span>
+          <span class="cs-card-more" aria-hidden="true"><span data-rough="underline">Read the blog post ↗</span></span>
           <span class="visually-hidden"> (opens in a new tab)</span>
         </a>
       </figure>
@@ -191,7 +185,7 @@ const ads = [
               >Shows what you see in Workcraft once applications come in.</span
             >
           </span>
-          <span class="cs-card-more" aria-hidden="true">Watch the video ↗</span>
+          <span class="cs-card-more" aria-hidden="true"><span data-rough="underline">Watch the video ↗</span></span>
           <span class="visually-hidden"> (opens in a new tab)</span>
         </a>
       </figure>
@@ -208,7 +202,7 @@ const ads = [
               >A walkthrough of hiring with three free tools: Claude, Tally and Cal.com.</span
             >
           </span>
-          <span class="cs-card-more" aria-hidden="true">Watch the webinar ↗</span>
+          <span class="cs-card-more" aria-hidden="true"><span data-rough="underline">Watch the webinar ↗</span></span>
           <span class="visually-hidden"> (opens in a new tab)</span>
         </a>
       </figure>
@@ -218,14 +212,20 @@ const ads = [
     </p>
 
     <p class="cs-p">
-      <mark class="cs-mark">Deciding what failure looks like before you spend is what lets you stop early.</mark>
+      <mark class="cs-mark" data-rough="highlight" data-rough-color="#ffdcc2">Deciding what failure looks like before you spend is what lets you stop early.</mark>
     </p>
   </article>
 </CaseLayout>
 
 <style>
-  /* The three ads side by side, each in one white card like the link cards on the first customer story: the ad on
-     top, then a hand-drawn cyan line, then its name, its share of the budget and its results. The cards in a row
+  /* "1,112 clicks / 0 sign-ups": a little room between the two lines, so the red circle round "0 sign-ups" doesn't
+     touch the line above */
+  .ma-counts {
+    gap: 18px;
+  }
+  /* The three ads, each in one card like the link cards on the first customer story: the ad on top, then its name,
+     its share of the budget and its results on a plain strip in the colour at the bottom of the ad, under a
+     hand-drawn cyan line. The cards in a row
      stretch to the same height, so their bottoms line up. On phones they stack, one under the other */
   .ma-ads {
     list-style: none;
@@ -242,7 +242,7 @@ const ads = [
     flex-direction: column;
     overflow: hidden;
     border-radius: 14px;
-    background: #fff;
+    background: var(--cap, #fff);
     box-shadow:
       0 1px 3px rgba(0, 0, 0, 0.08),
       0 10px 28px rgba(0, 0, 0, 0.12);
@@ -252,22 +252,6 @@ const ads = [
     position: relative;
     z-index: 1;
     overflow: hidden;
-  }
-  /* A mirrored copy of the ad runs on below it, behind the caption, so the caption reads as frosted glass laid over
-     the bottom of the ad (its colours show through, blurred), the same as the link cards on the first customer story.
-     The copy is stretched 40 times taller from the join, so only the ad's last few rows (the table, the floor) show
-     under the glass as a soft wash of their colour, never the note or the board. It starts a little above the join, hidden behind the
-     ad, so there's no gap */
-  .ma-ad :global(.ma-ad-behind) {
-    position: absolute;
-    top: 0;
-    left: 0;
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 5;
-    transform-origin: center bottom;
-    transform: translateY(-8px) scaleY(-40);
   }
   .ma-ad :global(.ma-ad-img) {
     display: block;
@@ -286,30 +270,18 @@ const ads = [
     gap: 2px;
     font-size: 14px;
     line-height: 1.4;
-    color: #333;
+    color: #1f1f1f; /* dark enough to read easily on the warm grey of the Comparison ad */
     position: relative;
     z-index: 1;
-    /* Clear frosted glass with the cyan hand-drawn line on top, as on the first customer story */
+    /* Plain colour, carried on from the bottom of the ad (set per ad as --cap), with the cyan hand-drawn line along
+       the top, so it's clear where the ad ends and the notes about it begin */
     background:
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 8' preserveAspectRatio='none'%3E%3Cpath d='M2 4 C 60 1.5, 120 6.5, 180 3 S 270 5.5, 298 3' stroke='%233acfe6' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
         top / 100% 6px no-repeat,
-      rgba(255, 255, 255, 0.6);
-    -webkit-backdrop-filter: blur(5px);
-    backdrop-filter: blur(5px);
+      var(--cap, #fff);
   }
-  /* On the black ad the glass is nearly clear, with light text, and sits over plain black (no copy of the ad, so none
-     of the poem's white words show through), so it reads as an even dark grey */
-  .ma-ad--dark {
-    background: #000;
-  }
-  .ma-ad--dark :global(.ma-ad-behind) {
-    display: none;
-  }
+  /* Ads with a dark bottom (the desk, the black poem): light text on the caption */
   .ma-ad--dark .ma-ad-cap {
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 8' preserveAspectRatio='none'%3E%3Cpath d='M2 4 C 60 1.5, 120 6.5, 180 3 S 270 5.5, 298 3' stroke='%233acfe6' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
-        top / 100% 6px no-repeat,
-      rgba(255, 255, 255, 0.12);
     color: rgba(255, 255, 255, 0.85);
   }
   .ma-ad--dark .ma-ad-cap b {
@@ -349,8 +321,7 @@ const ads = [
   }
   /* Each card in the look of where it leads. The blog in Workcraft's lavender, with its purple name over the bold black
      heading, as on Workcraft's site. The demo in YouTube's dark look: near-black, light title, grey details. The
-     webinar like its slides: white text on blue (a deeper blue than the slides, so the white is easy to read). The two
-     dark cards use the nearly clear glass */
+     webinar like its slides: white text on blue (a deeper blue than the slides, so the white is easy to read) */
   .ma-card--wc {
     background: #e8e8fc;
   }

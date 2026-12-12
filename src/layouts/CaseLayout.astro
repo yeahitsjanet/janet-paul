@@ -81,14 +81,7 @@ const tears = TEARS[paper];
       <!-- One quiet line to the next story, before the one call to action -->
       <a href={next.href} class="cs-next-link">
         <span class="cs-next-label">Next story</span>
-        <span class="cs-next-title">
-          {(next.short ?? next.heading).split("\n").map((line, i) => (
-            <>
-              {i > 0 && <br class="cs-next-br" />}
-              {line}
-            </>
-          ))}
-        </span>
+        <span class="cs-next-title"><span data-rough="underline" data-rough-lines>{(next.short ?? next.heading).split("\n").map((line, i) => (<>{i > 0 && <br class="cs-next-br" />}{line.trim()}{" "}</>))}</span></span>
       </a>
       </div>
       <span class="cs-fold" aria-hidden="true"></span>
@@ -99,7 +92,7 @@ const tears = TEARS[paper];
       <!-- Say hi, as at the bottom of the home page, on a lavender band so it reads as separate from the story -->
       <LetsTalk homeLink />
 
-      <footer class="cs-foot">© 2026 Janet Paul, Dubai</footer>
+      <footer class="cs-foot"><span class="foot-credit">Designed and written by me, built with Claude Code.</span>© 2026 Janet Paul, Dubai</footer>
     </div>
   </div>
 </Base>

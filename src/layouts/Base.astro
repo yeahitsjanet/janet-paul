@@ -20,11 +20,13 @@ const {
   background = "#FCFCFC",
   edge = background,
   theme = edge,
-  image = "/og/home.jpg",
-  imageAlt = "Hi, I'm Janet. Your product, understood, used and loved. Startup marketing, checked like an accountant",
+  image = "/og/home.jpg?v=2",
+  imageAlt = "Hi, I'm Janet. Your product, understood, used and loved",
 } = Astro.props;
 const imageUrl = new URL(image, Astro.site);
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// Each page's own address, without a slash at the end (janetpaul.com/notebook, not /notebook/), the same as in the
+// sitemap, so search engines treat one address per page as the real one
+const canonical = new URL(Astro.url.pathname.replace(/(.)\/$/, "$1"), Astro.site);
 ---
 
 <!doctype html>
@@ -55,5 +57,63 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body style={`background:${background}`}>
     <slot />
+    <!-- Hand-drawn marks (Rough Notation, MIT licence): any element with data-rough="underline" (or "circle", "box",
+         "highlight") gets that mark, drawn in full straight away, no animation. It's measured from the words
+         themselves and redrawn whenever their size changes, so it always fits.
+         data-rough-color sets the colour (cyan by default); data-rough-lines gives each wrapped line its own mark. Drawn once the fonts have loaded, so it measures the
+         real text -->
+    <script>
+      import { annotate } from "rough-notation";
+      import type { RoughAnnotationType } from "rough-notation/lib/model";
+
+      const draw = () => {
+        for (const el of document.querySelectorAll<HTMLElement>("[data-rough]")) {
+          const type = el.dataset.rough as RoughAnnotationType;
+          const mark = annotate(el, {
+            type,
+            color: el.dataset.roughColor ?? "#3acfe6",
+            animate: false,
+            // One mark per line only where words are meant to wrap (the "Next story" title, highlights); everywhere
+            // else one mark under the whole thing, so a link's arrow doesn't get a separate bit of line
+            multiline: type === "highlight" || "roughLines" in el.dataset,
+            strokeWidth: type === "underline" ? 3 : 2,
+            padding: { underline: 2, highlight: [2, 4], circle: [6, 16], box: [1, 3] }[type as string] ?? 4,
+            iterations: type === "underline" || type === "highlight" ? 1 : 2,
+          });
+          // Rough Notation measures one box per piece of text, so two pieces on the same line (a word and an arrow, or
+          // the two halves of a title) would get two separate strokes. Join the pieces on each line into one box
+          type Box = { x: number; y: number; w: number; h: number };
+          const impl = mark as unknown as { rects: () => Box[] };
+          const pieces = impl.rects.bind(impl);
+          impl.rects = () => {
+            const lines: Box[] = [];
+            for (const r of pieces().filter((r) => r.w > 0)) {
+              const same = lines.find((l) => Math.abs(l.y + l.h / 2 - (r.y + r.h / 2)) < Math.min(l.h, r.h) / 2);
+              if (same) {
+                const right = Math.max(same.x + same.w, r.x + r.w);
+                same.x = Math.min(same.x, r.x);
+                same.w = right - same.x;
+                same.y = Math.min(same.y, r.y);
+                same.h = Math.max(same.h, r.h);
+              } else lines.push({ ...r });
+            }
+            return lines;
+          };
+          mark.show();
+          // Redraw whenever the block around the words changes size (the words may wrap onto a different number of
+          // lines), so every line keeps its mark
+          let last = "";
+          new ResizeObserver(() => {
+            const now = [...el.getClientRects()].map((r) => `${Math.round(r.width)}x${Math.round(r.top)}`).join();
+            if (now !== last && last !== "") {
+              mark.hide();
+              mark.show();
+            }
+            last = now;
+          }).observe(el.parentElement ?? el);
+        }
+      };
+      document.fonts.ready.then(draw);
+    </script>
   </body>
 </html>
