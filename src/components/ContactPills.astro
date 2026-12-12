@@ -1,5 +1,6 @@
 ---
-// The three contact buttons (email, WhatsApp, LinkedIn). Used in the home page's "Say hi" section and at the
+// The three contact buttons (email, WhatsApp, LinkedIn). WhatsApp and LinkedIn open in a new tab, like every link to
+// another site. Used in the home page's "Say hi" section and at the
 // bottom of every story page. The email button copies the address and briefly says "Copied!".
 // On story pages, homeLink adds a fourth button back to the home page.
 interface Props {
@@ -15,9 +16,13 @@ const { homeLink = false } = Astro.props;
     >
     <a
       href="https://wa.me/971501818566?text=Hi%20Janet%2C%20I%20saw%20your%20website%2C%20and%20I%27d%20like%20to%20talk."
-      class="pill pill--whatsapp">WhatsApp</a
+      target="_blank"
+      rel="noopener"
+      class="pill pill--whatsapp">WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a
     >
-    <a href="https://www.linkedin.com/in/janetspaul" class="pill pill--linkedin">LinkedIn</a>
+    <a href="https://www.linkedin.com/in/janetspaul" target="_blank" rel="noopener" class="pill pill--linkedin"
+      >LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a
+    >
     {homeLink && <a href="/" class="pill pill--home">See more of my work <span aria-hidden="true">→</span></a>}
   </div>
   <p class="visually-hidden" aria-live="polite" data-copy-status></p>
@@ -103,6 +108,7 @@ const { homeLink = false } = Astro.props;
     .hi-pills {
       flex-direction: column;
       align-items: center;
+      gap: 18px; /* a little more room between the stacked buttons */
     }
   }
 </style>

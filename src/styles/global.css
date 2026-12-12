@@ -40,6 +40,31 @@ h3 {
    even line lengths, and anything set not to wrap stays on one line */
 body {
   text-wrap: pretty;
+  hyphens: manual; /* never split words with automatic hyphens */
+}
+/* Headings (and the card and "Next story" titles that work as headings) even out their lines, so a heading never ends
+   with one word alone, like "Why I switched our ads off on / day 6". Only headings: body text and the lesson lines
+   keep the setting above */
+h1,
+h2,
+h3,
+h4,
+.cs-next-title {
+  text-wrap: balance;
+}
+/* The titles on the narrow "The full stories" cards run to five lines, where evening out leaves odd short lines
+   ("confused" alone), so they fill each line instead, still never ending on one word */
+.case-t {
+  text-wrap: pretty;
+}
+/* Phones: body text fills the full width of the column, line by line, with no width limit and no evening-out (that
+   ended lines early, as in "they still / use Workcraft."). Headings and the handwritten lines keep their even lines */
+@media (max-width: 640px) {
+  body p:not(.hand-font):not(.hero-sub),
+  body li:not(.hand-font) {
+    max-width: none;
+    text-wrap: wrap;
+  }
 }
 
 a {
@@ -72,31 +97,22 @@ svg {
 }
 
 /* ---------- Shared: hand-drawn lines draw themselves as they scroll into view ----------
-   The cyan underlines, the pink squiggle and the red strike-throughs are revealed left to right, like a pen, as you
+   The pink squiggle and the red strike-throughs are revealed left to right, like a pen, as you
    scroll to them: each line's own element is its timeline, and only clip-path changes, so nothing moves or reflows.
    Browsers without scroll-driven animations (Firefox today) and "Reduce motion" just show the lines */
 @supports (animation-timeline: view()) {
   .squig,
-  .marker-strike,
-  .st-case,
-  .case-go,
-  .cs-next-title {
+  .marker-strike {
     view-timeline: --draw block;
   }
   .squig::after,
-  .marker-strike::after,
-  .st-case::before,
-  .case-go::before,
-  .cs-next-title::before {
+  .marker-strike::after {
     animation: line-draw linear both;
   }
   /* The timeline is set in its own, slightly stronger rule: the CSS minifier folds a timeline written next to the
      "animation" shorthand into it, where browsers ignore it */
   :root .squig::after,
-  :root .marker-strike::after,
-  :root .st-case::before,
-  :root .case-go::before,
-  :root .cs-next-title::before {
+  :root .marker-strike::after {
     animation-timeline: --draw;
     animation-range: entry 100% cover 40%; /* starts once the line is on screen, done before it reaches the middle */
   }
@@ -108,6 +124,24 @@ svg {
   to {
     clip-path: inset(0 0 0 0);
   }
+}
+
+/* ---------- Shared: footer credit ----------
+   "Designed and written by me, built with Claude Code." sits on its own line just above the © line, in the same small
+   grey text */
+.foot-credit {
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* ---------- Shared: Rough Notation lines (drawn by the script in Base.astro) ----------
+   The cyan line under a link darkens a little when you point at the link */
+.st-case:hover .rough-annotation,
+.case-card:hover .rough-annotation,
+.cs-next-link:hover .rough-annotation,
+.cs-card-link:hover .rough-annotation,
+.rp-shot-link:hover .rough-annotation {
+  filter: brightness(0.75);
 }
 
 /* ---------- Shared: smooth page changes ----------
@@ -224,6 +258,14 @@ svg {
   margin-bottom: -1px; /* tuck under the lilac footer so no hairline shows between them */
   background: #efe8ff;
 }
+/* On phones the band is a little taller and its contents more spread out, so it doesn't feel squeezed. The footer
+   below gets the same extra room (see each page's footer), so the © line stays centred */
+@media (max-width: 640px) {
+  .lav-band {
+    padding-top: 112px;
+    padding-bottom: 113px;
+  }
+}
 /* On a computer the band is taller, so "Made something worth loving?" has room to breathe */
 @media (min-width: 900px) {
   .lav-band {
@@ -250,7 +292,8 @@ svg {
 
 /* ---------- Shared: on a computer every page is a 1008px off-white column on a faint dotted grid ---------- */
 /* Like a bullet-journal page or a cutting mat: the dots fill the space either side of the column, all the way down
-   past the lilac band and the footer. On phones nothing changes */
+   past the lilac band and the footer. No line at the column's edges: a long straight rule felt cold next to the
+   site's curves. On phones nothing changes */
 @media (min-width: 900px) {
   .page-dots {
     background-color: #fcfcfc;

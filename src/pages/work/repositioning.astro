@@ -9,8 +9,8 @@ import workcraftHomeWide from "../../assets/workcraft-home-desktop.png";
 
 <CaseLayout
   paper="pink"
-  image="/og/repositioning.jpg"
-  heading="Our own words confused people, so I listened to our customers"
+  image="/og/repositioning.jpg?v=2"
+  heading="Our own words confused people, so I went back to what customers told us"
   point="At a trade show, our own words confused people. Here's how customers, research and a positioning book gave us better ones."
   showPoint={false}
   next={{
@@ -44,7 +44,7 @@ import workcraftHomeWide from "../../assets/workcraft-home-desktop.png";
         <p class="cs-p">
           Our first customer summed up their hiring before Workcraft in one word:
         </p>
-        <p class="rp-word">“scattered”</p>
+        <p class="rp-word"><span data-rough="underline" data-rough-color="#1e4ea6">“scattered”</span></p>
       </li>
       <li>
         <p class="cs-p">
@@ -79,7 +79,7 @@ import workcraftHomeWide from "../../assets/workcraft-home-desktop.png";
           class="rp-shot-img rp-shot-img--wide"
           pictureAttributes={{ class: "rp-shot-pic--wide" }}
         />
-        <span class="rp-shot-t">See it on workcraft.ai ↗<span class="visually-hidden"> (opens in a new tab)</span></span>
+        <span class="rp-shot-t"><span data-rough="underline">See it on workcraft.ai ↗</span><span class="visually-hidden"> (opens in a new tab)</span></span>
       </a>
     </figure>
 
@@ -96,7 +96,7 @@ import workcraftHomeWide from "../../assets/workcraft-home-desktop.png";
       <li>cold emails</li>
     </ul>
 
-    <p class="cs-p rp-lesson"><mark class="cs-mark">Now I test a new phrase in outreach before it goes on the website.</mark></p>
+    <p class="cs-p rp-lesson"><mark class="cs-mark" data-rough="highlight" data-rough-color="#ffdcc2">Now I test a new phrase in outreach before it goes on the website.</mark></p>
 
   </article>
 </CaseLayout>
@@ -163,8 +163,10 @@ import workcraftHomeWide from "../../assets/workcraft-home-desktop.png";
       0 10px 28px rgba(0, 0, 0, 0.12);
     transition: transform 180ms ease;
   }
-  /* Same look as every other link to another site (.cs-link): semi-bold, arrow, no underline until hover */
+  /* Same look as the link words on the preview cards (.cs-card-more): semi-bold, deep pink, arrow, with the site's
+     hand-drawn cyan underline */
   .rp-shot-t {
+    color: #a3114e;
     font-weight: 600;
     font-size: 16px;
     line-height: 1.4;
@@ -191,10 +193,6 @@ import workcraftHomeWide from "../../assets/workcraft-home-desktop.png";
     .rp-shot-link :global(.rp-shot-img--wide) {
       width: 100%;
     }
-  }
-  .rp-shot-link:hover .rp-shot-t {
-    text-decoration: underline;
-    text-underline-offset: 3px;
   }
   @media (hover: hover) {
     .rp-shot-link:hover :global(.rp-shot-img) {

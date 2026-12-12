@@ -4,7 +4,6 @@ import Base from "../layouts/Base.astro";
 import LearntFrom from "../components/LearntFrom.astro";
 import LetsTalk from "../components/LetsTalk.astro";
 import portrait from "../assets/janet-portrait.jpg";
-import badgePhoto from "../assets/dubai-police-badge.jpg";
 ---
 
 <Base
@@ -64,7 +63,7 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
             without a recruiter, and changed our words and the product to match.
           </p>
           <p>Finding the right words was a whole other story.</p>
-          <a class="st-case" href="/work/repositioning">How I found the words <span aria-hidden="true">→</span><span class="visually-hidden">: Our own words confused people, so I listened to our customers</span></a>
+          <a class="st-case" href="/work/repositioning"><span data-rough="underline">How I found the words <span aria-hidden="true">→</span></span><span class="visually-hidden">: Our own words confused people, so I went back to what customers told us</span></a>
         </article>
 
         <article class="story st-onb">
@@ -96,8 +95,8 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
 
         <article class="story">
           <div class="st-head"><span class="topic-pill" style="transform: rotate(2deg)">Customer</span></div>
-          <h2 class="st-h">
-            A customer that kee<span class="st-heart-anchor"
+          <h2 class="st-h st-h--heart">
+            A customer that <span class="st-word">kee<span class="st-heart-anchor"
               >ps<svg class="st-heart" aria-hidden="true" focusable="false" viewBox="0 0 100 92"
                 ><path
                   d="M50 82 C 22 62, 6 44, 11 25 C 16 8, 40 6, 50 27 C 59 7, 86 6, 90 25 C 95 45, 76 63, 50 82"
@@ -113,10 +112,10 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
                   stroke-linecap="round"
                   opacity=".55"></path></svg
               ></span
-            > coming back
+            ></span> <span class="st-word">coming back</span>
           </h2>
           <p>
-            Our first customer said their hiring had felt "scattered" before. On their first two roles, CV reading went from 6
+            Our first customer said their hiring had felt “scattered” before. On their first two roles, CV reading went from 6
             hours to 40 minutes, and the time saved was worth 8x what they paid.
           </p>
           <p>Nearly two years later, they still use Workcraft.</p>
@@ -125,7 +124,7 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
             roles since April 2025.
           </p>
           <p>And they found us without a single ad or cold email.</p>
-          <a class="st-case" href="/work/first-customer">How they found us <span aria-hidden="true">→</span><span class="visually-hidden">: Our first customer came from something I wrote</span></a>
+          <a class="st-case" href="/work/first-customer"><span data-rough="underline">How they found us <span aria-hidden="true">→</span></span><span class="visually-hidden">: Our first customer came from something I wrote</span></a>
         </article>
 
         <article class="story st-adsart">
@@ -153,59 +152,7 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
             Before the next launch, I wrote down what success and failure would look like. The clicks were cheap, but not from
             people hiring. On day 6 I switched the ads off, and asked a better question.
           </p>
-          <a class="st-case" href="/work/meta-ads">What I asked next <span aria-hidden="true">→</span><span class="visually-hidden">: I stopped our ads on day 6, with half the budget left</span></a>
-        </article>
-
-        <article class="story">
-          <div class="st-head"><span class="topic-pill" style="transform: rotate(-1deg)">Recognition</span></div>
-          <h2 class="st-h">Picked by Dubai Police</h2>
-          <div class="dp-photo">
-            <Picture
-              src={badgePhoto}
-              alt="Janet's exhibitor badge from the Dubai Police Future of HR Technologies event, with the logos of the exhibitors, including Workcraft, LinkedIn, SAP, SHRM and Mercer"
-              formats={["avif", "webp"]}
-              widths={[130, 210, 260, 420]}
-              sizes="(max-width: 640px) 130px, 210px"
-              loading="lazy"
-              decoding="async"
-            />
-            <span class="tape" aria-hidden="true"></span>
-          </div>
-          <p>
-            Dubai Police handpicked us as one of 12 companies at their Future of HR event, next to SAP, LinkedIn and Mercer.
-          </p>
-          <p>We were the youngest and smallest there.</p>
-          <p>
-            I've also pitched Workcraft at startup events and a tech trade show in Dubai, to rooms of up to about 100 people.
-            I've run three webinars (the first two fully booked within 24 hours), and won Best Impromptu Speaker at
-            Toastmasters.
-          </p>
-        </article>
-
-        <article class="story st-fin">
-          <div class="st-head"><span class="topic-pill" style="transform: rotate(-3deg)">Finance</span></div>
-          <h2 class="st-h">From a monthly guess to a five-minute answer</h2>
-          <p>
-            I trained in accounting: top graduate at university, then ACCA while working full time. When I took over our UK
-            books, contractor costs were still a monthly guess. The guesses were always off, and so was our monthly profit.
-          </p>
-          <p>
-            So I learnt how the work and pay really happened, and built a spreadsheet that predicted the near-exact cost in
-            about five minutes. It was still in use after I left.
-          </p>
-          <blockquote class="st-quote">
-            <p>“She learnt key skills and systems very quickly.”</p>
-            <footer>Michael Taylor, my former manager and CFO</footer>
-          </blockquote>
-          <div class="st-receipt-pos" aria-hidden="true">
-            <div class="st-receipt-wrap">
-              <div class="st-receipt">
-                <div class="r-h">Contractor costs</div>
-                <div class="r-row r-x"><span class="marker-strike">Monthly guess</span><span>✗</span></div>
-                <div class="r-row r-ok"><span>5-minute answer</span><span>✓</span></div>
-              </div>
-            </div>
-          </div>
+          <a class="st-case" href="/work/meta-ads"><span data-rough="underline">What I asked next <span aria-hidden="true">→</span></span><span class="visually-hidden">: I stopped our ads on day 6, with half the budget left</span></a>
         </article>
       </section>
 
@@ -215,20 +162,20 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
         <h2 id="cs-h" class="section-h">The full stories</h2>
         <div class="case-grid">
           <a href="/work/repositioning" class="case-card" style="--tilt: -0.5deg">
-            <span class="case-t">Our own words confused people, so I listened to our customers</span>
-            <span class="case-go">See the full story</span>
+            <span class="case-t">Our own words confused people, so I went back to what customers told us</span>
+            <span class="case-go"><span data-rough="underline">See the full story</span></span>
             <span class="case-tear case-tear--top" style="left: 58%" aria-hidden="true"></span>
             <span class="case-tear case-tear--left" style="top: 64%" aria-hidden="true"></span>
           </a>
           <a href="/work/first-customer" class="case-card case-card--fc" style="--tilt: 0.5deg">
             <span class="case-t">Our first customer came from something I wrote</span>
-            <span class="case-go">See the full story</span>
+            <span class="case-go"><span data-rough="underline">See the full story</span></span>
             <span class="case-tear case-tear--left" style="top: 38%" aria-hidden="true"></span>
             <span class="case-tear case-tear--bottom" style="left: 70%" aria-hidden="true"></span>
           </a>
           <a href="/work/meta-ads" class="case-card case-card--ads" style="--tilt: -0.4deg">
             <span class="case-t">I stopped our ads on day&nbsp;6, with half the budget left</span>
-            <span class="case-go">See the full story</span>
+            <span class="case-go"><span data-rough="underline">See the full story</span></span>
             <span class="case-tear case-tear--right" style="top: 30%" aria-hidden="true"></span>
             <span class="case-tear case-tear--bottom" style="left: 34%" aria-hidden="true"></span>
           </a>
@@ -240,22 +187,22 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
       <section id="notebook" class="nb-band" aria-labelledby="nb-heading">
         <div class="nb-intro">
           <h2 id="nb-heading" class="nb-h">Marketing <span class="squig">notebook</span></h2>
-          <p class="nb-sub">The ideas I use to think through new problems.</p>
+          <p class="nb-sub">A running list of ideas I've borrowed, and how they worked.</p>
         </div>
         <!-- Each card opens the notebook on its area (Positioning, Copywriting, Onboarding) -->
         <div class="nb-grid">
           <a href="/notebook#positioning" class="nb-card nb-card-link" style="--tilt: -0.6deg">
             <span class="nb-tag" style="background: #8E44EC">Positioning</span>
             <h3 class="nb-title">Pick a category that sets the right expectations</h3>
-            <p class="nb-line">Changed how Workcraft is described, from "AI hiring assistant" to "<span class="nowrap">pay-per-job</span> hiring software".</p>
+            <p class="nb-line">Changed how Workcraft is described, from “AI hiring assistant” to “<span class="nowrap">pay-per-job</span> hiring software”.</p>
             <LearntFrom source="*Obviously Awesome* (April Dunford)" />
           </a>
           <a href="/notebook#copywriting" class="nb-card nb-card-link" style="--tilt: 0.5deg">
             <span class="nb-tag" style="background: #2E6DE9">Copywriting</span>
             <h3 class="nb-title">Lead with the pain buyers already feel</h3>
             <p class="nb-line">
-              Our cold emails used to open with AI. Now they open with the problem: "It's not easy to find the right people,
-              especially when hiring is one more thing on your plate."
+              Our cold emails used to open with AI. Now they open with the problem: “It's not easy to find the right people,
+              especially when hiring is one more thing on your plate.”
             </p>
             <LearntFrom source="*Alchemy* (Rory Sutherland)" />
           </a>
@@ -273,11 +220,42 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
       </section>
 
       <!-- 5. Close -->
+      <!-- 5. The humblebrag corner: a small aside, a short starred list (two columns on a computer) -->
+      <div class="dot-gap" aria-hidden="true"></div>
+      <section id="humblebrag" class="brag" aria-labelledby="brag-h">
+        <h2 id="brag-h" class="brag-h">The humblebrag corner</h2>
+        <ul class="brag-list">
+          <li>
+            <svg class="brag-icon" style="--c: #e83e8c; rotate: -8deg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 C 12.9 5.4, 13.6 7.6, 14.5 9.2 C 17 9.3, 19.2 9.4, 21.3 9.6 C 19.6 11.1, 17.9 12.5, 16.2 13.9 C 16.8 16.1, 17.4 18.3, 18.1 20.5 C 16 19.2, 14 17.9, 12 16.7 C 10 18, 8 19.3, 5.9 20.6 C 6.6 18.3, 7.2 16.1, 7.9 13.8 C 6.1 12.4, 4.4 11, 2.7 9.5 C 4.9 9.3, 7.1 9.2, 9.4 9.1 C 10.2 7, 11.1 4.9, 12 2.8"/></svg>
+            <p><strong>Picked by Dubai Police.</strong> One of 12 companies at their Future of HR event, next to SAP, LinkedIn and Mercer. The smallest there.</p>
+          </li>
+          <li>
+            <svg class="brag-icon" style="--c: #2f6fed; rotate: 6deg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 C 10.2 3.1, 9.1 4.3, 9.2 6 L 9.1 11.4 C 9.2 13.2, 10.3 14.2, 12 14.3 C 13.8 14.2, 14.9 13.1, 14.8 11.3 L 14.9 6.1 C 14.8 4.2, 13.7 3.2, 12 3.2 Z"/><path d="M6.2 10.9 C 6.3 14.6, 8.8 17.2, 12.1 17.1 C 15.4 17, 17.8 14.5, 17.7 10.8"/><path d="M12 17.2 L 12.1 20.6 M 8.9 20.8 C 10.9 20.6, 13.1 20.7, 15.2 20.6"/></svg>
+            <p>
+              <strong>Pitched on stages.</strong> At DIFC FinTech Hive and Dubai World Trade Centre, to rooms of up to 100, and Best Impromptu Speaker at a Toastmasters event.
+            </p>
+          </li>
+          <li>
+            <svg class="brag-icon" style="--c: #c0550a; rotate: -4deg" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 9.4 C 5.8 7.9, 8.9 6.4, 12.1 5 C 15.2 6.4, 18.3 7.9, 21.4 9.3 C 18.2 10.8, 15.1 12.2, 11.9 13.7 C 8.8 12.3, 5.7 10.9, 2.6 9.4 Z"/><path d="M6.4 11.4 L 6.5 15.6 C 8.3 17.4, 10 18.1, 12 18 C 14.1 18.1, 15.8 17.3, 17.6 15.5 L 17.5 11.3"/><path d="M21.3 9.5 L 21.2 14.6"/></svg>
+            <p><strong>Ex-accountant, top of the class.</strong> Top accounting graduate, then qualified as an ACCA accountant while working full time.</p>
+          </li>
+          <li>
+            <svg class="brag-icon" style="--c: #3acfe6; rotate: 8deg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.3 5.2 C 9.4 4.6, 14.6 4.7, 19.8 5.3 C 20.6 8, 20.5 10.9, 19.7 13.6 C 15.9 14.1, 12.6 14.2, 9.6 14 C 8.2 15.6, 6.7 17, 4.9 18.2 C 5.3 16.7, 5.6 15.3, 5.5 13.8 L 4.2 13.6 C 3.5 10.8, 3.6 8, 4.3 5.2 Z"/><path d="M9.3 8.1 C 8.6 8.6, 8.4 9.5, 8.6 10.6 M 13 8.1 C 12.3 8.6, 12.1 9.5, 12.3 10.6"/></svg>
+            <p>
+              <a class="brag-link" href="https://www.linkedin.com/in/janetspaul" target="_blank" rel="noopener"
+                ><strong>I come highly recommended. ↗</strong><span class="visually-hidden"> (my LinkedIn profile, opens in a new tab)</span></a
+              >{" "}“What makes Janet stand out is her positive attitude in even the most difficult times.”
+              <span class="brag-by">— My former manager and CFO</span>
+            </p>
+          </li>
+        </ul>
+      </section>
+
       <div class="dot-gap" aria-hidden="true"></div>
       <LetsTalk id="say-hi" />
     </main>
 
-    <footer class="wrap site-foot">© 2026 Janet Paul, Dubai</footer>
+    <footer class="wrap site-foot"><span class="foot-credit">Designed and written by me, built with Claude Code.</span>© 2026 Janet Paul, Dubai</footer>
   </div>
 </Base>
 
@@ -299,15 +277,25 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
     gap: clamp(120px, 14vw, 176px);
   }
   /* The footer carries on the lavender band, so everything from "Let's talk" down is lavender to the bottom of the page */
+  /* The © line sits in the middle of the lilac space under the contact buttons (see case.css) */
   .wrap.site-foot {
     display: block;
+    position: relative;
+    margin-top: -21px;
     padding-top: 0; /* beats the phone rule that adds room above every .wrap */
-    padding-bottom: 40px;
+    padding-bottom: 61px;
+    text-align: center;
     font-size: 13px;
     color: #555; /* readable on lavender */
     background: #efe8ff;
     box-shadow: 0 0 0 100vmax #efe8ff;
     clip-path: inset(0 -100vmax);
+  }
+  /* Phones: the same extra room below the © line as the lilac band gained above it, so the line stays centred */
+  @media (max-width: 640px) {
+    .wrap.site-foot {
+      padding-bottom: 93px;
+    }
   }
   .section-h {
     margin: 0;
@@ -383,7 +371,7 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
     object-position: 50% 50%;
     border-radius: 50%;
     /* A round sticker: a thick white die-cut edge and a soft shadow, as if it's stuck on the page like the others */
-    border: 2.3cqw solid #fff;
+    border: 1.5cqw solid #fff; /* a slim white sticker edge, thinner than before so the photo leads */
     box-shadow:
       0 0.5cqw 1.2cqw rgba(0, 0, 0, 0.14),
       0 0 0 0.2cqw rgba(0, 0, 0, 0.05);
@@ -397,7 +385,7 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
   }
   .stk {
     position: absolute;
-    border: 0.3cqw solid #fff;
+    border: 0.8cqw solid #fff; /* a white sticker edge you can see */
     box-shadow: 0 0.4cqw 1cqw rgba(0, 0, 0, 0.14); /* the same soft shadow as the photo sticker */
     font-size: 4.4cqw; /* every sticker has the same text size */
     font-weight: 700;
@@ -552,7 +540,8 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
     color: #000;
     text-decoration: none;
   }
-  /* "See the full story": black words with a hand-drawn cyan line under them (story links and case cards) */
+  /* "See the full story": black words with a hand-drawn cyan line under them (story links and case cards). The padding
+     leaves room for the line */
   .st-case,
   .case-go {
     position: relative;
@@ -561,22 +550,7 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
     font-size: 17px;
     line-height: 1.6;
   }
-  .st-case::before,
-  .case-go::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 11px;
-    /* A hand-drawn, almost straight line (a slight wobble, rising a touch at the end), stretched to the width of the words; the stroke stays 3px, like the notebook heading's squiggle on a phone */
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 12' preserveAspectRatio='none'%3E%3Cpath d='M1 7 C 7 5.6, 13 8.2, 20 6.8 S 32 5.4, 39 5.6' fill='none' stroke='%233acfe6' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
-      center / 100% 100% no-repeat;
-  }
-  .st-case:hover::before,
-  .case-card:hover .case-go::before {
-    filter: brightness(0.75); /* the line darkens a little on hover */
-  }
+  /* The cyan line under the words is drawn by Rough Notation (see Base.astro) */
 
   /* Onboarding: 😕 → 😄 with a hand-drawn arrow, bottom right */
   .st-mood {
@@ -602,7 +576,16 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
     height: 28px;
   }
 
-  /* Customer: a hand-drawn pink heart just above the "ps" of "keeps" */
+  /* Customer: a hand-drawn pink heart just above the "ps" of "keeps". The word is held together, so the heading can
+     never break it between "kee" and "ps" (which would take the heart with it) */
+  .st-word {
+    white-space: nowrap;
+  }
+  /* This heading fills its first line instead of evening the lines out, so "keeps" (and its heart) always stays on
+     the first line, above nothing; "coming back" is held together, so it never ends on one word */
+  .st-h--heart {
+    text-wrap: wrap;
+  }
   .st-heart-anchor {
     position: relative;
     display: inline-block;
@@ -741,95 +724,16 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
   .st-ads .a-stats {
     display: flex;
     justify-content: space-between;
+    gap: 10px; /* keeps the tick with "Clicks", clear of "Customers", on the narrower phone card */
     border-top: 1.5px dashed #ccc;
     padding-top: 7px;
     color: #444;
   }
   .st-ads .a-stats b {
-    margin-left: 3px;
+    margin-left: 1px;
   }
   .st-ads .a-stats span {
     white-space: nowrap;
-  }
-
-  /* Recognition: the exhibitor badge as a taped photo print, tilted left; the text wraps around it */
-  .dp-photo {
-    position: relative;
-    float: left;
-    width: 210px;
-    margin: 4px 36px 10px 12px;
-    padding: 7px 7px 26px;
-    background: #fff;
-    border: 1.5px solid #000;
-    box-shadow: 3px 3px 0 #000;
-    transform: rotate(-5deg);
-    shape-outside: margin-box;
-  }
-  .dp-photo :global(img) {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 3 / 4; /* the badge photo is 3:4 already, so nothing is cropped */
-    object-fit: cover;
-  }
-  .tape {
-    position: absolute;
-    left: 50%;
-    top: -12px;
-    transform: translateX(-50%) rotate(-6deg);
-    width: 74px;
-    height: 22px;
-    background: rgba(255, 210, 63, 0.72);
-    clip-path: polygon(0 0, 100% 0, 97% 20%, 100% 40%, 97% 60%, 100% 80%, 97% 100%, 0 100%, 3% 80%, 0 60%, 3% 40%, 0 20%);
-    z-index: 2;
-  }
-
-  /* Finance: torn receipt, bottom right */
-  .st-fin {
-    display: flex;
-    flex-direction: column;
-  }
-  .st-receipt-pos {
-    align-self: flex-end;
-    margin: 22px 24px 0 0;
-  }
-  /* The receipt's torn edge is cut with a mask, so its outline and hard shadow follow the zigzag via drop-shadow */
-  .st-receipt-wrap {
-    transform: rotate(4deg);
-    filter: drop-shadow(1.5px 0 0 #000) drop-shadow(-1.5px 0 0 #000) drop-shadow(0 1.5px 0 #000)
-      drop-shadow(0 -1.5px 0 #000) drop-shadow(3px 3px 0 #000);
-  }
-  .st-receipt {
-    width: 190px;
-    box-sizing: border-box;
-    background: #fff;
-    padding: 12px 16px 22px;
-    font-size: 14px;
-    line-height: 1.5;
-    font-variant-numeric: tabular-nums;
-    -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50%/14px 100%;
-    mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50%/14px 100%;
-  }
-  .st-receipt .r-h {
-    font-size: 11px;
-    font-weight: 700;
-    color: #707070;
-    text-align: center;
-    margin-bottom: 6px;
-  }
-  .st-receipt .r-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .st-receipt .r-x {
-    color: #707070; /* crossed out with the shared red marker line (.marker-strike) */
-  }
-  .st-receipt .r-ok {
-    font-weight: 800;
-    border-top: 1.5px dashed #bbb;
-    margin-top: 6px;
-    padding-top: 6px;
   }
 
   /* ---------- Between sections on phones and tablets: the dotted grid from the desktop page fills the gap, fading in
@@ -985,6 +889,7 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
   }
   .case-card {
     --fold: 30px;
+    --line: #9a9a9a; /* a softer black for the outline, fold and tears, so the black headline stands out */
     --back: #e83e8c; /* the back of the paper, seen on the folded corner: magenta (not cyan, which the underlines use) */
     overflow: hidden; /* trims the tear lines so nothing pokes outside the card */
     transform: rotate(var(--tilt, 0deg));
@@ -1006,7 +911,7 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
     z-index: -2;
     border-radius: 10px;
     background: #fff;
-    border: 2px solid #000;
+    border: 2px solid var(--line);
     /* the folded corner is cut away */
     clip-path: polygon(0 0, calc(100% - var(--fold)) 0, 100% var(--fold), 100% 100%, 0 100%);
   }
@@ -1020,14 +925,14 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
     width: var(--fold);
     height: var(--fold);
     box-sizing: border-box;
-    border-left: 2px solid #000;
-    border-bottom: 2px solid #000;
+    border-left: 2px solid var(--line);
+    border-bottom: 2px solid var(--line);
     border-bottom-left-radius: 3px;
     background: linear-gradient(
       to top right,
       var(--back) calc(50% - 1px),
-      #000 calc(50% - 1px),
-      #000 calc(50% + 1px),
+      var(--line) calc(50% - 1px),
+      var(--line) calc(50% + 1px),
       transparent calc(50% + 1px)
     );
   }
@@ -1039,7 +944,7 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
     height: 18px;
     box-sizing: border-box;
     background: #fcfcfc; /* the page colour, so it looks cut out */
-    border: 0 solid #000;
+    border: 0 solid var(--line);
     pointer-events: none;
   }
   .case-tear--top {
@@ -1085,14 +990,14 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
     top: auto;
     bottom: 0;
     border-bottom: 0;
-    border-top: 2px solid #000;
+    border-top: 2px solid var(--line);
     border-radius: 0 0 0 0;
     border-top-left-radius: 3px;
     background: linear-gradient(
       to bottom right,
       var(--back) calc(50% - 1px),
-      #000 calc(50% - 1px),
-      #000 calc(50% + 1px),
+      var(--line) calc(50% - 1px),
+      var(--line) calc(50% + 1px),
       transparent calc(50% + 1px)
     );
   }
@@ -1109,7 +1014,89 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
     margin-top: auto;
   }
 
-  /* ---------- 5. Close: the shared LetsTalk component ---------- */
+  /* ---------- The humblebrag corner: a small aside, not a full section. A smaller heading (one line, even on the
+     narrowest phones), then a short list, each line starting with a small hand-drawn outline icon (star, microphone, graduation cap, speech
+     bubble) in one of the site's colours
+     and a bold lead-in. One column on phones, two on a computer ---------- */
+  .brag {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  /* Desktop: the same space below the corner as above it (after the notebook), so the contact section doesn't arrive
+     sooner than the other sections */
+  @media (min-width: 900px) {
+    .brag {
+      margin-bottom: 34px;
+    }
+  }
+  .brag-h {
+    margin: 0;
+    font-weight: 700;
+    font-size: min(clamp(28px, 3.2vw, 38px), calc((100vw - 48px) / 10.6));
+    line-height: 1.1;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
+    font-variation-settings: "ROND" 100;
+  }
+  .brag-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  @media (min-width: 768px) {
+    .brag-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px 48px;
+    }
+  }
+  .brag-list li {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+  }
+  .brag-icon {
+    width: 22px;
+    height: 22px;
+    margin-top: 2px;
+    fill: none;
+    stroke: var(--c);
+    stroke-width: 2.2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .brag-list p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.55;
+    color: #444;
+  }
+  .brag-list strong {
+    font-weight: 650;
+    color: #000;
+  }
+  /* "I come highly recommended" links to Janet's LinkedIn, in the same look as every link to another site: the arrow
+     shows it opens a new tab, underlined on hover */
+  .brag-link {
+    color: #000;
+    text-decoration: none;
+  }
+  .brag-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .brag-by {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
+    color: #555;
+  }
+
+  /* ---------- 6. Close: the shared LetsTalk component ---------- */
 
 
   /* ---------- Desktop and tablet ---------- */
@@ -1187,6 +1174,16 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
       margin: 2px 0 16px 18px;
     }
   }
+  /* Phones: the "Ad campaign" card sits on its own line, centred, between the heading and the text, so the text keeps
+     the full width instead of squeezing into a narrow column beside it */
+  @media (max-width: 640px) {
+    .st-ads-m {
+      float: none;
+      display: flex;
+      justify-content: center;
+      margin: 4px 0 28px;
+    }
+  }
 
   /* ---------- Animations (switched off entirely by "Reduce motion", see global.css) ----------
      Only opacity, translate, scale and rotate move. The separate translate/scale/rotate properties stack on top of
@@ -1217,9 +1214,7 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
     .st-edit,
     .st-mood,
     .st-heart,
-    .st-ads,
-    .dp-photo,
-    .st-receipt-wrap {
+    .st-ads {
       animation: sticker-settle linear both;
     }
     /* The timeline in its own, slightly stronger rule (the CSS minifier would fold it into the shorthand above, where
@@ -1227,9 +1222,7 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
     :global(:root) .st-edit,
     :global(:root) .st-mood,
     :global(:root) .st-heart,
-    :global(:root) .st-ads,
-    :global(:root) .dp-photo,
-    :global(:root) .st-receipt-wrap {
+    :global(:root) .st-ads {
       animation-timeline: view();
       animation-range: entry 10% entry 90%;
     }
@@ -1308,11 +1301,8 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
     /* Keeps "Clicks ✓  Customers ✗" on one line in the narrower phone card */
     .st-ads .a-stats {
       font-size: 11.5px;
-    }
-    .dp-photo {
-      width: 130px;
-      margin: 4px 20px 14px 4px;
-      padding: 6px 6px 20px;
+      gap: 6px;
+      letter-spacing: -0.01em;
     }
   }
   /* The notebook cards link to the notebook, opened on their area. They lift a little on hover, like a page picked up */
@@ -1491,6 +1481,8 @@ import badgePhoto from "../assets/dubai-police-badge.jpg";
     }
     /* The page sits on the shared dotted grid (.page-dots in global.css); the lilac band keeps to the column too */
     .wrap.site-foot {
+      margin-top: -77px;
+      padding-bottom: 117px;
       background: #efe8ff; /* the footer stays lilac */
       box-shadow: none;
       clip-path: none;

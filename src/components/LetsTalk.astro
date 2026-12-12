@@ -47,6 +47,15 @@ const { id, homeLink = false } = Astro.props;
     color: #444;
     font-variation-settings: normal;
   }
+  /* Phones: more room between the heading, its line and the buttons */
+  @media (max-width: 640px) {
+    .lets-talk {
+      gap: 52px;
+    }
+    .lets-talk-sub {
+      margin-top: 18px;
+    }
+  }
   /* On a computer, where the band is taller, the heading, its line and the buttons spread out to fill it */
   @media (min-width: 900px) {
     .lets-talk {

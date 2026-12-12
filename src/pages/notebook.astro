@@ -19,7 +19,7 @@ const tabs = areas.map((a) => ({
 
 <Base
   title="Marketing notebook · Janet Paul"
-  description="The ideas I use to think through new problems."
+  description="A running list of ideas I've borrowed, and how they worked."
   background="#FCFCFC"
   image="/og/notebook.jpg"
   imageAlt="Hi, I'm Janet. This is my marketing notebook"
@@ -38,7 +38,7 @@ const tabs = areas.map((a) => ({
     <main class="main">
       <header class="head">
         <h1>This is my marketing <span class="squig">notebook</span></h1>
-        <p class="sub">The ideas I use to think through new problems.</p>
+        <p class="sub">A running list of ideas I've borrowed, and how they worked.</p>
       </header>
 
       <div class="tabs" role="tablist" aria-label="Areas">
@@ -84,7 +84,7 @@ const tabs = areas.map((a) => ({
   <!-- The same ending as the story pages: "Made something worth loving?", the contact buttons with "See more of my
        work", and the lilac footer -->
   <LetsTalk homeLink />
-  <footer class="foot">© 2026 Janet Paul, Dubai</footer>
+  <footer class="foot"><span class="foot-credit">Designed and written by me, built with Claude Code.</span>© 2026 Janet Paul, Dubai</footer>
   </div>
 </Base>
 
@@ -198,7 +198,7 @@ const tabs = areas.map((a) => ({
   .head {
     display: flex;
     flex-direction: column;
-    gap: 32px; /* room between the headline's pink squiggle and the line under it */
+    gap: 22px; /* the line under the headline sits just under the pink squiggle, so the two read as one */
     /* "Hi, I'm Janet" sits 40px above the headline, the same as on the story pages (the page's gap is bigger) */
     margin-top: calc(40px - clamp(56px, 7vw, 88px));
   }
@@ -209,6 +209,19 @@ const tabs = areas.map((a) => ({
     line-height: 1;
     letter-spacing: -0.035em;
     font-variation-settings: "ROND" 100;
+  }
+  /* Phones: the headline sits on two full lines, "This is my / marketing notebook", instead of three short ones. The
+     size is set so "marketing notebook" just fits the width of the screen (never bigger than before) */
+  @media (max-width: 640px) {
+    .head h1 {
+      font-size: min(calc((100vw - 48px) * 0.1165), 44px);
+    }
+  }
+  /* On a computer the headline is a little smaller (64px instead of 88px), so it leads without overpowering the page */
+  @media (min-width: 900px) {
+    .head h1 {
+      font-size: 64px;
+    }
   }
   .sub {
     margin: 0;
@@ -312,11 +325,21 @@ const tabs = areas.map((a) => ({
   }
 
   /* The lilac footer, as on the story pages */
+  /* The © line sits in the middle of the lilac space under the contact buttons (see case.css) */
   .foot {
-    padding: 0 max(24px, calc(50% - 456px)) 40px; /* lines up with the page's left edge */
+    position: relative;
+    margin-top: -21px;
+    padding: 0 max(24px, calc(50% - 456px)) 61px;
+    text-align: center;
     font-size: 13px;
     color: #555; /* readable on lavender */
     background: #efe8ff;
+  }
+  /* Phones: the same extra room below the © line as the lilac band gained above it, so the line stays centred */
+  @media (max-width: 640px) {
+    .foot {
+      padding-bottom: 93px;
+    }
   }
   /* Desktop: the line under it goes full width, and the headline's two lines even out ("This is my / marketing notebook"), instead of "notebook" alone */
   @media (min-width: 641px) {
@@ -339,7 +362,8 @@ const tabs = areas.map((a) => ({
     }
     .foot {
       max-width: 1008px;
-      margin-inline: auto;
+      margin: -77px auto 0;
+      padding-bottom: 117px;
       padding-inline: 24px;
       box-sizing: border-box;
     }
