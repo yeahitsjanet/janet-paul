@@ -356,9 +356,10 @@ import portrait from "../assets/janet-portrait.jpg";
     color: #5e4b8b; /* soft purple: a lighter version of the headline's purple, so the two read as one block */
   }
 
-  /* Sticker pile: everything sized in container units so it scales together. Five stickers spaced
-     evenly around the photo, most impressive at the top: co-founder and builds with AI above, ex-accountant and
-     marketer either side, self-serve SaaS below. Each in its own strong colour with white text */
+  /* Sticker pile: everything sized in container units so it scales together. Five stickers around
+     the photo, most impressive at the top: co-founder and builds with AI above, ex-accountant and marketer either side,
+     self-serve SaaS below. Placed (by measurement) so each one overlaps the photo's edge by the same amount and has the
+     same gap to its neighbours. Each in its own strong colour with white text */
   .pile {
     flex: 1 1 340px;
     max-width: 480px;
@@ -369,9 +370,11 @@ import portrait from "../assets/janet-portrait.jpg";
   }
   .pile :global(.pile-portrait) {
     position: absolute;
-    left: 25%;
-    top: 13%;
-    width: 50%;
+    /* the same size at every width, so the stickers can sit evenly around it; the photo and stickers together are
+       centred in the pile */
+    left: 34.45%;
+    top: 24.58%;
+    width: 42.5%;
     height: auto;
     aspect-ratio: 1 / 1;
     object-fit: cover;
@@ -402,8 +405,8 @@ import portrait from "../assets/janet-portrait.jpg";
     translate: -50% -50%; /* left and top place each sticker's centre, so the gaps stay even whatever its length */
   }
   .stk-accountant {
-    left: 20%;
-    top: 57%;
+    left: 17.77%;
+    top: 60.09%;
     transform: rotate(6deg);
     background: #c0550a; /* orange, a shade darker than #D9600B so the white text passes contrast */
     color: #fff;
@@ -411,8 +414,8 @@ import portrait from "../assets/janet-portrait.jpg";
     padding: 2.2cqw 3.4cqw;
   }
   .stk-cofounder {
-    left: 23%;
-    top: 17%;
+    left: 25.79%;
+    top: 30.17%;
     transform: rotate(-10deg);
     background: #d0377d; /* magenta, as in the first version */
     color: #fff;
@@ -420,8 +423,8 @@ import portrait from "../assets/janet-portrait.jpg";
     padding: 2.2cqw 4cqw;
   }
   .stk-marketer {
-    left: 84.5%;
-    top: 52%;
+    left: 88.31%;
+    top: 50.51%;
     transform: rotate(-7deg);
     background: #8e44ec;
     color: #fff;
@@ -429,8 +432,8 @@ import portrait from "../assets/janet-portrait.jpg";
     padding: 2cqw 3.2cqw;
   }
   .stk-ai {
-    left: 77%;
-    top: 16.5%;
+    left: 71.66%;
+    top: 22.51%;
     transform: rotate(6deg);
     background: #2563d9; /* a deep blue, as strong as the other three, so no one sticker jumps out */
     color: #fff;
@@ -439,8 +442,8 @@ import portrait from "../assets/janet-portrait.jpg";
   }
 
   .stk-saas {
-    left: 52.5%;
-    top: 87%;
+    left: 66.62%;
+    top: 78.44%;
     transform: rotate(-3deg);
     background: #0e7a8b; /* deep teal, a darker shade of the site's cyan, so the white text reads like on the others */
     color: #fff;
@@ -1469,16 +1472,10 @@ import portrait from "../assets/janet-portrait.jpg";
     .hero h1 {
       font-size: min(6vw, 86px); /* a little bigger on a computer */
     }
-    /* A bigger pile, with the stickers close around the photo as on phones; the photo itself 15% smaller, still in
-       the middle of the stickers */
+    /* A bigger pile on a computer */
     .pile {
       max-width: 540px;
       margin-top: 24px;
-    }
-    .pile :global(.pile-portrait) {
-      width: 42.5%;
-      left: 28.75%;
-      top: 17.5%;
     }
   }
   /* One story at a time, in a centred reading column, so there's one thing to look at as you scroll */
