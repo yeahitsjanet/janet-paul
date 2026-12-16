@@ -122,6 +122,11 @@
   margin-top: -8px;
   margin-bottom: 16px;
 }
+/* The lesson in pink highlight is the last line of every story: twice the usual room above it (48px), so it reads
+   as the ending, not as one more line of the story */
+.cs-story > .cs-p:last-child:has(.cs-mark) {
+  margin-top: 24px;
+}
 /* Ticked lists: each tick sits in a small yellow sticker box, with the same black outline and hard shadow as the
    buttons (repositioning: where the message went; meta-ads: what we fixed) */
 .cs-ticks {
@@ -222,6 +227,7 @@
 /* "Next story" card */
 /* "Next story": a small grey label, then the story's short title in bold with the hand-drawn cyan line under it */
 .cs-next-link {
+  margin-top: 32px; /* more room after the story's last line (104px in all), so the next story reads as separate */
   align-self: flex-start;
   display: flex;
   flex-direction: column;
