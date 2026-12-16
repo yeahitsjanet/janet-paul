@@ -140,7 +140,8 @@ svg {
 .case-card:hover .rough-annotation,
 .cs-next-link:hover .rough-annotation,
 .cs-card-link:hover .rough-annotation,
-.rp-shot-link:hover .rough-annotation {
+.rp-shot-link:hover .rough-annotation,
+.cs-text-link:hover .rough-annotation {
   filter: brightness(0.75);
 }
 

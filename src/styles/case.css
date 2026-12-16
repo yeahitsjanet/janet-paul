@@ -376,6 +376,13 @@
   color: #a3114e;
   background: inherit; /* the card's own colour */
 }
+/* A link on its own in the story text (no preview card): the same deep pink and hand-drawn cyan underline as the
+   cards' "Read the…" labels */
+.cs-text-link {
+  font-weight: 600;
+  color: #a3114e;
+  text-decoration: none;
+}
 /* A dark card (like a blog on black): the pink is a lighter shade of the same pink so it stays easy to read */
 .cs-card-link--dark {
   background: #1d1d1d;

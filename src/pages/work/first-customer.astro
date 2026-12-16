@@ -1,7 +1,8 @@
 ---
 // One story, told once, top to bottom, in the same style as the repositioning story: plain text, collapsed previews
-// of the LinkedIn post, the blog post and the case study (each rebuilt as real text in its own look, showing only its
-// opening lines, and each linking to the real thing), a handwritten quote, and the lesson in pink highlight.
+// of the LinkedIn post and the blog post (each rebuilt as real text in its own look, showing only its opening lines,
+// and each linking to the real thing), a handwritten quote, a plain link to the case study, and the lesson in pink
+// highlight.
 import CaseLayout from "../../layouts/CaseLayout.astro";
 ---
 
@@ -18,8 +19,11 @@ import CaseLayout from "../../layouts/CaseLayout.astro";
   }}
 >
   <article class="cs-story">
-    <p class="cs-p">She never saw an ad or a cold email from us.</p>
-    <p class="cs-p">She read a LinkedIn post I'd written about an improv course I took.</p>
+    <p class="cs-p">
+      I froze on a call with a potential advisor.<br />I was lost for words, and my fear of looking stupid was holding me
+      back.
+    </p>
+    <p class="cs-p">So I wrote about it, and about an improv course I took.</p>
 
     <figure class="cs-card cs-aside">
       <a href="https://lnkd.in/p/dWCJaxDv" target="_blank" rel="noopener" class="cs-card-link" data-track-outbound="LinkedIn post: improv course at The Courtyard Playhouse">
@@ -42,7 +46,10 @@ import CaseLayout from "../../layouts/CaseLayout.astro";
 
     <p class="cs-hand hand-font fc-quote">“I just love how you word it. A fresh perspective and style.”</p>
 
-    <p class="cs-p">She asked me to turn it into a blog post for their site. I sent it over, and mentioned Workcraft.</p>
+    <p class="cs-p">
+      She asked me to turn it into a blog post for their site.<br />So I did, and when I sent it over, I mentioned
+      Workcraft.
+    </p>
 
     <figure class="cs-card cs-aside">
       <a
@@ -68,35 +75,27 @@ import CaseLayout from "../../layouts/CaseLayout.astro";
       </a>
     </figure>
 
-    <p class="cs-p">2 weeks later, she wrote back.</p>
     <p class="cs-p">
-      They were hiring for a few roles, and she wanted to check out what we had to offer.
+      2 weeks later, I'm at dinner with a friend in Dubai Mall when her email pops up.<br />They're hiring for a few
+      roles, and she wants to see what we offer.
     </p>
-    <p class="cs-p">I never pitched her.<br />She came to us.</p>
+    <p class="cs-p">I never pitched her.<br />On that call, I couldn't find the words.<br />In the end, I didn't need them.</p>
 
     <p class="cs-p">
       She became our first customer, set up her own jobs, and has hired for about 14 roles with us, without ever leaving.
     </p>
 
-    <p class="cs-p">Then I turned their story into our case study, so it could do the same for the next customer.</p>
-
-    <figure class="cs-card cs-aside">
-      <a href="https://workcraft.ai/customers/courtyard-playhouse?utm_source=janetpaul&utm_medium=website&utm_campaign=portfolio&utm_content=first-customer-story" target="_blank" rel="noopener" class="cs-card-link" data-track-outbound="Workcraft case study: The Courtyard Playhouse">
-        <span
-          class="cs-card-text cs-card-wc"
-          role="img"
-          aria-label="The Courtyard Playhouse case study on Workcraft's website: '3 months in, their top candidate took another offer. The next time, they filled the role in 18 days.'"
-        >
-          <span class="cs-card-wc-head">3 months in, their top candidate took another offer.</span>
-          <span class="cs-card-wc-head">The next time, they filled the role in 18 days.</span>
-          <span class="cs-card-wc-sub cs-card-under"
-            >How a Dubai theatre with no HR person hires on its own (with no recruiter fees and no monthly bill).</span
-          >
-        </span>
-        <span class="cs-card-more" aria-hidden="true"><span data-rough="underline">Read the case study ↗</span></span>
-        <span class="visually-hidden"> (opens in a new tab)</span>
-      </a>
-    </figure>
+    <!-- The case study, as a link only (no preview card) -->
+    <p class="cs-p">
+      <a
+        href="https://workcraft.ai/customers/courtyard-playhouse?utm_source=janetpaul&utm_medium=website&utm_campaign=portfolio&utm_content=first-customer-story"
+        target="_blank"
+        rel="noopener"
+        class="cs-text-link"
+        data-track-outbound="Workcraft case study: The Courtyard Playhouse"
+        ><span data-rough="underline">Read the case study ↗</span><span class="visually-hidden"> (opens in a new tab)</span></a
+      >
+    </p>
 
     <p class="cs-p"><mark class="cs-mark" data-rough="highlight" data-rough-color="#ffdcc2">Good writing can sell before you ever pitch.</mark></p>
   </article>
@@ -107,7 +106,7 @@ import CaseLayout from "../../layouts/CaseLayout.astro";
   .fc-quote {
     text-wrap: balance;
   }
-  /* The three previews (LinkedIn post, blog post, case study) use the shared link cards in case.css (.cs-card). Below
+  /* The two previews (LinkedIn post, blog post) use the shared link cards in case.css (.cs-card). Below
      is only what's particular to each one */
 
   /* LinkedIn: the first two lines of the post, each on one line, in LinkedIn's font */
