@@ -5,6 +5,9 @@ import PostHog from "../components/posthog.astro";
 interface Props {
   title: string;
   description: string;
+  /** The words under the picture when the page is shared as a link (WhatsApp, LinkedIn, iMessage). Defaults to the
+   *  search description; set it when that would repeat what the preview picture already says */
+  shareDescription?: string;
   background?: string;
   /** Colour around the page (overscroll). Defaults to the page background. */
   edge?: string;
@@ -18,6 +21,7 @@ interface Props {
 const {
   title,
   description,
+  shareDescription = description,
   background = "#FCFCFC",
   edge = background,
   theme = edge,
@@ -41,7 +45,7 @@ const canonical = new URL(Astro.url.pathname.replace(/(.)\/$/, "$1"), Astro.site
     <meta name="theme-color" content={theme} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={shareDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="Janet Paul" />
     <meta property="og:image" content={imageUrl} />
