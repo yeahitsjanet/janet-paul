@@ -31,10 +31,16 @@ import workcraftHomeWide from "../../assets/workcraft-home-desktop.png";
     <p class="cs-p">
       We were sure we'd got it right this time. I'd spoken to about 50 people who hire.
     </p>
-    <p class="cs-p rp-wrong">
-      We were wrong.<br />
-      It led to more questions than understanding.
+    <p class="cs-p">
+      Then a visitor from China stops at our booth with one of his team.<br />
+      He reads our new line and asks:
     </p>
+    <p class="cs-hand hand-font rp-quote">“Okay, if we don't look at the resume, then who does?”</p>
+    <p class="cs-p">
+      I know what he means. I just can't explain it.<br />
+      It takes 10 minutes just to explain what Workcraft does.
+    </p>
+    <p class="cs-p rp-before-face">That's when I start to think the problem is the line.</p>
     <p class="rp-emoji cs-aside" aria-hidden="true">😕</p>
     <p class="cs-p">So we went back to the drawing board.</p>
     <p class="cs-p">This time, 3 things shaped what we said:</p>
@@ -104,6 +110,10 @@ import workcraftHomeWide from "../../assets/workcraft-home-desktop.png";
 <style>
   /* The story column, its spacing, the handwritten lines and the pink highlight are shared with the other stories (case.css) */
   /* A big confused face, set as a picture in the story rather than part of the sentence */
+  /* The visitor's question, in handwriting like the other quotes, with even line lengths when it wraps */
+  .rp-quote {
+    text-wrap: balance;
+  }
   .rp-emoji {
     align-self: center; /* only as wide as the face, so the tilt stays small */
     font-size: 56px;
@@ -210,7 +220,8 @@ import workcraftHomeWide from "../../assets/workcraft-home-desktop.png";
   }
 
   @media (max-width: 640px) {
-    /* The confused face sits to the right, tucked up beside the end of "…than understanding.", so it doesn't add a big gap */
+    /* The confused face sits to the right, tucked up beside the end of "…the problem is the line.", so it doesn't add a big
+       gap */
     .cs-story > .rp-emoji {
       align-self: flex-end;
       margin-right: 12px;
@@ -218,7 +229,7 @@ import workcraftHomeWide from "../../assets/workcraft-home-desktop.png";
       margin-bottom: -10px;
     }
     /* Keep the words of that paragraph clear of the face, at any phone width */
-    .rp-wrong {
+    .rp-before-face {
       padding-right: 80px;
     }
   }
