@@ -212,8 +212,8 @@
   /* The "Next story" title gets taller lines, so the line under its first line doesn't touch the second */
   .cs-next-link .cs-next-title {
     line-height: 1.6;
-    /* a touch smaller on the narrowest phones, so "never saw an ad or a cold email" stays on one line */
-    font-size: min(22px, calc((100vw - 48px) / 14.4));
+    /* a touch smaller on the narrowest phones, so "came from something I wrote" stays on one line */
+    font-size: min(22px, calc((100vw - 48px) / 13.4));
   }
   /* Phones: the handwritten lines sit centred on the screen */
   .cs-hand {
