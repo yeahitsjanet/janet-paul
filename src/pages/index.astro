@@ -34,9 +34,9 @@ import portrait from "../assets/janet-portrait.jpg";
           />
           <ul class="pile-stickers" aria-label="About me">
             <li class="stk stk-accountant">ex-accountant</li>
+            <li class="stk stk-ai">builds with AI</li>
             <li class="stk stk-cofounder">co-founder</li>
             <li class="stk stk-marketer">marketer</li>
-            <li class="stk stk-ai">builds with AI</li>
             <li class="stk stk-saas">self-serve SaaS</li>
           </ul>
         </div>
@@ -355,8 +355,8 @@ import portrait from "../assets/janet-portrait.jpg";
     color: #5e4b8b; /* soft purple: a lighter version of the headline's purple, so the two read as one block */
   }
 
-  /* Sticker pile: everything sized in container units so it scales together. Four stickers, one near each corner of
-     the photo, and a fifth under it, each in its own colour from the site's palette */
+  /* Sticker pile: everything sized in container units so it scales together. Five stickers spaced
+     evenly around the photo (two above, one either side, one below), each in its own colour from the site's palette */
   .pile {
     flex: 1 1 340px;
     max-width: 480px;
@@ -397,10 +397,11 @@ import portrait from "../assets/janet-portrait.jpg";
     line-height: 1.05;
     white-space: nowrap;
     box-sizing: border-box;
+    translate: -50% -50%; /* left and top place each sticker's centre, so the gaps stay even whatever its length */
   }
   .stk-accountant {
-    left: 2%;
-    top: 12%;
+    left: 22%;
+    top: 18%;
     transform: rotate(-12deg);
     background: #c0550a; /* orange, a shade darker than #D9600B so the white text passes contrast */
     color: #fff;
@@ -408,8 +409,8 @@ import portrait from "../assets/janet-portrait.jpg";
     padding: 2.2cqw 3.4cqw;
   }
   .stk-cofounder {
-    left: 64%;
-    top: 6%;
+    left: 17.5%;
+    top: 56%;
     transform: rotate(10deg);
     background: #d0377d; /* magenta, as in the first version */
     color: #fff;
@@ -417,8 +418,8 @@ import portrait from "../assets/janet-portrait.jpg";
     padding: 2.2cqw 4cqw;
   }
   .stk-marketer {
-    left: 68%;
-    top: 64%;
+    left: 84.5%;
+    top: 53%;
     transform: rotate(-7deg);
     background: #8e44ec;
     color: #fff;
@@ -426,8 +427,8 @@ import portrait from "../assets/janet-portrait.jpg";
     padding: 2cqw 3.2cqw;
   }
   .stk-ai {
-    left: 0%;
-    top: 70%;
+    left: 77%;
+    top: 17%;
     transform: rotate(5deg);
     background: #2563d9; /* a deep blue, as strong as the other three, so no one sticker jumps out */
     color: #fff;
@@ -436,7 +437,7 @@ import portrait from "../assets/janet-portrait.jpg";
   }
 
   .stk-saas {
-    left: 27%;
+    left: 50%;
     top: 86%;
     transform: rotate(-3deg);
     background: #ffd23f; /* the site's yellow, with dark text so it reads easily */
@@ -1207,9 +1208,9 @@ import portrait from "../assets/janet-portrait.jpg";
     animation: sticker-land 480ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
   }
   .stk-accountant { animation-delay: 150ms; }
-  .stk-cofounder { animation-delay: 240ms; }
-  .stk-marketer { animation-delay: 330ms; }
-  .stk-ai { animation-delay: 420ms; }
+  .stk-ai { animation-delay: 240ms; }
+  .stk-cofounder { animation-delay: 330ms; }
+  .stk-marketer { animation-delay: 420ms; }
   .stk-saas { animation-delay: 510ms; }
   /* The hand waves twice 1.5 seconds after the page opens, pivoting at the wrist, then stays still */
   .hero-wave {
@@ -1246,13 +1247,13 @@ import portrait from "../assets/janet-portrait.jpg";
   @keyframes sticker-land {
     from {
       opacity: 0;
-      translate: 0 -24px;
+      translate: -50% calc(-50% - 24px);
       scale: 1.3;
       rotate: -10deg;
     }
     to {
       opacity: 1;
-      translate: 0 0;
+      translate: -50% -50%;
       scale: 1;
       rotate: 0deg;
     }
