@@ -218,6 +218,15 @@ import workcraftHomeWide from "../../assets/workcraft-home-desktop.png";
     grid-auto-flow: column;
     gap: 10px 48px;
   }
+  /* The smallest phones (320–359px wide): the two columns sit closer, so "cold emails" isn't cut off at the edge */
+  @media (max-width: 359px) {
+    .rp-ticks {
+      column-gap: 16px;
+    }
+    .rp-ticks li {
+      gap: 10px;
+    }
+  }
 
   @media (max-width: 640px) {
     /* The confused face sits to the right, tucked up beside the end of "…the problem is the line.", so it doesn't add a big
