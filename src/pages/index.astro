@@ -1302,9 +1302,22 @@ import portrait from "../assets/janet-portrait.jpg";
     .pile {
       order: 2;
       flex: none; /* in the stacked phone layout the desktop flex size would set the height, not the width */
-      max-width: 312px;
+      max-width: 340px;
       margin: 16px auto 0; /* more room before the photo and stickers */
+      aspect-ratio: 10 / 8.65;
     }
+    /* Phones: a bigger photo (about 148px wide on most phones), still centred and with the same clear gap all round.
+       The stickers keep their places, with ex-accountant tucked a little lower so everything fits across the screen */
+    .pile :global(.pile-portrait) {
+      left: 28.25%;
+      top: 19.94%;
+      width: 43.5%;
+    }
+    .stk-cofounder { left: 23.7%; top: 15.73%; }
+    .stk-ai { left: 74.79%; top: 13.25%; }
+    .stk-marketer { left: 88.38%; top: 48.97%; }
+    .stk-saas { left: 60.87%; top: 79.62%; }
+    .stk-accountant { left: 18.37%; top: 73.66%; }
     .hero-hi {
       margin: 0 0 -6px; /* sits close above the headline, as on desktop */
       transform-origin: center;
