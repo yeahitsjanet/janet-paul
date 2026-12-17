@@ -127,20 +127,18 @@ const ads = [
       <p class="ma-drop-for">for ~$275</p>
     </div>
 
+    <p class="cs-p">So I watch all 4 in our session replays, and email each of them.</p>
+
     <p class="cs-p">
-      So I watch the sign-ups in our session replays.<br />
-      One by one, they pause at the box for their company name.<br />
-      Some aren't sure what to type. Some aren't sure what the role is.
+      One writes back: <q class="hand-font ma-said">Not hiring. Looking for remote work.</q><br />
+      One has no company yet. She types a company name, deletes it, and leaves.<br />
+      One leaves on that same screen. (Weeks later, I spot something in her replay: our own company name box had shown
+      her an error. We've since fixed it.)<br />
+      And one, our real buyer, spends half an hour setting up a job on her phone, reaches the publish button, and stops.
     </p>
 
     <p class="cs-p">
-      I email one of them to ask what role they're hiring for.<br />
-      They write back:
-    </p>
-    <p class="cs-hand hand-font ma-quote">“I'm looking for a job.”</p>
-
-    <p class="cs-p">
-      The ads are reaching curious people, not people with a role to fill.<br />
+      The ads are mostly reaching curious people, not people with a role to fill.<br />
       More money won't change that, so I stop on day 6.
     </p>
 
@@ -285,6 +283,14 @@ const ads = [
     .cs-story > .ma-think {
       align-self: center;
     }
+  }
+  /* "Not hiring. Looking for remote work.": the reply sits inside its line, so the four "One..." lines stay together,
+     but in the same handwriting and blue as the other quotes, a little bigger than the text around it */
+  .ma-said {
+    quotes: "“" "”";
+    font-size: 1.3em;
+    line-height: 1;
+    color: #1e4ea6;
   }
   /* "What we made instead": a small heading after the story, with the three cards under it */
   .ma-made {
