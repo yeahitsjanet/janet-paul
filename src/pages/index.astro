@@ -356,23 +356,24 @@ import portrait from "../assets/janet-portrait.jpg";
 
   /* Sticker pile: everything sized in container units so it scales together. Five stickers around
      the photo, most impressive at the top: co-founder and builds with AI above, ex-accountant and marketer either side,
-     self-serve SaaS below. Placed (by measurement) so each one overlaps the photo's edge by the same amount and has the
-     same gap to its neighbours. Each in its own strong colour with white text */
+     self-serve SaaS below. The photo is centred under the headline, and every sticker keeps the same clear gap from it
+     (about 10px on a phone, 17px on a computer), so the photo has room to breathe. Each in its own strong colour with
+     white text */
   .pile {
     flex: 1 1 340px;
     max-width: 480px;
     width: 100%;
-    aspect-ratio: 10 / 8.4;
+    aspect-ratio: 10 / 8.8;
     position: relative;
     container-type: inline-size;
   }
   .pile :global(.pile-portrait) {
     position: absolute;
-    /* the same size at every width, so the stickers can sit evenly around it; the photo and stickers together are
-       centred in the pile */
-    left: 34.45%;
-    top: 24.58%;
-    width: 42.5%;
+    /* the same size at every width, so the stickers can sit evenly around it; centred in the pile, so it lines up
+       with the headline above */
+    left: 30%;
+    top: 19.32%;
+    width: 40%;
     height: auto;
     aspect-ratio: 1 / 1;
     object-fit: cover;
@@ -395,7 +396,7 @@ import portrait from "../assets/janet-portrait.jpg";
     position: absolute;
     border: 0.8cqw solid #fff; /* a white sticker edge you can see */
     box-shadow: 0 0.4cqw 1cqw rgba(0, 0, 0, 0.14); /* the same soft shadow as the photo sticker */
-    font-size: 4.4cqw; /* every sticker has the same text size */
+    font-size: 3.96cqw; /* every sticker has the same text size */
     font-weight: 700;
     line-height: 1.05;
     white-space: nowrap;
@@ -403,50 +404,50 @@ import portrait from "../assets/janet-portrait.jpg";
     translate: -50% -50%; /* left and top place each sticker's centre, so the gaps stay even whatever its length */
   }
   .stk-accountant {
-    left: 17.77%;
-    top: 60.09%;
+    left: 11.33%;
+    top: 59.8%;
     transform: rotate(6deg);
     background: #c0550a; /* orange, a shade darker than #D9600B so the white text passes contrast */
     color: #fff;
-    border-radius: 2cqw;
-    padding: 2.2cqw 3.4cqw;
+    border-radius: 1.8cqw;
+    padding: 1.98cqw 3.06cqw;
   }
   .stk-cofounder {
-    left: 25.79%;
-    top: 30.17%;
+    left: 26.13%;
+    top: 13.96%;
     transform: rotate(-10deg);
     background: #d0377d; /* magenta, as in the first version */
     color: #fff;
     border-radius: 999px;
-    padding: 2.2cqw 4cqw;
+    padding: 1.98cqw 3.6cqw;
   }
   .stk-marketer {
-    left: 88.31%;
-    top: 50.51%;
+    left: 86.74%;
+    top: 47.91%;
     transform: rotate(-7deg);
     background: #8e44ec;
     color: #fff;
-    border-radius: 2cqw;
-    padding: 2cqw 3.2cqw;
+    border-radius: 1.8cqw;
+    padding: 1.8cqw 2.88cqw;
   }
   .stk-ai {
-    left: 71.66%;
-    top: 22.51%;
+    left: 74.97%;
+    top: 12.66%;
     transform: rotate(6deg);
     background: #2563d9; /* a deep blue, as strong as the other three, so no one sticker jumps out */
     color: #fff;
     border-radius: 999px;
-    padding: 2.2cqw 4cqw;
+    padding: 1.98cqw 3.6cqw;
   }
 
   .stk-saas {
-    left: 66.62%;
-    top: 78.44%;
+    left: 54.03%;
+    top: 74.63%;
     transform: rotate(-3deg);
     background: #0e7a8b; /* deep teal, a darker shade of the site's cyan, so the white text reads like on the others */
     color: #fff;
-    border-radius: 2cqw;
-    padding: 2.2cqw 3.4cqw;
+    border-radius: 1.8cqw;
+    padding: 1.98cqw 3.06cqw;
   }
 
   /* ---------- 2. Stories: two columns on desktop, one on a phone ---------- */
