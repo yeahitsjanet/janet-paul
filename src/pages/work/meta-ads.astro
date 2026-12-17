@@ -129,25 +129,25 @@ const ads = [
 
     <p class="cs-p">So I watch all 4 in our session replays, and email each of them.</p>
 
-    <p class="cs-p">
-      One writes back:
+    <p class="cs-p ma-who">
+      <span class="ma-who-e" aria-hidden="true">✉️</span>One writes back:
       <q class="hand-font ma-said">Not hiring. Looking for remote work.</q>
     </p>
 
-    <p class="cs-p">
-      One has no company yet.<br />
+    <p class="cs-p ma-who">
+      <span class="ma-who-e" aria-hidden="true">🤷‍♀️</span>One has no company yet.<br />
       She types a company name, deletes it, and leaves.
     </p>
 
-    <p class="cs-p">
-      One leaves on that same screen.<br />
+    <p class="cs-p ma-who">
+      <span class="ma-who-e" aria-hidden="true">⚠️</span>One leaves on that same screen.<br />
       (Weeks later, I spot something in her replay: our own company name box had shown her an error. We've since fixed
       it.)
     </p>
 
-    <p class="cs-p">
-      And one, our real buyer, spends half an hour setting up a job on her phone,<br />
-      reaches the publish button, and stops.
+    <p class="cs-p ma-who">
+      <span class="ma-who-e" aria-hidden="true">🛑</span>And one, our real buyer, spends half an hour setting up a job on her phone, reaches the publish button, and
+      stops.
     </p>
 
     <p class="cs-p">
@@ -304,9 +304,23 @@ const ads = [
     margin-top: 18px; /* a clear gap under "One writes back:", a little less than between paragraphs, so the two still
                          read together */
     quotes: "“" "”";
+    text-wrap: balance; /* no word left alone on the second line */
     font-size: 1.3em;
-    line-height: 1;
+    line-height: 1.15;
     color: #c0550a; /* orange, as on the ex-accountant sticker, so it stands apart from the blue tally above */
+  }
+  /* The four people from the replays: an emoji beside each one's paragraph (the email, the shrug, the error, the stop),
+     like a picture list, so the four short paragraphs don't read as one block of text */
+  .ma-who {
+    position: relative;
+    padding-left: 46px;
+  }
+  .ma-who-e {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 28px;
+    line-height: 1;
   }
   /* "What we made instead": a small heading after the story, with the three cards under it */
   .ma-made {
