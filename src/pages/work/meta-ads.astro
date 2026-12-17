@@ -130,7 +130,7 @@ const ads = [
     <p class="cs-p">So I watch all 4 in our session replays, and email each of them.</p>
 
     <p class="cs-p">
-      One writes back:<br />
+      One writes back:
       <q class="hand-font ma-said">Not hiring. Looking for remote work.</q>
     </p>
 
@@ -300,6 +300,9 @@ const ads = [
   /* "Not hiring. Looking for remote work.": the reply on its own line under "One writes back:", in the handwriting of
      the other quotes, a little bigger than the text around it, in orange */
   .ma-said {
+    display: block;
+    margin-top: 18px; /* a clear gap under "One writes back:", a little less than between paragraphs, so the two still
+                         read together */
     quotes: "“" "”";
     font-size: 1.3em;
     line-height: 1;
