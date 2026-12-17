@@ -195,34 +195,25 @@ import portrait from "../assets/janet-portrait.jpg";
           <h2 id="nb-heading" class="nb-h">Marketing <span class="squig">notebook</span></h2>
           <p class="nb-sub">A running list of ideas I've borrowed, and how they worked.</p>
         </div>
-        <!-- Each card opens the notebook on its area (Onboarding, Positioning, Outreach) -->
+        <!-- Each card opens the notebook on its area (Onboarding, Positioning, Copywriting) -->
         <div class="nb-grid">
           <a href="/notebook#onboarding" class="nb-card nb-card-link" style="--tilt: -0.6deg">
             <span class="nb-tag" style="background: #27825C">Onboarding</span>
             <h3 class="nb-title">The labour illusion</h3>
-            <p class="nb-line">
-              For the bigger steps that take time, Workcraft shows what it's doing instead of a plain loader. Users see the
-              work being done and understand the value of what they get.
-            </p>
+            <p class="nb-line">When software is too fast, people think nothing happened.</p>
             <LearntFrom source="HubSpot case study (Growth.Design)" />
           </a>
           <a href="/notebook#positioning" class="nb-card nb-card-link" style="--tilt: 0.5deg">
             <span class="nb-tag" style="background: #8E44EC">Positioning</span>
             <h3 class="nb-title">Keep AI in the background</h3>
-            <p class="nb-line">
-              Most hiring tools lead with AI. I kept it in the background (“AI helps. You decide.”) and led with what the
-              buyer gets.
-            </p>
+            <p class="nb-line">AI grabs attention. The real pain is what makes buyers act.</p>
             <LearntFrom source="*Obviously Awesome* (April Dunford)" />
           </a>
-          <a href="/notebook#outreach" class="nb-card nb-card-link" style="--tilt: -0.4deg">
-            <span class="nb-tag" style="background: #AA621C">Outreach</span>
-            <h3 class="nb-title">Effort people can't fake builds trust</h3>
-            <p class="nb-line">
-              Ads from a business nobody knows are easy to ignore. So I personally emailed everyone who signed up from our
-              ads, and ran our webinar with no sales pitch.
-            </p>
-            <LearntFrom source="*Alchemy* (Rory Sutherland)" />
+          <a href="/notebook#copywriting" class="nb-card nb-card-link" style="--tilt: -0.4deg">
+            <span class="nb-tag" style="background: #2E6DE9">Copywriting</span>
+            <h3 class="nb-title">Offer, don't ask</h3>
+            <p class="nb-line">People say yes to an offer more easily than to an ask.</p>
+            <LearntFrom source="Too Good To Go case study (Growth.Design)" />
           </a>
         </div>
         <a href="/notebook" class="nb-more">See my full notebook</a>
@@ -1343,7 +1334,7 @@ import portrait from "../assets/janet-portrait.jpg";
     }
   }
   /* The notebook is a quick aside, not the main event. On every screen its three cards are three lines on one notebook
-     page (its coloured tag and the idea's title, each opening the notebook on its area) */
+     page (its coloured tag, the idea's title and one short line, each opening the notebook on its area) */
   .nb-grid {
     display: flex;
     flex-direction: column;
@@ -1389,7 +1380,14 @@ import portrait from "../assets/janet-portrait.jpg";
     line-height: 1;
     color: #9a9a9a;
   }
-  .nb-grid .nb-line,
+  /* Under each title, one short line saying what the idea is: smaller and grey, so the title still stands out */
+  .nb-grid .nb-line {
+    margin-top: -4px;
+    font-size: 15px;
+    line-height: 1.45;
+    font-weight: 400;
+    color: #555;
+  }
   .nb-grid :global(.nb-src) {
     display: none;
   }
