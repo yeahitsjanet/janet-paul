@@ -195,31 +195,34 @@ import portrait from "../assets/janet-portrait.jpg";
           <h2 id="nb-heading" class="nb-h">Marketing <span class="squig">notebook</span></h2>
           <p class="nb-sub">A running list of ideas I've borrowed, and how they worked.</p>
         </div>
-        <!-- Each card opens the notebook on its area (Positioning, Copywriting, Onboarding) -->
+        <!-- Each card opens the notebook on its area (Onboarding, Positioning, Outreach) -->
         <div class="nb-grid">
-          <a href="/notebook#positioning" class="nb-card nb-card-link" style="--tilt: -0.6deg">
+          <a href="/notebook#onboarding" class="nb-card nb-card-link" style="--tilt: -0.6deg">
+            <span class="nb-tag" style="background: #27825C">Onboarding</span>
+            <h3 class="nb-title">The labour illusion</h3>
+            <p class="nb-line">
+              For the bigger steps that take time, Workcraft shows what it's doing instead of a plain loader. Users see the
+              work being done and understand the value of what they get.
+            </p>
+            <LearntFrom source="HubSpot case study (Growth.Design)" />
+          </a>
+          <a href="/notebook#positioning" class="nb-card nb-card-link" style="--tilt: 0.5deg">
             <span class="nb-tag" style="background: #8E44EC">Positioning</span>
-            <h3 class="nb-title">Pick a category that sets the right expectations</h3>
-            <p class="nb-line">Changed how Workcraft is described, from “AI hiring assistant” to “<span class="nowrap">pay-per-job</span> hiring software”.</p>
+            <h3 class="nb-title">Keep AI in the background</h3>
+            <p class="nb-line">
+              Most hiring tools lead with AI. I kept it in the background (“AI helps. You decide.”) and led with what the
+              buyer gets.
+            </p>
             <LearntFrom source="*Obviously Awesome* (April Dunford)" />
           </a>
-          <a href="/notebook#copywriting" class="nb-card nb-card-link" style="--tilt: 0.5deg">
-            <span class="nb-tag" style="background: #2E6DE9">Copywriting</span>
-            <h3 class="nb-title">Lead with the pain buyers already feel</h3>
+          <a href="/notebook#outreach" class="nb-card nb-card-link" style="--tilt: -0.4deg">
+            <span class="nb-tag" style="background: #AA621C">Outreach</span>
+            <h3 class="nb-title">Effort people can't fake builds trust</h3>
             <p class="nb-line">
-              Our cold emails used to open with AI. Now they open with the problem: “It's not easy to find the right people,
-              especially when hiring is one more thing on your plate.”
+              Ads from a business nobody knows are easy to ignore. So I personally emailed everyone who signed up from our
+              ads, and ran our webinar with no sales pitch.
             </p>
             <LearntFrom source="*Alchemy* (Rory Sutherland)" />
-          </a>
-          <a href="/notebook#onboarding" class="nb-card nb-card-link" style="--tilt: -0.4deg">
-            <span class="nb-tag" style="background: #27825C">Onboarding</span>
-            <h3 class="nb-title">Progressive disclosure</h3>
-            <p class="nb-line">
-              Workcraft shows each feature only when it's needed. Interview scheduling appears when you're ready to interview,
-              and inviting teammates comes after you've created a job.
-            </p>
-            <LearntFrom source="Too Good To Go case study (Growth.Design)" />
           </a>
         </div>
         <a href="/notebook" class="nb-more">See my full notebook</a>
@@ -486,7 +489,6 @@ import portrait from "../assets/janet-portrait.jpg";
     font-size: 17px;
     line-height: 1.7;
     color: #444;
-    text-wrap: pretty; /* no short word left alone on a paragraph's last line on narrow phones */
   }
 
   /* Quote / note with a yellow left line */
