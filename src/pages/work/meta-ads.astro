@@ -10,7 +10,7 @@ import painPoem from "../../assets/ads/pain-poem.png";
 const ads = [
   {
     img: sideBySide,
-    alt: "Comparison ad, a table on a whiteboard headed 6 reasons why: Workcraft is better than DIY hiring. Two columns, Workcraft and DIY hiring. Shortlist time: minutes with Workcraft, hours DIY. Just review and approve, expert guidance, 1-click interview scheduling and less ghosting: ticked for Workcraft, crossed for DIY. Cost when not hiring: $0 for both.",
+    alt: "Comparison ad, a table on a whiteboard headed 6 reasons why: Workcraft is better than DIY hiring. 2 columns, Workcraft and DIY hiring. Shortlist time: minutes with Workcraft, hours DIY. Just review and approve, expert guidance, 1-click interview scheduling and less ghosting: ticked for Workcraft, crossed for DIY. Cost when not hiring: $0 for both.",
     name: "Comparison",
     stats: ["Meta gave it 4%\u00a0of\u00a0the\u00a0budget", "2 clicks"],
     // The caption carries on from the bottom of the ad: a lighter shade of the office floor under the whiteboard
@@ -28,7 +28,7 @@ const ads = [
   {
     img: painPoem,
     alt: "Pain story ad, a short poem on a dark background: tiny horror story (hiring without HR edition). You're hiring while covering for the person who left. Hundreds apply. Hamster wheel. Resume, interview, repeat. Finally, you find your top pick. She said yes, to someone else. True story.",
-    name: "Pain story",
+    name: "A pain story, told as a poem",
     stats: ["Meta gave it 82%\u00a0of\u00a0the\u00a0budget", "134 clicks", "6 shares", "6 saves"],
     // Zoomed in on the poem, so its small typewriter text is readable in the card
     zoom: 1.22,
@@ -44,7 +44,7 @@ const ads = [
   paper="blue"
   image="/og/meta-ads.jpg"
   heading="I stopped our ads on day 6, with half the budget left"
-  point="Lots of people clicked our ads, but almost nobody signed up. Most who did were job seekers or didn't have a company yet, not people with a role to fill, so I stopped on day 6."
+  point="Lots of people clicked our ads, but almost nobody signed up. The ads were mostly reaching curious people, not people with a role to fill, so I stopped on day 6."
   showPoint={false}
   next={{
     href: "/work/first-customer",
@@ -108,7 +108,15 @@ const ads = [
       }
     </ul>
 
-    <p class="cs-p">But only 4 people signed up. 1 was a real buyer, and she got as far as the publish button.</p>
+    <p class="cs-p">
+      Within days, Meta sent most of the budget to the poem.<br />
+      I thought,
+    </p>
+    <p class="cs-hand hand-font ma-quote ma-think">“Oh, okay, maybe this is something.”</p>
+
+    <p class="cs-p">It was our most popular ad, and it was the problem.</p>
+
+    <p class="cs-p">Only 4 people signed up. 1 was a real buyer, and she got as far as the publish button.</p>
 
     <div class="ma-drop cs-aside">
       <ul class="ma-drop-list">
@@ -119,16 +127,40 @@ const ads = [
       <p class="ma-drop-for">for ~$275</p>
     </div>
 
-    <p class="cs-p">
-      Most of the people who signed up were job seekers or didn't have a company yet, not people with a role to fill.<br />More
-      money wouldn't change who the ads reached, so I stopped on day 6.
+    <p class="cs-p">So I watch all 4 in our session replays, and email each of them.</p>
+
+    <p class="cs-p ma-who">
+      <span class="ma-who-e" aria-hidden="true">✉️</span>One writes back:
+      <q class="hand-font ma-said">Not hiring. Looking for remote work.</q>
     </p>
+
+    <p class="cs-p ma-who">
+      <span class="ma-who-e" aria-hidden="true">🤷‍♀️</span>One has no company yet.<br />
+      She types a company name, deletes it, and leaves.
+    </p>
+
+    <p class="cs-p ma-who">
+      <span class="ma-who-e" aria-hidden="true">⚠️</span>One leaves on that same screen.<br />
+      (Weeks later, I spot something in her replay: our own company name box had shown her an error. We've since fixed
+      it.)
+    </p>
+
+    <p class="cs-p ma-who">
+      <span class="ma-who-e" aria-hidden="true">🛑</span>And one, our real buyer, spends half an hour setting up a job on her phone, reaches the publish button, and
+      stops.
+    </p>
+
+    <p class="cs-p">
+      The ads are mostly reaching curious people, not people with a role to fill.<br />
+      More money won't change that, so I stop on day 6.
+    </p>
+
     <p class="cs-p">That left a bigger question: if ads didn't bring us the right people, what did?</p>
 
     <div
       class="ma-paths cs-aside"
       role="img"
-      aria-label="Two paths. Saw an ad, then scrolled past. Read our writing, then trusted us, then signed up."
+      aria-label="2 paths. Saw an ad, then scrolled past. Read our writing, then trusted us, then signed up."
     >
       <p class="ma-path">
         <span class="ma-chip ma-chip--ad">saw an ad</span>
@@ -145,80 +177,170 @@ const ads = [
     </div>
 
     <p class="cs-p">
-      The people who trust us had read our writing or spoken to us first. So we put the time into building trust instead:
+      The people who trusted us had read our writing or spoken to us first. So we put the time into building trust instead:
       our blog, videos and a webinar.
     </p>
-    <div class="ma-trust cs-aside">
-      <figure class="cs-card">
-        <a
-          href="https://workcraft.ai/blog/how-to-hire-for-free-with-ai-tools?utm_source=janetpaul&utm_medium=website&utm_campaign=portfolio&utm_content=ads-story"
-          target="_blank"
-          rel="noopener"
-          class="cs-card-link ma-card--wc"
-          data-track-outbound="Workcraft blog: how to hire for free with AI tools"
-        >
-          <span
-            class="cs-card-text cs-card-wc"
-            role="img"
-            aria-label="Workcraft's blog post 'How to hire for free with AI tools'"
-          >
-            <span class="ma-wc-label">Workcraft blog</span>
-            <span class="cs-card-wc-head">How to hire for free with AI tools</span>
-            <span class="cs-card-wc-sub cs-card-under"
-              >Work out what the job needs, shortlist the people worth meeting and book their interviews, all with free
-              tools and prompts you can copy and paste.</span
-            >
-          </span>
-          <span class="cs-card-more" aria-hidden="true"><span data-rough="underline">Read the blog post ↗</span></span>
-          <span class="visually-hidden"> (opens in a new tab)</span>
-        </a>
-      </figure>
-      <figure class="cs-card">
-        <a href="https://youtu.be/vvEswx37nBg" target="_blank" rel="noopener" class="cs-card-link cs-card-link--dark ma-card--yt" data-track-outbound="YouTube: Workcraft 80-second demo">
-          <span
-            class="cs-card-text cs-card-wc"
-            role="img"
-            aria-label="Workcraft's 80-second demo on YouTube: 'How to screen applicants without a recruiter or HR team'"
-          >
-            <span class="cs-card-wc-head">How to screen applicants without a recruiter or HR team</span>
-            <span class="ma-yt-by"><span class="ma-yt-mark"></span>Demo · 80 seconds</span>
-            <span class="cs-card-wc-sub cs-card-under"
-              >Shows what you see in Workcraft once applications come in.</span
-            >
-          </span>
-          <span class="cs-card-more" aria-hidden="true"><span data-rough="underline">Watch the video ↗</span></span>
-          <span class="visually-hidden"> (opens in a new tab)</span>
-        </a>
-      </figure>
-      <figure class="cs-card">
-        <a href="https://youtu.be/k2r7lryRe0M?t=141" target="_blank" rel="noopener" class="cs-card-link cs-card-link--dark ma-card--deck" data-track-outbound="YouTube: Workcraft webinar, how to hire with free tools">
-          <span
-            class="cs-card-text cs-card-wc"
-            role="img"
-            aria-label="Workcraft's 13-minute webinar on YouTube: 'How to hire with free tools'"
-          >
-            <span class="cs-card-wc-head">How to hire with free tools</span>
-            <span class="ma-yt-by"><span class="ma-yt-mark"></span>Webinar · 13 minutes</span>
-            <span class="cs-card-wc-sub cs-card-under"
-              >A walkthrough of hiring with three free tools: Claude, Tally and Cal.com.</span
-            >
-          </span>
-          <span class="cs-card-more" aria-hidden="true"><span data-rough="underline">Watch the webinar ↗</span></span>
-          <span class="visually-hidden"> (opens in a new tab)</span>
-        </a>
-      </figure>
-    </div>
+
     <p class="cs-p">
-      The other 2 ads barely ran, so I never learnt if they could work. Next time, each ad gets its own budget.
+      I'd got swept up in the most popular ad, and the other 2 barely ran, so I never learnt if they could work.<br />
+      Next time, each ad gets its own budget.
     </p>
 
     <p class="cs-p">
       <mark class="cs-mark" data-rough="highlight" data-rough-color="#ffdcc2">Deciding what failure looks like before you spend is what lets you stop early.</mark>
     </p>
   </article>
+
+  <!-- After the story's last line: what we made instead of ads, under its own small heading -->
+  <section class="ma-made" aria-labelledby="ma-made-h">
+    <h2 id="ma-made-h" class="ma-made-h">What we made instead</h2>
+      <div class="ma-trust">
+        <figure class="cs-card">
+          <a
+            href="https://workcraft.ai/blog/how-to-hire-for-free-with-ai-tools?utm_source=janetpaul&utm_medium=website&utm_campaign=portfolio&utm_content=ads-story"
+            target="_blank"
+            rel="noopener"
+            class="cs-card-link ma-card--wc"
+            data-track-outbound="Workcraft blog: how to hire for free with AI tools"
+          >
+            <span
+              class="cs-card-text cs-card-wc"
+              role="img"
+              aria-label="Workcraft's blog post 'How to hire for free with AI tools'"
+            >
+              <span class="ma-wc-label">Workcraft blog</span>
+              <span class="cs-card-wc-head">How to hire for free with AI tools</span>
+              <span class="cs-card-wc-sub cs-card-under"
+                >Work out what the job needs, shortlist the people worth meeting and book their interviews, all with free
+                tools and prompts you can copy and paste.</span
+              >
+            </span>
+            <span class="cs-card-more" aria-hidden="true"><span data-rough="underline">Read the blog post ↗</span></span>
+            <span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        </figure>
+        <figure class="cs-card">
+          <a href="https://youtu.be/vvEswx37nBg" target="_blank" rel="noopener" class="cs-card-link cs-card-link--dark ma-card--yt" data-track-outbound="YouTube: Workcraft 80-second demo">
+            <span
+              class="cs-card-text cs-card-wc"
+              role="img"
+              aria-label="Workcraft's 80-second demo on YouTube: 'How to screen applicants without a recruiter or HR team'"
+            >
+              <span class="cs-card-wc-head">How to screen applicants without a recruiter or HR team</span>
+              <span class="ma-yt-by"><span class="ma-yt-mark"></span>Demo · 80 seconds</span>
+              <span class="cs-card-wc-sub cs-card-under"
+                >Shows what you see in Workcraft once applications come in.</span
+              >
+            </span>
+            <span class="cs-card-more" aria-hidden="true"><span data-rough="underline">Watch the video ↗</span></span>
+            <span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        </figure>
+        <figure class="cs-card">
+          <a href="https://youtu.be/k2r7lryRe0M?t=141" target="_blank" rel="noopener" class="cs-card-link cs-card-link--dark ma-card--deck" data-track-outbound="YouTube: Workcraft webinar, how to hire with free tools">
+            <span
+              class="cs-card-text cs-card-wc"
+              role="img"
+              aria-label="Workcraft's 13-minute webinar on YouTube: 'How to hire with free tools'"
+            >
+              <span class="cs-card-wc-head">How to hire with free tools</span>
+              <span class="ma-yt-by"><span class="ma-yt-mark"></span>Webinar · 13 minutes</span>
+              <span class="cs-card-wc-sub cs-card-under"
+                >A walkthrough of hiring with 3 free tools: Claude, Tally and Cal.com.</span
+              >
+            </span>
+            <span class="cs-card-more" aria-hidden="true"><span data-rough="underline">Watch the webinar ↗</span></span>
+            <span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        </figure>
+      </div>
+  </section>
 </CaseLayout>
 
 <style>
+  /* The two quotes, in the handwritten style the other stories use for quotes, balanced so no word sits alone */
+  .ma-quote {
+    text-wrap: balance;
+  }
+  /* "Oh, okay, maybe this is something." is a thought, so it sits in a thought bubble: a slightly uneven oval in the
+     site's lilac (as on "read our writing" further down) with deep pink words, and two small bubbles rising from it towards "I thought," above */
+  .cs-story > .ma-think {
+    position: relative;
+    align-self: flex-start;
+    margin-top: 14px; /* room for the two small bubbles above it */
+    padding: 16px 40px 18px;
+    background: #efe8ff;
+    color: #a3114e; /* the site's deep pink link colour, so the thought stands apart from the blue handwriting below */
+    border-radius: 52% 48% 50% 50% / 58% 54% 46% 42%;
+  }
+  .ma-think::before,
+  .ma-think::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: #efe8ff;
+  }
+  .ma-think::before {
+    width: 16px;
+    height: 14px;
+    left: 36px;
+    top: -13px;
+  }
+  .ma-think::after {
+    width: 9px;
+    height: 8px;
+    left: 26px;
+    top: -26px;
+  }
+  @media (max-width: 640px) {
+    .cs-story > .ma-think {
+      align-self: center;
+    }
+  }
+  /* "Not hiring. Looking for remote work.": the reply on its own line under "One writes back:", in the handwriting of
+     the other quotes, a little bigger than the text around it, in orange */
+  .ma-said {
+    display: block;
+    margin-top: 18px; /* a clear gap under "One writes back:", a little less than between paragraphs, so the two still
+                         read together */
+    quotes: "“" "”";
+    text-wrap: balance; /* no word left alone on the second line */
+    font-size: 1.3em;
+    line-height: 1.15;
+    color: #c0550a; /* orange, as on the ex-accountant sticker, so it stands apart from the blue tally above */
+  }
+  /* The four people from the replays: an emoji beside each one's paragraph (the email, the shrug, the error, the stop),
+     like a picture list, so the four short paragraphs don't read as one block of text */
+  .ma-who {
+    position: relative;
+    padding-left: 46px;
+  }
+  .ma-who-e {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 28px;
+    line-height: 1;
+  }
+  /* "What we made instead": a small heading after the story, with the three cards under it */
+  .ma-made {
+    max-width: 640px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  /* as wide as the cards and centred with them, so it lines up with their left edge on a computer too */
+  .ma-made-h {
+    width: 100%;
+    max-width: 380px;
+    align-self: center;
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: #222;
+  }
   /* "1,112 clicks / 0 sign-ups": a little room between the two lines, so the red circle round "0 sign-ups" doesn't
      touch the line above */
   .ma-counts {
