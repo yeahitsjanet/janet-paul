@@ -112,7 +112,7 @@ const ads = [
       Within days, Meta sent most of the budget to the poem.<br />
       I thought,
     </p>
-    <p class="cs-hand hand-font ma-quote">“Oh, okay, maybe this is something.”</p>
+    <p class="cs-hand hand-font ma-quote ma-think">“Oh, okay, maybe this is something.”</p>
 
     <p class="cs-p">It was our most popular ad, and it was the problem.</p>
 
@@ -250,6 +250,40 @@ const ads = [
   /* The two quotes, in the handwritten style the other stories use for quotes, balanced so no word sits alone */
   .ma-quote {
     text-wrap: balance;
+  }
+  /* "Oh, okay, maybe this is something." is a thought, so it sits in a thought bubble: a slightly uneven oval in the
+     site's lilac (as on "read our writing" further down), and two small bubbles rising from it towards "I thought," above */
+  .cs-story > .ma-think {
+    position: relative;
+    align-self: flex-start;
+    margin-top: 14px; /* room for the two small bubbles above it */
+    padding: 16px 40px 18px;
+    background: #efe8ff;
+    border-radius: 52% 48% 50% 50% / 58% 54% 46% 42%;
+  }
+  .ma-think::before,
+  .ma-think::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: #efe8ff;
+  }
+  .ma-think::before {
+    width: 16px;
+    height: 14px;
+    left: 36px;
+    top: -13px;
+  }
+  .ma-think::after {
+    width: 9px;
+    height: 8px;
+    left: 26px;
+    top: -26px;
+  }
+  @media (max-width: 640px) {
+    .cs-story > .ma-think {
+      align-self: center;
+    }
   }
   /* "What we made instead": a small heading after the story, with the three cards under it */
   .ma-made {
