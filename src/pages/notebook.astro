@@ -216,10 +216,13 @@ const tabs = areas.map((a) => ({
       font-size: min(calc((100vw - 48px) * 0.1165), 44px);
     }
   }
-  /* On a computer the headline is a little smaller (64px instead of 88px), so it leads without overpowering the page */
+  /* On a computer the headline is smaller, so it leads without overpowering the page, and the line under it sits closer */
   @media (min-width: 900px) {
+    .head {
+      gap: 18px;
+    }
     .head h1 {
-      font-size: 64px;
+      font-size: 48px;
     }
   }
   .sub {
