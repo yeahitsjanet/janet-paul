@@ -19,7 +19,7 @@ import portrait from "../assets/janet-portrait.jpg";
             <span class="hero-wave" aria-hidden="true">👋🏽</span> Hi, I'm Janet
           </p>
           <h1><span class="h1-line">Your product is your baby.</span> <span class="h1-line">To everyone else, it's a Tuesday.</span></h1>
-          <p class="hero-sub">I make strangers care about your baby. I find what's putting them off and fix it, in the story, the site or the product.</p>
+          <p class="hero-sub">I make strangers care about your baby.</p>
         </div>
         <div class="pile">
           <Picture
@@ -42,7 +42,8 @@ import portrait from "../assets/janet-portrait.jpg";
         </div>
       </section>
 
-      <!-- 2. Stories -->
+      <!-- 2. Stories, with one line leading into them -->
+      <p class="stories-lead">I find what's putting them off and fix it, in the story, the site or the product.</p>
       <section id="stories" class="stories" aria-label="Stories">
         <article class="story st-pos">
           <div class="st-head">
@@ -450,6 +451,16 @@ import portrait from "../assets/janet-portrait.jpg";
   }
 
   /* ---------- 2. Stories: two columns on desktop, one on a phone ---------- */
+  /* The lead-in reads like a story paragraph, in the stories' column. The page's sections are far apart (.wrap's gap), so
+     the negative margin brings the first story up to 40px below it */
+  .stories-lead {
+    width: 100%;
+    max-width: 620px;
+    margin: 0 0 calc(40px - clamp(120px, 14vw, 176px));
+    font-size: 17px;
+    line-height: 1.7;
+    color: #444;
+  }
   .stories {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
@@ -1293,11 +1304,11 @@ import portrait from "../assets/janet-portrait.jpg";
     }
     .hero h1 {
       order: 0;
-      font-size: min(44px, 12.2vw); /* each sentence takes two lines, also on the smallest phones */
+      font-size: min(44px, calc((100vw - 48px) / 10.7)); /* "Your product is your baby." just fits on one line, so the headline takes three */
     }
     .hero-sub {
       order: 1;
-      font-size: 18px; /* three lines on most phones */
+      font-size: clamp(17px, calc((100vw - 48px) / 17.7), 20px); /* one line on all but the narrowest phones */
       margin-top: 2px; /* a little room after the headline, so it doesn't feel cramped */
     }
     .pile {
@@ -1331,6 +1342,12 @@ import portrait from "../assets/janet-portrait.jpg";
       font-size: 11.5px;
       gap: 6px;
       letter-spacing: -0.01em;
+    }
+  }
+  /* The narrowest phones: three lines would make the headline tiny, so it stays bigger, on four */
+  @media (max-width: 359px) {
+    .hero h1 {
+      font-size: 12.2vw;
     }
   }
   /* The notebook cards link to the notebook, opened on their area. They lift a little on hover, like a page picked up */
@@ -1496,6 +1513,9 @@ import portrait from "../assets/janet-portrait.jpg";
     .stories {
       grid-template-columns: minmax(0, 620px);
       justify-content: center;
+    }
+    .stories-lead {
+      align-self: center;
     }
   }
   /* ---------- Desktop: the whole page is one centred column, with white space either side ---------- */
