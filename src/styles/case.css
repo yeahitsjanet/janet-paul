@@ -24,8 +24,8 @@
 }
 
 /* The paper header: the top of the page, edge to edge, on a sheet of coloured paper whose bottom edge is softly torn
-   (a smooth, uneven wave). Each story has its own colour, a light shade of its folded corner on the home page's
-   "The full stories" cards: pink, blue, yellow. The margins take it to the screen edges and the padding brings the
+   (a smooth, uneven wave). Each story has its own colour, a light shade of its folded corner on a
+   computer: pink, blue, yellow. The margins take it to the screen edges and the padding brings the
    words back in line with the rest of the page */
 .cs-paper {
   --paper: #fbd5e6;
@@ -412,8 +412,8 @@
 .cs-tear {
   display: none;
 }
-/* On a computer the story sits on a white page in the middle of the screen, drawn like its card in "The full stories"
-   on the home page: a soft grey outline, one folded-over corner showing a coloured back, and two small tears in the edge.
+/* On a computer the story sits on a white page in the middle of the screen, drawn like a sheet of paper:
+   a soft grey outline, one folded-over corner showing a coloured back, and two small tears in the edge.
    No shadow. The coloured paper header is the top of the page, and "Next story" is at its foot */
 @media (min-width: 900px) {
   .cs-page {

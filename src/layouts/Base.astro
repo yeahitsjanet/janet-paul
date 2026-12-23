@@ -3,7 +3,10 @@ import "../styles/global.css";
 import PostHog from "../components/posthog.astro";
 
 interface Props {
+  /** The browser tab and Google */
   title: string;
+  /** The title when the page is shared as a link. Defaults to the title */
+  shareTitle?: string;
   description: string;
   /** The words under the picture when the page is shared as a link (WhatsApp, LinkedIn, iMessage). Defaults to the
    *  search description; set it when that would repeat what the preview picture already says */
@@ -20,13 +23,14 @@ interface Props {
 
 const {
   title,
+  shareTitle = title,
   description,
   shareDescription = description,
   background = "#FCFCFC",
   edge = background,
   theme = edge,
-  image = "/og/home.jpg?v=2",
-  imageAlt = "Hi, I'm Janet. Your product, understood, used and loved",
+  image = "/og/home.jpg?v=3",
+  imageAlt = "Hi, I'm Janet. Your product is your baby. To everyone else, it's a Tuesday.",
 } = Astro.props;
 const imageUrl = new URL(image, Astro.site);
 // Each page's own address, without a slash at the end (janetpaul.com/notebook, not /notebook/), the same as in the
@@ -44,7 +48,7 @@ const canonical = new URL(Astro.url.pathname.replace(/(.)\/$/, "$1"), Astro.site
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content={theme} />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={shareTitle} />
     <meta property="og:description" content={shareDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="Janet Paul" />

@@ -52,11 +52,6 @@ h4,
 .cs-next-title {
   text-wrap: balance;
 }
-/* The titles on the narrow "The full stories" cards run to five lines, where evening out leaves odd short lines
-   ("confused" alone), so they fill each line instead, still never ending on one word */
-.case-t {
-  text-wrap: pretty;
-}
 /* Phones: body text fills the full width of the column, line by line, with no width limit and no evening-out (that
    ended lines early, as in "they still / use Workcraft."). Headings and the handwritten lines keep their even lines */
 @media (max-width: 640px) {
@@ -137,7 +132,6 @@ svg {
 /* ---------- Shared: Rough Notation lines (drawn by the script in Base.astro) ----------
    The cyan line under a link darkens a little when you point at the link */
 .st-case:hover .rough-annotation,
-.case-card:hover .rough-annotation,
 .cs-next-link:hover .rough-annotation,
 .cs-card-link:hover .rough-annotation,
 .rp-shot-link:hover .rough-annotation,
