@@ -48,7 +48,7 @@ import artAdsOff from "../assets/stories/ads-off.svg";
       </section>
 
       <!-- 2. Stories, with a handwritten note leading into them -->
-      <p class="stories-note hand-font">Tested on my own baby first.</p>
+      <p class="stories-note hand-font">Tested on my own baby first. <span class="note-point" aria-hidden="true">👇🏽</span></p>
       <section id="stories" class="stories" aria-label="Stories">
         <article class="story st-pos">
           <div class="st-head">
@@ -478,11 +478,16 @@ import artAdsOff from "../assets/stories/ads-off.svg";
     width: 100%;
     max-width: 620px;
     margin: 0 0 calc(20px - clamp(120px, 14vw, 176px));
-    font-size: 24px;
+    font-size: min(24px, 7vw); /* one line, also on the narrowest phones */
     line-height: 1.1;
     color: #168552;
     transform: rotate(-3deg);
     transform-origin: left center;
+  }
+  /* The finger points straight down at the first story, so it undoes the note's tilt */
+  .note-point {
+    display: inline-block;
+    transform: rotate(3deg);
   }
   .stories {
     display: grid;
