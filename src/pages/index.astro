@@ -859,6 +859,12 @@ const person = {
     letter-spacing: -0.03em;
     font-variation-settings: "ROND" 100;
   }
+  /* Phones: the size follows the width of the screen, so the heading always fits on one line (never bigger than 40px) */
+  @media (max-width: 640px) {
+    .nb-h {
+      font-size: min(calc((100vw - 48px) * 0.1165), 40px);
+    }
+  }
   /* Desktop: the same size as "The humblebrag corner", so it sits on one line and doesn't outweigh the page */
   @media (min-width: 900px) {
     .nb-h {
