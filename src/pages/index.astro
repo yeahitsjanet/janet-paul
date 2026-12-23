@@ -8,10 +8,9 @@ import artQuotes from "../assets/stories/quotes.png";
 import artPlane from "../assets/stories/plane.png";
 import artAdsOff from "../assets/stories/ads-off.svg";
 
-// One plain sentence about Janet: at the top of the humblebrag corner, and in the profile below
+// One plain sentence about Janet, for the profile below (also in public/llms.txt). Not shown on the page: her choice
 const ABOUT =
   "I'm Janet Paul, an accountant turned co-founder of Workcraft (pay-per-job hiring software), working on storytelling and growth in Dubai.";
-const [aboutStart, aboutMiddle, aboutEnd] = ABOUT.split(/co-founder|Workcraft/);
 
 // Who Janet is, for Google and AI tools (JSON-LD, schema.org). Visitors never see it
 const photo = await getImage({ src: portrait, width: 720, format: "jpg" });
@@ -264,7 +263,6 @@ const person = {
       <div class="dot-gap" aria-hidden="true"></div>
       <section id="humblebrag" class="brag" aria-labelledby="brag-h">
         <h2 id="brag-h" class="brag-h">The humblebrag corner</h2>
-        <p class="brag-about">{aboutStart}<span class="brag-about-keep">co-founder</span>{aboutMiddle}<a class="brag-about-link" href="https://workcraft.ai" target="_blank" rel="noopener" aria-label="Workcraft (opens in a new tab)" data-track-outbound="workcraft.ai homepage (humblebrag corner)"><span data-rough="underline">Workcraft</span></a>{aboutEnd}</p>
         <ul class="brag-list">
           <li>
             <svg class="brag-icon" style="--c: #e83e8c; rotate: -8deg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 C 12.9 5.4, 13.6 7.6, 14.5 9.2 C 17 9.3, 19.2 9.4, 21.3 9.6 C 19.6 11.1, 17.9 12.5, 16.2 13.9 C 16.8 16.1, 17.4 18.3, 18.1 20.5 C 16 19.2, 14 17.9, 12 16.7 C 10 18, 8 19.3, 5.9 20.6 C 6.6 18.3, 7.2 16.1, 7.9 13.8 C 6.1 12.4, 4.4 11, 2.7 9.5 C 4.9 9.3, 7.1 9.2, 9.4 9.1 C 10.2 7, 11.1 4.9, 12 2.8"/></svg>
@@ -1160,23 +1158,6 @@ const person = {
     white-space: nowrap;
     letter-spacing: -0.02em;
     font-variation-settings: "ROND" 100;
-  }
-  /* The sentence about Janet, close under the heading, in the same size as the line under the notebook heading */
-  .brag-about {
-    margin: -10px 0 0;
-    max-width: 44em;
-    font-size: 18px;
-    line-height: 1.5;
-    color: #444;
-    text-wrap: pretty;
-  }
-  /* Keeps "co-founder" on one line */
-  .brag-about-keep {
-    white-space: nowrap;
-  }
-  .brag-about-link {
-    color: #000;
-    text-decoration: none;
   }
   .brag-list {
     list-style: none;
