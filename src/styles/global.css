@@ -128,6 +128,12 @@ svg {
   display: block;
   margin-bottom: 4px;
 }
+/* Phones: "built with Claude Code." starts on its own line */
+@media (max-width: 640px) {
+  .foot-built {
+    display: block;
+  }
+}
 
 /* ---------- Shared: Rough Notation lines (drawn by the script in Base.astro) ----------
    The cyan line under a link darkens a little when you point at the link */
