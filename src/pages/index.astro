@@ -1079,7 +1079,33 @@ const person = {
       float: none;
       display: flex;
       justify-content: center;
-      margin: 4px 0 28px;
+      margin: 8px 0 38px;
+    }
+    /* Phones: roomier all the way through than on a computer, as the lines are short and the text runs long. 26px pill
+       to heading, 30px under the heading, 28px between paragraphs, 32px above the link, 144px between stories */
+    .stories {
+      row-gap: 144px;
+    }
+    .st-head {
+      margin-bottom: 26px;
+    }
+    .st-h {
+      margin-bottom: 30px;
+    }
+    .story p {
+      margin-bottom: 28px;
+    }
+    .story > p:last-child {
+      margin-bottom: 0; /* the onboarding story ends on text, not a link: the same space after it as after the others */
+    }
+    .st-case {
+      margin-top: 32px;
+    }
+    .st-edit-m {
+      margin: 4px auto 34px;
+    }
+    .st-onb .st-mood {
+      margin: 4px 0 36px 6px;
     }
   }
 
