@@ -917,7 +917,7 @@ import artAdsOff from "../assets/stories/ads-off.svg";
   .case-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-    gap: clamp(48px, 6vw, 64px) clamp(32px, 4vw, 48px);
+    gap: clamp(64px, 8vw, 72px) clamp(40px, 5vw, 56px);
   }
   /* Story cards look like paper: clean outline, one folded-over corner and a couple of small tears, no shadow.
      The paper is drawn by ::after, the folded flap by ::before, and each tear by a .case-tear span. */
@@ -1052,7 +1052,7 @@ import artAdsOff from "../assets/stories/ads-off.svg";
   }
   .case-t {
     font-weight: 650;
-    font-size: clamp(24px, 2.6vw, 30px);
+    font-size: clamp(24px, 2.6vw, 28.5px); /* at most this, so "Our first customer" fits on one line on a computer */
     line-height: 1.15;
     letter-spacing: -0.01em;
   }
@@ -1582,7 +1582,7 @@ import artAdsOff from "../assets/stories/ads-off.svg";
     /* The three full-story cards stay side by side in the narrower column */
     .case-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 48px 36px;
+      gap: 48px;
     }
     /* The page sits on the shared dotted grid (.page-dots in global.css); the lilac band keeps to the column too */
     .wrap.site-foot {
