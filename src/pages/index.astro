@@ -16,10 +16,12 @@ import portrait from "../assets/janet-portrait.jpg";
       <section id="top" class="hero">
         <div class="hero-text">
           <h1><span class="h1-line">Your product is your baby.</span> <span class="h1-line h1-second">To everyone else, it's a Tuesday.</span></h1>
-          <p class="hero-hi hand-font">
-            <span class="hero-wave" aria-hidden="true">👋🏽</span> Hi, I'm Janet
-          </p>
-          <p class="hero-sub">I make strangers care about your baby.</p>
+          <div class="hero-intro">
+            <p class="hero-hi hand-font">
+              <span class="hero-wave" aria-hidden="true">👋🏽</span> Hi, I'm Janet
+            </p>
+            <p class="hero-sub">I make strangers care about your baby.</p>
+          </div>
         </div>
         <div class="pile">
           <Picture
@@ -344,10 +346,17 @@ import portrait from "../assets/janet-portrait.jpg";
     font-size: 0.7em;
     letter-spacing: -0.03em; /* set again, so it follows the smaller size */
   }
+  /* The greeting and the sub-line: a centred block as wide as the sub-line, so the greeting starts where the sub-line does */
+  .hero-intro {
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 16px;
+  }
   /* Handwritten greeting, between the headline and the sub-line and closer to the sub-line, so those two read together.
      In the deep green used on the case study pages (no sticker-pile colours; pairs with the purple headline) */
   .hero-hi {
-    margin: 8px 0 0;
+    margin: 0;
+    text-align: left;
     font-size: 28px;
     line-height: 1.1;
     color: #168552;
@@ -355,7 +364,7 @@ import portrait from "../assets/janet-portrait.jpg";
     transform-origin: left center;
   }
   .hero-sub {
-    margin: -12px 0 0; /* close under the greeting */
+    margin: 6px 0 0; /* close under the greeting */
     text-wrap: balance;
     font-size: 20px;
     line-height: 1.5;
@@ -1155,9 +1164,6 @@ import portrait from "../assets/janet-portrait.jpg";
     .hero-text {
       display: contents;
     }
-    .hero-hi {
-      transform-origin: center;
-    }
     .hero h1 {
       text-wrap: balance; /* if a sentence has to wrap, it wraps into even lines */
     }
@@ -1318,8 +1324,9 @@ import portrait from "../assets/janet-portrait.jpg";
       letter-spacing: -0.02em;
     }
     .hero-sub {
-      font-size: clamp(17px, calc((100vw - 48px) / 19), 20px); /* one line on all but the narrowest phones, clear of the edges */
-      margin-top: -4px; /* close under the greeting */
+      /* always one line: clear of the edges on most phones, a little smaller on the narrowest */
+      font-size: max(min(17px, calc((100vw - 48px) / 18.2)), min(20px, calc((100vw - 48px) / 19)));
+      margin-top: 8px; /* close under the greeting */
     }
     .pile {
       flex: none; /* in the stacked phone layout the desktop flex size would set the height, not the width */
@@ -1339,10 +1346,11 @@ import portrait from "../assets/janet-portrait.jpg";
     .stk-marketer { left: 88.38%; top: 48.97%; }
     .stk-saas { left: 60.87%; top: 79.62%; }
     .stk-accountant { left: 18.37%; top: 73.66%; }
+    .hero-intro {
+      margin-top: 24px; /* a clear step after the headline */
+    }
     .hero-hi {
-      margin-top: 16px; /* a clear step after the headline */
       font-size: 26px;
-      transform-origin: center;
     }
     .st-ads {
       width: 150px;
@@ -1498,12 +1506,14 @@ import portrait from "../assets/janet-portrait.jpg";
     .stories-note {
       font-size: 27px; /* one size up on a computer, like the greeting */
     }
+    .hero-intro {
+      margin-top: 22px; /* a little more room after the bigger headline */
+    }
     .hero-hi {
-      margin-top: 12px; /* a little more room after the bigger headline */
       font-size: 32px; /* one size up on a computer */
     }
     .hero-sub {
-      margin-top: -14px;
+      margin-top: 4px;
       font-size: 22px; /* one size up on a computer */
     }
     .hero h1 {
