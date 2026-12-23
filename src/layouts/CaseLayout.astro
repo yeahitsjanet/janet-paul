@@ -11,6 +11,10 @@ interface Props {
   heading: string;
   /** The one- or two-sentence point under the heading. Also the page's description. */
   point: string;
+  /** A shorter title for Google and the browser tab (" · Janet Paul" is added). The heading and shared links keep `heading` */
+  searchTitle?: string;
+  /** A shorter description for Google. Shared links keep `point` */
+  searchDescription?: string;
   /** Show the point under the heading. Off for pages where the story itself starts right under the heading. */
   showPoint?: boolean;
   /** The next story. `short` is the short title shown in the one-line "Next story" link. A "\n" in it marks where
@@ -26,7 +30,7 @@ interface Props {
   image?: string;
 }
 
-const { heading, point, showPoint = true, next, paper, gap = 72, headerGap = 22, image } = Astro.props;
+const { heading, point, searchTitle = heading, searchDescription = point, showPoint = true, next, paper, gap = 72, headerGap = 22, image } = Astro.props;
 
 // On a computer the story page is drawn like its card in "The full stories" on the home page: the same coloured back
 // on the folded corner, and two small tears in the edge in the same places
@@ -48,8 +52,10 @@ const tears = TEARS[paper];
 ---
 
 <Base
-  title={`${heading} · Janet Paul`}
-  description={point}
+  title={`${searchTitle} · Janet Paul`}
+  shareTitle={`${heading} · Janet Paul`}
+  description={searchDescription}
+  shareDescription={point}
   image={image}
   imageAlt={image ? `${heading}. A story by Janet Paul` : undefined}
 >
