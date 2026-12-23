@@ -175,21 +175,21 @@ import artAdsOff from "../assets/stories/ads-off.svg";
           <a href="/work/repositioning" class="case-card" style="--tilt: -0.5deg">
             <Picture src={artQuotes} alt="" formats={["avif", "webp"]} widths={[180, 360, 540]} sizes="180px" class="case-art case-art--quotes" />
             <span class="case-t">Our own words confused people, so I went back to what customers told us</span>
-            <span class="case-go"><span data-rough="underline">See the full story</span></span>
+            <span class="case-go"><span data-rough="underline">The question I couldn’t answer&nbsp;<span aria-hidden="true">→</span></span></span>
             <span class="case-tear case-tear--top" style="left: 58%" aria-hidden="true"></span>
             <span class="case-tear case-tear--left" style="top: 64%" aria-hidden="true"></span>
           </a>
           <a href="/work/first-customer" class="case-card case-card--fc" style="--tilt: 0.5deg">
             <span class="case-t">Our first customer came from something I wrote</span>
             <Picture src={artPlane} alt="" formats={["avif", "webp"]} widths={[190, 380, 570]} sizes="190px" class="case-art case-art--plane" />
-            <span class="case-go"><span data-rough="underline">See the full story</span></span>
+            <span class="case-go"><span data-rough="underline">It started with an improv class&nbsp;<span aria-hidden="true">→</span></span></span>
             <span class="case-tear case-tear--left" style="top: 38%" aria-hidden="true"></span>
             <span class="case-tear case-tear--bottom" style="left: 70%" aria-hidden="true"></span>
           </a>
           <a href="/work/meta-ads" class="case-card case-card--ads" style="--tilt: -0.4deg">
             <img src={artAdsOff.src} alt="" width="172" height="84" loading="lazy" class="case-art case-art--off" />
             <span class="case-t">I stopped our ads on day&nbsp;6, with half the budget left</span>
-            <span class="case-go"><span data-rough="underline">See the full story</span></span>
+            <span class="case-go"><span data-rough="underline">Why our best ad was the problem&nbsp;<span aria-hidden="true">→</span></span></span>
             <span class="case-tear case-tear--right" style="top: 30%" aria-hidden="true"></span>
             <span class="case-tear case-tear--bottom" style="left: 34%" aria-hidden="true"></span>
           </a>
@@ -582,7 +582,7 @@ import artAdsOff from "../assets/stories/ads-off.svg";
     display: none;
   }
 
-  /* Link from a story to its full case study, styled like "See the full story" on the case cards */
+  /* Link from a story to its full case study, styled like the links on the case cards */
   .st-case {
     clear: both;
     display: block;
@@ -591,7 +591,7 @@ import artAdsOff from "../assets/stories/ads-off.svg";
     color: #000;
     text-decoration: none;
   }
-  /* "See the full story": black words with a hand-drawn cyan line under them (story links and case cards). The padding
+  /* Links to a full story: black words with a hand-drawn cyan line under them (story links and case cards). The padding
      leaves room for the line */
   .st-case,
   .case-go {
@@ -1063,6 +1063,7 @@ import artAdsOff from "../assets/stories/ads-off.svg";
   }
   .case-go {
     margin-top: auto;
+    text-wrap: balance; /* where the line needs two lines (narrow cards), they're even: no single word left over */
   }
   /* A sticker on each card, each in its own spot and at its own angle: the quotes top left, leaning back; the paper plane
      bottom right, flying up; the ads switch top right, leaning forward */
