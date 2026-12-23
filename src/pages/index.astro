@@ -4,6 +4,9 @@ import Base from "../layouts/Base.astro";
 import LearntFrom from "../components/LearntFrom.astro";
 import LetsTalk from "../components/LetsTalk.astro";
 import portrait from "../assets/janet-portrait.jpg";
+import artQuotes from "../assets/stories/quotes.png";
+import artPlane from "../assets/stories/plane.png";
+import artAdsOff from "../assets/stories/ads-off.svg";
 ---
 
 <Base
@@ -170,6 +173,7 @@ import portrait from "../assets/janet-portrait.jpg";
         <h2 id="cs-h" class="section-h">The full stories</h2>
         <div class="case-grid">
           <a href="/work/repositioning" class="case-card" style="--tilt: -0.5deg">
+            <Picture src={artQuotes} alt="" formats={["avif", "webp"]} widths={[180, 360, 540]} sizes="180px" class="case-art case-art--quotes" />
             <span class="case-t">Our own words confused people, so I went back to what customers told us</span>
             <span class="case-go"><span data-rough="underline">See the full story</span></span>
             <span class="case-tear case-tear--top" style="left: 58%" aria-hidden="true"></span>
@@ -177,11 +181,13 @@ import portrait from "../assets/janet-portrait.jpg";
           </a>
           <a href="/work/first-customer" class="case-card case-card--fc" style="--tilt: 0.5deg">
             <span class="case-t">Our first customer came from something I wrote</span>
+            <Picture src={artPlane} alt="" formats={["avif", "webp"]} widths={[190, 380, 570]} sizes="190px" class="case-art case-art--plane" />
             <span class="case-go"><span data-rough="underline">See the full story</span></span>
             <span class="case-tear case-tear--left" style="top: 38%" aria-hidden="true"></span>
             <span class="case-tear case-tear--bottom" style="left: 70%" aria-hidden="true"></span>
           </a>
           <a href="/work/meta-ads" class="case-card case-card--ads" style="--tilt: -0.4deg">
+            <img src={artAdsOff.src} alt="" width="172" height="84" loading="lazy" class="case-art case-art--off" />
             <span class="case-t">I stopped our ads on day&nbsp;6, with half the budget left</span>
             <span class="case-go"><span data-rough="underline">See the full story</span></span>
             <span class="case-tear case-tear--right" style="top: 30%" aria-hidden="true"></span>
@@ -1052,6 +1058,42 @@ import portrait from "../assets/janet-portrait.jpg";
   }
   .case-go {
     margin-top: auto;
+  }
+  /* A sticker on each card, each in its own spot and at its own angle: the quotes top left, leaning back; the paper plane
+     bottom right, flying up; the ads switch top right, leaning forward */
+  .case-card :global(picture) {
+    display: contents;
+  }
+  .case-card :global(.case-art) {
+    display: block;
+    flex: none;
+    height: auto;
+    filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.16));
+  }
+  .case-card :global(.case-art--quotes) {
+    width: 164px;
+    margin: -10px 0 8px -4px;
+    transform: rotate(-5deg);
+  }
+  .case-card :global(.case-art--plane) {
+    align-self: flex-end;
+    width: 170px;
+    margin: auto -6px 6px 0; /* its trail stays clear of the link */
+    transform: rotate(-12deg);
+  }
+  .case-card :global(.case-art--off) {
+    align-self: flex-end;
+    width: 164px;
+    margin: 0 0 8px;
+    transform: rotate(16deg);
+  }
+  /* Side by side the cards are equally tall: here the title sits at the bottom, above the link, so the space falls between
+     it and the switch */
+  .case-card--ads .case-t {
+    margin-top: auto;
+  }
+  .case-card--ads .case-go {
+    margin-top: 0;
   }
 
   /* ---------- The humblebrag corner: a small aside, not a full section. A smaller heading (one line, even on the
