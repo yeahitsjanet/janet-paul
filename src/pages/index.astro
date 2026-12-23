@@ -4,9 +4,6 @@ import Base from "../layouts/Base.astro";
 import LearntFrom from "../components/LearntFrom.astro";
 import LetsTalk from "../components/LetsTalk.astro";
 import portrait from "../assets/janet-portrait.jpg";
-import artQuotes from "../assets/stories/quotes.png";
-import artPlane from "../assets/stories/plane.png";
-import artAdsOff from "../assets/stories/ads-off.svg";
 
 // One plain sentence about Janet, for the profile below (also in public/llms.txt). Not shown on the page: her choice
 const ABOUT =
@@ -198,36 +195,7 @@ const person = {
         </article>
       </section>
 
-      <!-- 3. Case studies -->
-      <div class="dot-gap" aria-hidden="true"></div>
-      <section id="case-studies" class="cases" aria-labelledby="cs-h">
-        <h2 id="cs-h" class="section-h">The full stories</h2>
-        <div class="case-grid">
-          <a href="/work/repositioning" class="case-card" style="--tilt: -0.5deg">
-            <Picture src={artQuotes} alt="" formats={["avif", "webp"]} widths={[180, 360, 540]} sizes="180px" class="case-art case-art--quotes" />
-            <span class="case-t">Our own words confused people, so I went back to what customers told us</span>
-            <span class="case-go"><span data-rough="underline" data-rough-lines>The question I couldn't answer&nbsp;<span aria-hidden="true">→</span></span></span>
-            <span class="case-tear case-tear--top" style="left: 58%" aria-hidden="true"></span>
-            <span class="case-tear case-tear--left" style="top: 64%" aria-hidden="true"></span>
-          </a>
-          <a href="/work/first-customer" class="case-card case-card--fc" style="--tilt: 0.5deg">
-            <Picture src={artPlane} alt="" formats={["avif", "webp"]} widths={[190, 380, 570]} sizes="190px" class="case-art case-art--plane" />
-            <span class="case-t">Our first customer came from something I wrote</span>
-            <span class="case-go"><span data-rough="underline" data-rough-lines>It started with an improv class&nbsp;<span aria-hidden="true">→</span></span></span>
-            <span class="case-tear case-tear--left" style="top: 38%" aria-hidden="true"></span>
-            <span class="case-tear case-tear--bottom" style="left: 70%" aria-hidden="true"></span>
-          </a>
-          <a href="/work/meta-ads" class="case-card case-card--ads" style="--tilt: -0.4deg">
-            <img src={artAdsOff.src} alt="" width="172" height="84" loading="lazy" class="case-art case-art--off" />
-            <span class="case-t">I stopped our ads on day&nbsp;6, with half the budget left</span>
-            <span class="case-go"><span data-rough="underline" data-rough-lines>Why our best ad was the problem&nbsp;<span aria-hidden="true">→</span></span></span>
-            <span class="case-tear case-tear--right" style="top: 30%" aria-hidden="true"></span>
-            <span class="case-tear case-tear--bottom" style="left: 34%" aria-hidden="true"></span>
-          </a>
-        </div>
-      </section>
-
-      <!-- 4. Notebook preview: "Ideas I've borrowed" -->
+      <!-- 3. Notebook preview: "Ideas I've borrowed" -->
       <div class="dot-gap" aria-hidden="true"></div>
       <section id="notebook" class="nb-band" aria-labelledby="nb-heading">
         <div class="nb-intro">
@@ -339,14 +307,6 @@ const person = {
     .wrap.site-foot {
       padding-bottom: 93px;
     }
-  }
-  .section-h {
-    margin: 0;
-    font-weight: 720;
-    font-size: clamp(40px, 5.4vw, 68px);
-    line-height: 1;
-    letter-spacing: -0.03em;
-    font-variation-settings: "ROND" 100;
   }
 
   /* ---------- 1. Hero ---------- */
@@ -613,7 +573,7 @@ const person = {
     display: none;
   }
 
-  /* Link from a story to its full case study, styled like the links on the case cards */
+  /* Link from a story to its full case study */
   .st-case {
     clear: both;
     display: block;
@@ -622,10 +582,8 @@ const person = {
     color: #000;
     text-decoration: none;
   }
-  /* Links to a full story: black words with a hand-drawn cyan line under them (story links and case cards). The padding
-     leaves room for the line */
-  .st-case,
-  .case-go {
+  /* Black words with a hand-drawn cyan line under them. The padding leaves room for the line */
+  .st-case {
     position: relative;
     padding: 0 0 8px; /* the hand-drawn line sits close under the words */
     font-weight: 500;
@@ -943,196 +901,6 @@ const person = {
     padding-bottom: 2px;
   }
 
-
-  /* ---------- 4. Case studies ---------- */
-  .cases {
-    display: flex;
-    flex-direction: column;
-    gap: 48px;
-  }
-  .case-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-    gap: clamp(64px, 8vw, 72px) clamp(40px, 5vw, 56px);
-  }
-  /* Story cards look like paper: clean outline, one folded-over corner and a couple of small tears, no shadow.
-     The paper is drawn by ::after, the folded flap by ::before, and each tear by a .case-tear span. */
-  .case-card {
-    position: relative;
-    isolation: isolate;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
-    text-decoration: none;
-    color: #000;
-    padding: 28px;
-    box-sizing: border-box;
-  }
-  .case-card {
-    --fold: 30px;
-    --line: #9a9a9a; /* a softer black for the outline, fold and tears, so the black headline stands out */
-    --back: #e83e8c; /* the back of the paper, seen on the folded corner: magenta (not cyan, which the underlines use) */
-    overflow: hidden; /* trims the tear lines so nothing pokes outside the card */
-    transform: rotate(var(--tilt, 0deg));
-    transition: transform 180ms ease;
-  }
-  /* Hover: the card straightens and lifts a little, like it's being picked up */
-  @media (hover: hover) {
-    .case-card:hover {
-      transform: translateY(-6px) rotate(0deg);
-    }
-  }
-  .case-card:focus-visible {
-    transform: translateY(-6px) rotate(0deg);
-  }
-  .case-card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    border-radius: 10px;
-    background: #fff;
-    border: 2px solid var(--line);
-    /* the folded corner is cut away */
-    clip-path: polygon(0 0, calc(100% - var(--fold)) 0, 100% var(--fold), 100% 100%, 0 100%);
-  }
-  /* The folded flap: the back of the paper, outlined on its two straight sides and the fold line */
-  .case-card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: 0;
-    z-index: -1;
-    width: var(--fold);
-    height: var(--fold);
-    box-sizing: border-box;
-    border-left: 2px solid var(--line);
-    border-bottom: 2px solid var(--line);
-    border-bottom-left-radius: 3px;
-    background: linear-gradient(
-      to top right,
-      var(--back) calc(50% - 1px),
-      var(--line) calc(50% - 1px),
-      var(--line) calc(50% + 1px),
-      transparent calc(50% + 1px)
-    );
-  }
-  /* A small V-shaped nick in the edge: a turned square in the page colour, outlined on the two sides that
-     point into the card. It's slightly lopsided so it reads as a tear, not an arrow. */
-  .case-tear {
-    position: absolute;
-    width: 15px;
-    height: 18px;
-    box-sizing: border-box;
-    background: #fcfcfc; /* the page colour, so it looks cut out */
-    border: 0 solid var(--line);
-    pointer-events: none;
-  }
-  .case-tear--top {
-    top: -9px;
-    border-right-width: 2px;
-    border-bottom-width: 2px;
-    border-bottom-right-radius: 7px; /* rounded, not a sharp V */
-    transform: rotate(40deg);
-  }
-  .case-tear--left {
-    left: -8px;
-    border-top-width: 2px;
-    border-right-width: 2px;
-    border-top-right-radius: 7px;
-    transform: rotate(50deg);
-  }
-  .case-tear--bottom {
-    bottom: -9px;
-    border-left-width: 2px;
-    border-top-width: 2px;
-    border-top-left-radius: 7px;
-    transform: rotate(40deg);
-  }
-  .case-tear--right {
-    right: -8px;
-    border-left-width: 2px;
-    border-bottom-width: 2px;
-    border-bottom-left-radius: 7px;
-    transform: rotate(50deg);
-  }
-  /* Each card's paper has a different coloured back, from the site's colours */
-  .case-card--ads {
-    --back: #2f6fed; /* blue */
-  }
-  .case-card--fc {
-    --back: #ffd23f;
-  }
-  /* The ads story's card is folded at the bottom-right instead */
-  .case-card--ads::after {
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--fold)), calc(100% - var(--fold)) 100%, 0 100%);
-  }
-  .case-card--ads::before {
-    top: auto;
-    bottom: 0;
-    border-bottom: 0;
-    border-top: 2px solid var(--line);
-    border-radius: 0 0 0 0;
-    border-top-left-radius: 3px;
-    background: linear-gradient(
-      to bottom right,
-      var(--back) calc(50% - 1px),
-      var(--line) calc(50% - 1px),
-      var(--line) calc(50% + 1px),
-      transparent calc(50% + 1px)
-    );
-  }
-  .case-card:hover {
-    color: #000;
-  }
-  .case-t {
-    font-weight: 650;
-    font-size: clamp(24px, 2.6vw, 28.5px); /* at most this, so "Our first customer" fits on one line on a computer */
-    line-height: 1.15;
-    letter-spacing: -0.01em;
-  }
-  .case-go {
-    margin-top: auto;
-    text-wrap: balance; /* where the line needs two lines (narrow cards), they're even: no single word left over */
-  }
-  /* A sticker at the top of each card, above the title, each at its own angle. The margins make up for the angles, so all
-     three line up with the left edge of the title and leave the same space (36px) above it */
-  .case-card :global(picture) {
-    display: contents;
-  }
-  .case-card :global(.case-art) {
-    display: block;
-    flex: none;
-    height: auto;
-    filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.16));
-  }
-  .case-card :global(.case-art--quotes) {
-    width: 164px;
-    margin: -10px 0 8px -1px;
-    transform: rotate(-5deg);
-  }
-  .case-card :global(.case-art--plane) {
-    width: 170px;
-    margin: -11px 0 25px -15px;
-    transform: rotate(-12deg);
-  }
-  .case-card :global(.case-art--off) {
-    width: 164px;
-    margin: 0 0 5px -12px;
-    transform: rotate(16deg);
-  }
-  /* Side by side, the shorter pictures start lower, so the titles all begin on the same line */
-  @media (min-width: 690px) {
-    .case-card :global(.case-art--quotes) {
-      margin-top: 11px;
-    }
-  }
-  @media (min-width: 900px) {
-    .case-card :global(.case-art--off) {
-      margin-top: 78px;
-    }
-  }
 
   /* ---------- The humblebrag corner: a small aside, not a full section. A smaller heading (one line, even on the
      narrowest phones), then a short list, each line starting with a small hand-drawn outline icon (star, microphone, graduation cap, speech
@@ -1616,11 +1384,6 @@ const person = {
   @media (min-width: 900px) {
     .wrap {
       max-width: 1008px; /* a 960px column plus the side padding */
-    }
-    /* The three full-story cards stay side by side in the narrower column */
-    .case-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 48px;
     }
     /* The page sits on the shared dotted grid (.page-dots in global.css); the lilac band keeps to the column too */
     .wrap.site-foot {
