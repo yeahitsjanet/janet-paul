@@ -8,8 +8,7 @@ import portrait from "../assets/janet-portrait.jpg";
 
 <Base
   title="Janet Paul"
-  description="Your product, understood, used and loved. Startup marketing for self-serve B2B SaaS, checked like an accountant."
-  shareDescription="Startup marketing for self-serve B2B SaaS, checked like an accountant."
+  description="Startup marketer and co-founder. I make strangers care about your self-serve B2B SaaS by finding what's putting them off and fixing it."
 >
   <div class="site page-dots">
     <main class="wrap">
@@ -19,8 +18,8 @@ import portrait from "../assets/janet-portrait.jpg";
           <p class="hero-hi hand-font">
             <span class="hero-wave" aria-hidden="true">👋🏽</span> Hi, I'm Janet
           </p>
-          <h1>Your product, understood, used <span class="h1-end">and loved</span></h1>
-          <p class="hero-sub">Startup marketing, checked like an accountant</p>
+          <h1><span class="h1-line">Your product is your baby.</span> <span class="h1-line">To everyone else, it's a Tuesday.</span></h1>
+          <p class="hero-sub">I make strangers care about your baby. I find what's putting them off and fix it, in the story, the site or the product.</p>
         </div>
         <div class="pile">
           <Picture
@@ -333,9 +332,9 @@ import portrait from "../assets/janet-portrait.jpg";
     font-variation-settings: "ROND" 100;
     color: #2a1458; /* deep purple, as in v1 */
   }
-  /* "and loved" always stays together, so "loved" never sits alone on a line */
-  .h1-end {
-    white-space: nowrap;
+  /* Each of the two sentences starts its own line */
+  .h1-line {
+    display: block;
   }
   /* Handwritten greeting, in the deep green used on the case study pages (no sticker-pile colours; pairs with the purple headline) */
   .hero-hi {
@@ -1138,7 +1137,7 @@ import portrait from "../assets/janet-portrait.jpg";
       transform-origin: center;
     }
     .hero h1 {
-      text-wrap: balance; /* two even lines: "Your product, understood, / used and loved" */
+      text-wrap: balance; /* if a sentence has to wrap, it wraps into even lines */
     }
     .pile {
       flex: none;
@@ -1294,9 +1293,11 @@ import portrait from "../assets/janet-portrait.jpg";
     }
     .hero h1 {
       order: 0;
+      font-size: min(44px, 12.2vw); /* each sentence takes two lines, also on the smallest phones */
     }
     .hero-sub {
       order: 1;
+      font-size: 18px; /* three lines on most phones */
       margin-top: 2px; /* a little room after the headline, so it doesn't feel cramped */
     }
     .pile {
@@ -1482,7 +1483,7 @@ import portrait from "../assets/janet-portrait.jpg";
       font-size: 22px; /* one size up on a computer */
     }
     .hero h1 {
-      font-size: min(6vw, 86px); /* a little bigger on a computer */
+      font-size: min(6vw, 75px); /* as big as it can be with "To everyone else, it's a Tuesday." on one line */
     }
     /* A bigger pile on a computer */
     .pile {
