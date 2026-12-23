@@ -4,6 +4,7 @@ import Base from "../layouts/Base.astro";
 import LearntFrom from "../components/LearntFrom.astro";
 import LetsTalk from "../components/LetsTalk.astro";
 import portrait from "../assets/janet-portrait.jpg";
+import notebook from "../data/notebook.json";
 
 // One plain sentence about Janet, for the profile below (also in public/llms.txt). Not shown on the page: her choice
 const ABOUT =
@@ -223,7 +224,7 @@ const person = {
             <LearntFrom source="Too Good To Go case study (Growth.Design)" />
           </a>
         </div>
-        <a href="/notebook" class="nb-more">See my full notebook</a>
+        <a href="/notebook" class="nb-more">See all {notebook.ideas.length} ideas</a>
       </section>
 
       <!-- 5. Close -->
@@ -1308,7 +1309,7 @@ const person = {
       padding-bottom: 56px;
     }
   }
-  /* Desktop: the heading, line and "See my full notebook" on the left, the notebook page on the right, so the band is
+  /* Desktop: the heading, line and "See all 22 ideas" on the left, the notebook page on the right, so the band is
      about as tall as the page of three lines */
   @media (min-width: 900px) {
     .nb-band {
@@ -1335,7 +1336,7 @@ const person = {
       grid-row: 1 / span 2;
     }
   }
-  /* Text links ("How I found the words →", "See my full notebook" and the like) are only as tall as their words, so each
+  /* Text links ("How I found the words →", "See all 22 ideas" and the like) are only as tall as their words, so each
      gets an invisible tap area at least 48px tall that runs a little past the words on both sides. Nothing moves */
   .st-case::after,
   .nb-more::after {
