@@ -377,7 +377,7 @@ import artAdsOff from "../assets/stories/ads-off.svg";
   /* Sticker pile: everything sized in container units so it scales together. Five stickers around
      the photo, most impressive at the top: co-founder and builds with AI above, ex-accountant and marketer either side,
      self-serve SaaS below. The photo is centred under the headline, and every sticker is tucked by the same
-     small amount over its white edge (never over the picture itself), so they read as one pile. Each in its own strong
+     small amount over its white edge (never over the picture itself), so they read as one pile, with even spaces between neighbours. Each in its own strong
      colour with white text */
   .pile {
     flex: 1 1 340px;
@@ -424,8 +424,8 @@ import artAdsOff from "../assets/stories/ads-off.svg";
     translate: -50% -50%; /* left and top place each sticker's centre, so the gaps stay even whatever its length */
   }
   .stk-accountant {
-    left: 15.57%;
-    top: 55.54%;
+    left: 13.38%;
+    top: 44.96%;
     transform: rotate(6deg);
     background: #c0550a; /* orange, a shade darker than #D9600B so the white text passes contrast */
     color: #fff;
@@ -433,8 +433,8 @@ import artAdsOff from "../assets/stories/ads-off.svg";
     padding: 1.98cqw 3.06cqw;
   }
   .stk-cofounder {
-    left: 30.19%;
-    top: 18.75%;
+    left: 29.24%;
+    top: 19.04%;
     transform: rotate(-10deg);
     background: #d0377d; /* magenta, as in the first version */
     color: #fff;
@@ -443,7 +443,7 @@ import artAdsOff from "../assets/stories/ads-off.svg";
   }
   .stk-marketer {
     left: 81.28%;
-    top: 47.06%;
+    top: 44.21%;
     transform: rotate(-7deg);
     background: #8e44ec;
     color: #fff;
@@ -451,8 +451,8 @@ import artAdsOff from "../assets/stories/ads-off.svg";
     padding: 1.8cqw 2.88cqw;
   }
   .stk-ai {
-    left: 70.80%;
-    top: 17.58%;
+    left: 72.50%;
+    top: 18.06%;
     transform: rotate(6deg);
     background: #2563d9; /* a deep blue, as strong as the other three, so no one sticker jumps out */
     color: #fff;
@@ -461,8 +461,8 @@ import artAdsOff from "../assets/stories/ads-off.svg";
   }
 
   .stk-saas {
-    left: 54.57%;
-    top: 68.83%;
+    left: 48.32%;
+    top: 69.20%;
     transform: rotate(-3deg);
     background: #0e7a8b; /* deep teal, a darker shade of the site's cyan, so the white text reads like on the others */
     color: #fff;
@@ -1380,11 +1380,11 @@ import artAdsOff from "../assets/stories/ads-off.svg";
       top: 19.94%;
       width: 43.5%;
     }
-    .stk-cofounder { left: 27.75%; top: 20.27%; }
-    .stk-ai { left: 70.86%; top: 18.32%; }
-    .stk-marketer { left: 83.17%; top: 48.48%; }
-    .stk-saas { left: 62.64%; top: 73.85%; }
-    .stk-accountant { left: 18.72%; top: 66.86%; }
+    .stk-cofounder { left: 24.28%; top: 22.06%; }
+    .stk-ai { left: 74.83%; top: 19.56%; }
+    .stk-marketer { left: 83.14%; top: 47.25%; }
+    .stk-saas { left: 68.63%; top: 73.49%; }
+    .stk-accountant { left: 16.15%; top: 63.90%; }
     .hero-intro {
       margin-top: 16px; /* a clear step after the headline */
     }
@@ -1583,6 +1583,10 @@ import artAdsOff from "../assets/stories/ads-off.svg";
     .case-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 48px;
+    }
+    /* The middle card's title starts a little lower, clear of the folded corner */
+    .case-card--fc .case-t {
+      margin-top: 20px;
     }
     /* The page sits on the shared dotted grid (.page-dots in global.css); the lilac band keeps to the column too */
     .wrap.site-foot {
