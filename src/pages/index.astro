@@ -1299,7 +1299,7 @@ import portrait from "../assets/janet-portrait.jpg";
     }
     .hero {
       gap: 20px;
-      margin-bottom: calc(16px - clamp(120px, 14vw, 176px));
+      margin-bottom: calc(28px - clamp(120px, 14vw, 176px));
     }
     /* Phones: the headline, then the greeting and sub-line, then the photo and stickers */
     .hero {
@@ -1310,14 +1310,21 @@ import portrait from "../assets/janet-portrait.jpg";
     .hero-text {
       display: contents;
     }
+    /* Phones: the second sentence fits on one line, so the headline is two big lines and one small one, not two
+       clumps of two lines in nearly the same size */
+    .h1-second {
+      margin-top: 10px;
+      font-size: min(31px, calc((100vw - 48px) / 14.25));
+      letter-spacing: -0.02em;
+    }
     .hero-sub {
-      font-size: clamp(17px, calc((100vw - 48px) / 17.7), 20px); /* one line on all but the narrowest phones */
-      margin-top: -8px; /* close under the greeting */
+      font-size: clamp(17px, calc((100vw - 48px) / 19), 20px); /* one line on all but the narrowest phones, clear of the edges */
+      margin-top: -4px; /* close under the greeting */
     }
     .pile {
       flex: none; /* in the stacked phone layout the desktop flex size would set the height, not the width */
       max-width: 340px;
-      margin: 16px auto 0; /* more room before the photo and stickers */
+      margin: 20px auto 0; /* more room before the photo and stickers */
       aspect-ratio: 10 / 8.65;
     }
     /* Phones: a bigger photo (about 148px wide on most phones), still centred and with the same clear gap all round.
@@ -1333,6 +1340,8 @@ import portrait from "../assets/janet-portrait.jpg";
     .stk-saas { left: 60.87%; top: 79.62%; }
     .stk-accountant { left: 18.37%; top: 73.66%; }
     .hero-hi {
+      margin-top: 16px; /* a clear step after the headline */
+      font-size: 26px;
       transform-origin: center;
     }
     .st-ads {
