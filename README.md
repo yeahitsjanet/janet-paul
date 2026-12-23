@@ -1,6 +1,6 @@
 # janetpaul.com
 
-Version 1: the home page (`/`) and the marketing notebook (`/notebook`). Built with Astro as a static site, with no client framework. The only script on the site runs the notebook tabs.
+Version 1: the home page (`/`) and the notebook, "Ideas I've borrowed" (`/notebook`). Built with Astro as a static site, with no client framework. The only script on the site runs the notebook tabs.
 
 ## Run it
 

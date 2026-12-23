@@ -18,11 +18,11 @@ const tabs = areas.map((a) => ({
 ---
 
 <Base
-  title="Marketing notebook · Janet Paul"
-  description="A running list of ideas I've borrowed, and how they worked."
+  title="Ideas I've borrowed · Janet Paul"
+  description="Ideas I've borrowed for positioning, copywriting, outreach, pricing and onboarding, and how I used them at Workcraft."
   background="#FCFCFC"
-  image="/og/notebook.jpg"
-  imageAlt="Hi, I'm Janet. This is my marketing notebook"
+  image="/og/notebook.jpg?v=2"
+  imageAlt="Hi, I'm Janet. These are ideas I've borrowed."
 >
   <!-- Spiral binding along the top, same as the notebook strip on the home page -->
   <div class="page-dots">
@@ -37,8 +37,8 @@ const tabs = areas.map((a) => ({
 
     <main class="main">
       <header class="head">
-        <h1>This is my marketing <span class="squig">notebook</span></h1>
-        <p class="sub">A running list of ideas I've borrowed, and how they worked.</p>
+        <h1>Ideas I've <span class="squig">borrowed</span></h1>
+        <p class="sub">And how I used them.</p>
       </header>
 
       <div class="tabs" role="tablist" aria-label="Areas">
@@ -210,8 +210,7 @@ const tabs = areas.map((a) => ({
     letter-spacing: -0.035em;
     font-variation-settings: "ROND" 100;
   }
-  /* Phones: the headline sits on two full lines, "This is my / marketing notebook", instead of three short ones. The
-     size is set so "marketing notebook" just fits the width of the screen (never bigger than before) */
+  /* Phones: the size is set so the headline, "Ideas I've borrowed", fits on one line across the screen */
   @media (max-width: 640px) {
     .head h1 {
       font-size: min(calc((100vw - 48px) * 0.1165), 44px);
@@ -341,7 +340,7 @@ const tabs = areas.map((a) => ({
       padding-bottom: 93px;
     }
   }
-  /* Desktop: the line under it goes full width, and the headline's two lines even out ("This is my / marketing notebook"), instead of "notebook" alone */
+  /* Desktop: the line under the headline goes full width; if the headline ever wraps, its lines even out */
   @media (min-width: 641px) {
     .head h1 {
       text-wrap: balance;
