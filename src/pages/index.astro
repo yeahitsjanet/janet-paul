@@ -175,21 +175,21 @@ import artAdsOff from "../assets/stories/ads-off.svg";
           <a href="/work/repositioning" class="case-card" style="--tilt: -0.5deg">
             <Picture src={artQuotes} alt="" formats={["avif", "webp"]} widths={[180, 360, 540]} sizes="180px" class="case-art case-art--quotes" />
             <span class="case-t">Our own words confused people, so I went back to what customers told us</span>
-            <span class="case-go"><span data-rough="underline">The question I couldn't answer&nbsp;<span aria-hidden="true">→</span></span></span>
+            <span class="case-go"><span data-rough="underline" data-rough-lines>The question I couldn't answer&nbsp;<span aria-hidden="true">→</span></span></span>
             <span class="case-tear case-tear--top" style="left: 58%" aria-hidden="true"></span>
             <span class="case-tear case-tear--left" style="top: 64%" aria-hidden="true"></span>
           </a>
           <a href="/work/first-customer" class="case-card case-card--fc" style="--tilt: 0.5deg">
-            <span class="case-t">Our first customer came from something I wrote</span>
             <Picture src={artPlane} alt="" formats={["avif", "webp"]} widths={[190, 380, 570]} sizes="190px" class="case-art case-art--plane" />
-            <span class="case-go"><span data-rough="underline">It started with an improv class&nbsp;<span aria-hidden="true">→</span></span></span>
+            <span class="case-t">Our first customer came from something I wrote</span>
+            <span class="case-go"><span data-rough="underline" data-rough-lines>It started with an improv class&nbsp;<span aria-hidden="true">→</span></span></span>
             <span class="case-tear case-tear--left" style="top: 38%" aria-hidden="true"></span>
             <span class="case-tear case-tear--bottom" style="left: 70%" aria-hidden="true"></span>
           </a>
           <a href="/work/meta-ads" class="case-card case-card--ads" style="--tilt: -0.4deg">
             <img src={artAdsOff.src} alt="" width="172" height="84" loading="lazy" class="case-art case-art--off" />
             <span class="case-t">I stopped our ads on day&nbsp;6, with half the budget left</span>
-            <span class="case-go"><span data-rough="underline">Why our best ad was the problem&nbsp;<span aria-hidden="true">→</span></span></span>
+            <span class="case-go"><span data-rough="underline" data-rough-lines>Why our best ad was the problem&nbsp;<span aria-hidden="true">→</span></span></span>
             <span class="case-tear case-tear--right" style="top: 30%" aria-hidden="true"></span>
             <span class="case-tear case-tear--bottom" style="left: 34%" aria-hidden="true"></span>
           </a>
@@ -1065,8 +1065,8 @@ import artAdsOff from "../assets/stories/ads-off.svg";
     margin-top: auto;
     text-wrap: balance; /* where the line needs two lines (narrow cards), they're even: no single word left over */
   }
-  /* A sticker on each card, each in its own spot and at its own angle: the quotes top left, leaning back; the paper plane
-     bottom right, flying up; the ads switch top right, leaning forward */
+  /* A sticker at the top of each card, above the title, each at its own angle. The margins make up for the angles, so all
+     three line up with the left edge of the title and leave the same space (36px) above it */
   .case-card :global(picture) {
     display: contents;
   }
@@ -1078,28 +1078,29 @@ import artAdsOff from "../assets/stories/ads-off.svg";
   }
   .case-card :global(.case-art--quotes) {
     width: 164px;
-    margin: -10px 0 8px -4px;
+    margin: -10px 0 8px -1px;
     transform: rotate(-5deg);
   }
   .case-card :global(.case-art--plane) {
-    align-self: flex-end;
     width: 170px;
-    margin: auto -6px 6px 0; /* its trail stays clear of the link */
+    margin: -11px 0 25px -15px;
     transform: rotate(-12deg);
   }
   .case-card :global(.case-art--off) {
-    align-self: flex-end;
     width: 164px;
-    margin: 0 0 8px;
+    margin: 0 0 5px -12px;
     transform: rotate(16deg);
   }
-  /* Side by side the cards are equally tall: here the title sits in the middle, with the same space above it (to the
-     switch) as below it (to the link) */
-  .case-card--ads .case-t {
-    margin-block: auto;
+  /* Side by side, the shorter pictures start lower, so the titles all begin on the same line */
+  @media (min-width: 690px) {
+    .case-card :global(.case-art--quotes) {
+      margin-top: 11px;
+    }
   }
-  .case-card--ads .case-go {
-    margin-top: 0;
+  @media (min-width: 900px) {
+    .case-card :global(.case-art--off) {
+      margin-top: 78px;
+    }
   }
 
   /* ---------- The humblebrag corner: a small aside, not a full section. A smaller heading (one line, even on the
@@ -1589,10 +1590,6 @@ import artAdsOff from "../assets/stories/ads-off.svg";
     .case-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 48px;
-    }
-    /* The middle card's title starts a little lower, clear of the folded corner */
-    .case-card--fc .case-t {
-      margin-top: 20px;
     }
     /* The page sits on the shared dotted grid (.page-dots in global.css); the lilac band keeps to the column too */
     .wrap.site-foot {
